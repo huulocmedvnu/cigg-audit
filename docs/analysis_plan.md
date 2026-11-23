@@ -78,3 +78,17 @@ Verdict:
 - AMBIENT-EXPLAINED: rho > 0.5 with P < 0.001, median R within [-1, 1], median L within [-1, 1].
 - INTRINSIC: median R > 2 and median L > 2.
 - Otherwise INCONCLUSIVE. Tissue (lung vs metastatic sites) and histology splits are exploratory.
+
+## Amendment 3: per-gene definition and metastasis contrast in LuCA (fixed before these analyses)
+Re-extraction of LuCA with per-cell counts of single Ig genes (IGHG1-4, IGHA1-2, IGHM, IGKC, IGLC*),
+plasma markers, CD274 and all author obs columns (origin, stage, sample).
+G1 (per-gene, replicating the target definition): Ig-high malignant cell = CPM >= 1000 for any of IGHG4,
+   IGHG1, IGHA1, IGHG2 (sensitivity 300, 3000), and per single gene. Tests T1-T3 of Amendment 2 rerun
+   with this definition; same verdict rules.
+G2 (CD274): within sample and matched UMI quartile, CD274 detection in Ig-high vs Ig-low malignant cells,
+   and the same contrast in T/NK cells; reported as exploratory.
+M1 (metastasis): Ig-high malignant fraction by origin/site (primary tumour, metastatic lymph node, other
+   metastases, adjacent normal epithelium) and by stage when present. Logistic model of Ig-high status
+   of malignant cells with sample-clustered terms: group, then group + log10(A) + T/NK Ig-high fraction.
+   AMBIENT-MEDIATED if the group effect shrinks by >= 50% after adjustment and the T/NK Ig-high fraction
+   differs between groups in the same direction; otherwise reported as unexplained.
