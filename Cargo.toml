@@ -8,6 +8,7 @@ rayon = "1.10"
 anyhow = "1"
 libdeflater = "1"
 flate2 = "1"
+hdf5-sys = { package = "hdf5-metno-sys", version = "0.10" }
 loyscope = { path = "../loyscope_dev" }
 [profile.release]
 opt-level = 3
