@@ -177,3 +177,27 @@ C3 RNA tests of the main plan in this cohort (sample = lane x hashtag sample): L
    plasma cells of the same lane, reported with the Amendment 1 thresholds (median within [-1, 1]).
 C4 Exploratory: IgG4 and PD-L1 tag share in IGHG4-high vs IGHG4-low epithelial cells, with the same contrast in
    T/NK cells as reference.
+
+## Amendment 7: cancer cell lines (no plasma cells in culture), RNA and proteomics (fixed before analysis)
+Disclosure: the first six rows of the long-format ProCan table were seen while checking the file format
+(IGLV3-10 and TRBV19 intensities in four non-lymphoid lines). No other value had been read.
+Rationale: cultured cancer cell lines contain no plasma cells, so Ig transcripts or Ig protein in carcinoma lines
+cannot come from plasma-cell ambient RNA. Foetal bovine serum in culture medium carries bovine IgG and serum
+proteins, some of whose peptides are shared with human proteins.
+Data: ProCan-DepMapSanger (Goncalves et al. 2022) averaged protein matrix (949 lines, DIA-MS); CCLE proteomics
+(Nusinow et al. 2020, TMT, 375 lines) for replication; Cell Model Passports RNA-seq TPM; lineage from the Cell
+Model Passports model list. Positive controls: plasma cell myeloma lines and B-cell lymphoma lines. Test group:
+carcinoma lines (cancer_type containing carcinoma or adenocarcinoma, or one of the solid epithelial cancer types).
+Readouts per line: Ig constant RNA (sum of TPM of IGHG1-4, IGHA1-2, IGHM, IGKC, IGLC1-3, IGLC7); Ig constant
+protein (same genes, log2 intensity; detected = quantified); serum-carryover index = mean log2 intensity of ALB,
+AHSG and APOA1 (hepatic lines excluded from tests that use it).
+R1 RNA: median Ig constant TPM in carcinoma vs myeloma lines; fraction of carcinoma lines with TPM >= 10.
+P1 Protein: detection rate and median intensity of Ig constant protein in carcinoma vs myeloma lines.
+P2 Within carcinoma lines: Spearman rho of Ig constant protein with Ig constant RNA and with the serum index.
+Verdict:
+- NO INTRINSIC IG IN CARCINOMA LINES: carcinoma median Ig RNA < 1% of the myeloma median, < 10% of carcinoma lines
+  with TPM >= 10, and carcinoma Ig protein either < 1% of the myeloma median (6.6 log2 units below) or not
+  correlated with Ig RNA (rho < 0.2).
+- INTRINSIC-SUPPORTED: >= 30% of carcinoma lines with TPM >= 10 and Ig protein correlated with Ig RNA (rho >= 0.3,
+  P < 0.001).
+- Otherwise INCONCLUSIVE. The CCLE TMT set is analysed with the same rules as replication.
