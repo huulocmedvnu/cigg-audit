@@ -1,7 +1,6 @@
-//! Parallel CSR reader for h5ad with any chunk count. All chunk locations are collected once with
-//! H5Dchunk_iter (HDF5 >= 1.14), so locating is linear in the number of chunks; chunks are then read with
-//! pread and inflated in parallel (libdeflater), bypassing the HDF5 global lock. The first block is checked
-//! against the HDF5 library; on any mismatch or unsupported layout it falls back to serial HDF5 reads.
+//! Parallel CSR reader for h5ad. Chunk locations are collected in one H5Dchunk_iter pass (HDF5 >= 1.14);
+//! chunks are read with pread and inflated in parallel (libdeflater). Layouts other than deflate/shuffle
+//! chunked storage are read through HDF5.
 use anyhow::{anyhow, bail, Result};
 use rayon::prelude::*;
 use std::os::unix::fs::FileExt;
@@ -164,8 +163,7 @@ fn to_u32(b: &[u8], e: Elem) -> u32 {
     }
 }
 
-/// Streams CSR row blocks (row0, local indptr, indices, values), one block in flight. Uses the one-pass chunk
-/// table when possible (checked on the first 200k elements against HDF5), otherwise serial HDF5 reads.
+/// Streams CSR row blocks (row0, local indptr, indices, values), one block in flight.
 pub fn prefetch_csr(
     path: &str,
     mpath: &str,
@@ -179,22 +177,20 @@ pub fn prefetch_csr(
         let f = hdf5::File::open(path)?;
         let m = f.group(mpath)?;
         let (d, i) = (m.dataset("data")?, m.dataset("indices")?);
-        let t0 = std::time::Instant::now();
         let (td, ti) = (Table::open(&d)?, Table::open(&i)?);
         let raw = std::fs::File::open(path)?;
         let n = td.len.min(200_000);
         let sv: Vec<f32> = d.read_slice_1d::<f32, _>(0..n)?.to_vec();
         let si: Vec<u32> = i.read_slice_1d::<i64, _>(0..n)?.iter().map(|&x| x as u32).collect();
         if td.read(&raw, 0, n, to_f32)? != sv || ti.read(&raw, 0, n, to_u32)? != si {
-            bail!("chunk table disagrees with HDF5");
+            bail!("chunk table does not match HDF5 reads");
         }
-        eprintln!("fastcsr: {} + {} chunks located in {:.1} s", td.loc.len(), ti.loc.len(), t0.elapsed().as_secs_f64());
-        Ok((td, ti))
+                Ok((td, ti))
     })();
     let fast = match fast {
         Ok(x) => Some(x),
         Err(e) => {
-            eprintln!("fastcsr: serial HDF5 reads ({e})");
+            eprintln!("reading through HDF5 ({e})");
             None
         }
     };

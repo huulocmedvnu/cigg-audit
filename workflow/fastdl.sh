@@ -1,5 +1,5 @@
 #!/bin/bash
-# parallel ranged download: fastdl.sh <url> <out> [parts=8]; falls back to single curl if size unknown
+# parallel ranged download: fastdl.sh <url> <out> [parts=8]; single request when the size is unknown
 url=$1; out=$2; n=${3:-8}
 size=$(curl -sIL "$url" | grep -i '^content-length' | tail -1 | tr -dc '0-9')
 if [ -z "$size" ] || [ "$size" -lt 100000000 ]; then curl -sSL --retry 5 -o "$out" "$url"; exit $?; fi

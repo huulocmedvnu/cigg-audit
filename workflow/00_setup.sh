@@ -1,6 +1,5 @@
 #!/bin/bash
 # Installs HDF5 1.14 and sra-tools into a private micromamba prefix and builds the Rust binaries.
-# HDF5 >= 1.14 is required for H5Dchunk_iter (one-pass chunk table, see src/fastcsr.rs).
 set -euo pipefail
 source "$(dirname "$0")/config.sh"
 mkdir -p "$TOOLS"

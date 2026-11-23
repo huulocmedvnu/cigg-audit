@@ -41,10 +41,7 @@ epithelial cells per dataset); the committed `config/datasets.tsv` is its output
 - `curl` and `bash`. HDF5 1.14 and sra-tools are installed by step 0 into a private prefix.
 - Optional, only to rebuild the dataset list: Python 3.12 with cellxgene-census 1.18.0 and pandas.
 
-HDF5 >= 1.14 is required. The h5ad reader collects all chunk locations in one `H5Dchunk_iter` pass and then
-inflates chunks in parallel; with HDF5 1.10 the per-chunk location query takes time proportional to the chunk
-index, which makes files with many small chunks very slow. The parallel reader is checked against the HDF5
-library on the first 200,000 elements of every file and falls back to plain HDF5 reads on any mismatch.
+The h5ad reader requires HDF5 >= 1.14 (`H5Dchunk_iter`); step 0 installs it.
 
 ## Reproduce
 
@@ -88,7 +85,7 @@ The summaries produced for the study are in `results/`.
 | `samig` | SAM text from `sam-dump` | per-barcode UMI counts of the panel genes (primary, MAPQ 255, UMI deduplicated per gene) |
 | `sclcfit` | `samig` outputs | Amendment 4: L, repertoire and soup fingerprints, fibroblast/endothelial Ig, ASCL1 contrast vs T/NK reference |
 
-Shared code: `src/fastcsr.rs` (parallel CSR reader), `src/lib.rs` (cell-class and tissue mapping, pooling).
+Shared code: `src/fastcsr.rs` (parallel h5ad CSR reader), `src/lib.rs` (cell-class and tissue mapping, pooling).
 
 ## License
 
