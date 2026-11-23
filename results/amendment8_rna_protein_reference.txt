@@ -1,0 +1,10 @@
+ProCan: Ig constant rho 0.068 over 252 carcinoma lines, RNA SD 2.75
+ProCan: all genes n 6871	median rho 0.320	5th pct -0.036	Ig percentile 13.0
+ProCan: RNA-SD-matched genes n 617	median rho 0.151	5th pct -0.173	Ig percentile 39.9
+ProCan: named reference VIM 0.80 (n 525), CDH1 0.68 (n 379), EPCAM 0.74 (n 399), KRT7 0.75 (n 443), KRT20 0.10 (n 291), CEACAM5 0.64 (n 172), LCN2 0.60 (n 195), S100P 0.66 (n 237), AGR2 0.73 (n 350)
+VERDICT ProCan INTERMEDIATE
+CCLE_TMT: Ig constant rho -0.036 over 256 carcinoma lines, RNA SD 2.20
+CCLE_TMT: all genes n 8898	median rho 0.450	5th pct 0.065	Ig percentile 1.3
+CCLE_TMT: RNA-SD-matched genes n 1171	median rho 0.665	5th pct 0.012	Ig percentile 3.0
+CCLE_TMT: named reference VIM 0.76 (n 256), CDH1 0.82 (n 256), EPCAM 0.82 (n 256), CEACAM5 0.66 (n 219), LCN2 0.72 (n 245), S100P 0.78 (n 230), AGR2 0.76 (n 256)
+VERDICT CCLE_TMT NOT TRACKING

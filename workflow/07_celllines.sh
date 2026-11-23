@@ -11,3 +11,5 @@ S=https://cog.sanger.ac.uk/cmp/download
 [ -s Table_S2_Protein_Quant_Normalized.xlsx ] || curl -sfO https://gygi.hms.harvard.edu/data/ccle/Table_S2_Protein_Quant_Normalized.xlsx
 nice -n $NICE $BIN/cellfit model_list_latest.csv.gz rnaseq_tpm_20220624.csv Protein_matrix_averaged_20221214.tsv \
   Table_S2_Protein_Quant_Normalized.xlsx $ROOT/results/cell_lines
+nice -n $NICE $BIN/cellref model_list_latest.csv.gz rnaseq_tpm_20220624.csv Protein_matrix_averaged_20221214.tsv \
+  Table_S2_Protein_Quant_Normalized.xlsx $ROOT/results/cell_lines

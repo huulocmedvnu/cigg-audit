@@ -92,6 +92,7 @@ The summaries produced for the study are in `results/`.
 | `igdoublet` | `igcell` outputs of LuCA | Amendment 5: doublet tests (D1, D2) |
 | `citefit` | GSE154826 raw feature-barcode matrices | Amendment 6: lane-shared pool (blood vs tumour T/NK), antibody-tag doublet test, L |
 | `cellfit` | Cell Model Passports RNA-seq, ProCan and CCLE TMT protein tables | Amendment 7: Ig constant RNA and protein in carcinoma vs myeloma lines |
+| `cellref` | same tables as `cellfit` | Amendment 8: genome-wide reference for the RNA-protein correlation |
 | `sclcfit` | `samig` outputs | Amendment 4: L, repertoire and soup fingerprints, fibroblast/endothelial Ig, ASCL1 contrast vs T/NK reference |
 
 Shared code: `src/fastcsr.rs` (parallel h5ad CSR reader), `src/lib.rs` (cell-class and tissue mapping, pooling).
