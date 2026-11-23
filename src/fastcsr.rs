@@ -1,7 +1,7 @@
 //! Parallel CSR reader for h5ad with any chunk count. All chunk locations are collected once with
 //! H5Dchunk_iter (HDF5 >= 1.14), so locating is linear in the number of chunks; chunks are then read with
 //! pread and inflated in parallel (libdeflater), bypassing the HDF5 global lock. The first block is checked
-//! against the HDF5 library; on any mismatch or unsupported layout the caller falls back to loyscope.
+//! against the HDF5 library; on any mismatch or unsupported layout it falls back to serial HDF5 reads.
 use anyhow::{anyhow, bail, Result};
 use rayon::prelude::*;
 use std::os::unix::fs::FileExt;
@@ -164,8 +164,8 @@ fn to_u32(b: &[u8], e: Elem) -> u32 {
     }
 }
 
-/// Same interface as loyscope::prefetch_csr. Uses the one-pass chunk table when possible (checked on the
-/// first 200k elements against HDF5), otherwise delegates to loyscope::prefetch_csr.
+/// Streams CSR row blocks (row0, local indptr, indices, values), one block in flight. Uses the one-pass chunk
+/// table when possible (checked on the first 200k elements against HDF5), otherwise serial HDF5 reads.
 pub fn prefetch_csr(
     path: &str,
     mpath: &str,
@@ -191,22 +191,30 @@ pub fn prefetch_csr(
         eprintln!("fastcsr: {} + {} chunks located in {:.1} s", td.loc.len(), ti.loc.len(), t0.elapsed().as_secs_f64());
         Ok((td, ti))
     })();
-    let (td, ti) = match fast {
-        Ok(x) => x,
+    let fast = match fast {
+        Ok(x) => Some(x),
         Err(e) => {
-            eprintln!("fastcsr: fallback to loyscope reader ({e})");
-            return loyscope::prefetch_csr(path, mpath, indptr, ranges);
+            eprintln!("fastcsr: serial HDF5 reads ({e})");
+            None
         }
     };
     let (tx, rx) = std::sync::mpsc::sync_channel(2);
-    let path = path.to_string();
+    let (path, mpath) = (path.to_string(), mpath.to_string());
     std::thread::spawn(move || {
         let run = || -> Result<()> {
             let raw = std::fs::File::open(&path)?;
+            let h5 = hdf5::File::open(&path)?;
+            let m = h5.group(&mpath)?;
+            let (d, ix) = (m.dataset("data")?, m.dataset("indices")?);
             for (r0, r1) in ranges {
                 let (lo, hi) = (indptr[r0] as usize, indptr[r1] as usize);
-                let i = ti.read(&raw, lo, hi, to_u32)?;
-                let v = td.read(&raw, lo, hi, to_f32)?;
+                let (i, v) = match &fast {
+                    Some((td, ti)) => (ti.read(&raw, lo, hi, to_u32)?, td.read(&raw, lo, hi, to_f32)?),
+                    None => (
+                        ix.read_slice_1d::<i64, _>(lo..hi)?.iter().map(|&x| x as u32).collect(),
+                        d.read_slice_1d::<f32, _>(lo..hi)?.to_vec(),
+                    ),
+                };
                 let p: Vec<usize> = (r0..=r1).map(|r| indptr[r] as usize - lo).collect();
                 if tx.send(Ok((r0, p, i, v))).is_err() {
                     break;
@@ -219,4 +227,14 @@ pub fn prefetch_csr(
         }
     });
     rx
+}
+
+/// row blocks of `chunk` rows; `every` > 1 keeps every k-th block only
+pub fn row_ranges(nc: usize, chunk: usize, every: usize) -> Vec<(usize, usize)> {
+    (0..nc)
+        .step_by(chunk)
+        .enumerate()
+        .filter(|(i, _)| i % every.max(1) == 0)
+        .map(|(_, r0)| (r0, (r0 + chunk).min(nc)))
+        .collect()
 }

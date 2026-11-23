@@ -5,8 +5,7 @@
 //!        (per primary cell u32: gid, N, Ig constant UMI, plasma marker UMI, epithelial marker UMI), <out>.info.txt
 use anyhow::{bail, Context, Result};
 use hdf5::types::{VarLenAscii, VarLenUnicode};
-use cigg::fastcsr::prefetch_csr;
-use loyscope::row_ranges;
+use cigg::fastcsr::{prefetch_csr, row_ranges};
 use rayon::prelude::*;
 use std::collections::HashMap;
 use std::io::{BufWriter, Write};

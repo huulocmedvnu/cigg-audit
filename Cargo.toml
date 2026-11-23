@@ -9,7 +9,6 @@ anyhow = "1"
 libdeflater = "1"
 flate2 = "1"
 hdf5-sys = { package = "hdf5-metno-sys", version = "0.10" }
-loyscope = { path = "../loyscope_dev" }
 [features]
 h5_114 = []
 [profile.release]

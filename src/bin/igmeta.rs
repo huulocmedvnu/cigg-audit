@@ -2,7 +2,7 @@
 //! usage: igmeta <prefix> <out_dir>
 use anyhow::Result;
 use cigg::{classify, Class};
-use std::collections::{BTreeMap, HashMap};
+use std::collections::BTreeMap;
 use std::io::{BufRead, Read, Write};
 
 const DEF4: &[&str] = &["IGHG4", "IGHG1", "IGHA1", "IGHG2"];
@@ -137,7 +137,7 @@ fn main() -> Result<()> {
     let c_dis = col("disease").unwrap();
     eprintln!("obs columns: {:?}", head);
     let mut samp: BTreeMap<String, Samp> = BTreeMap::new();
-    let mut origin_counts: HashMap<String, usize> = HashMap::new();
+    let mut origin_counts: BTreeMap<String, usize> = BTreeMap::new();
     for (i, l) in lines.enumerate() {
         let l = l?;
         let x: Vec<&str> = l.split('\t').collect();
