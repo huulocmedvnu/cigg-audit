@@ -36,3 +36,24 @@ luminal, tubule), comparator non-B non-epithelial classes (T/NK, fibroblast, end
 - INTRINSIC signal: in cancer epithelium, median L > 2 and own-match <= 2 x chance.
 - Otherwise INCONCLUSIVE.
 Analyses by tissue, disease, malignant vs normal epithelium and plasma-free samples are exploratory.
+
+## Amendment 1 (widened scope, fixed before the full 74-dataset result)
+Disclosure: an interim run of `igfit` on the first 17 datasets (126 samples) had been looked at. It used
+the original rules only. The original primary verdict stays as above and is reported unchanged.
+
+Widened question: are Ig transcripts in ANY non-B cell class explained by ambient plasma-cell RNA?
+Classes: epithelial, T/NK, fibroblast/stromal, endothelial, myeloid (cell_type mapping as above).
+
+Measures per sample x class (class >= 20 cells; sample >= 20 plasma cells):
+1. L_class = log2(Q_class / Q_plasma) as above.
+2. Ambient load A = plasma-cell Ig constant UMIs / all UMIs of the sample (Ig share of the soup).
+   Ambient predicts Ig CPM of each non-B class proportional to A: slope b of log10(CPM_class) on
+   log10(A) across samples, per class, from ordinary least squares with dataset fixed effects.
+3. Plasma-free control: samples with 0 plasma and 0 B cells; Ig CPM of non-B classes.
+
+Widened verdict:
+- AMBIENT-GENERAL: in every class with >= 30 evaluable samples, median L_class within [-1, 1] and
+  b in [0.5, 1.5] with 95% CI excluding 0.
+- CLASS-SPECIFIC SIGNAL: a class with median L_class > 2 (Ig without the plasma programme), reported
+  by class and tissue.
+- Otherwise INCONCLUSIVE.
