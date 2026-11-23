@@ -150,3 +150,30 @@ N1 Suspension type (atlas, Amendment 1 sample x class units, sample suspension =
 
 E  Exploratory, no verdict: SCLC L of tumour cells with the plasma definition varied (Ig constant UMIs >= 20, 50,
    100, 300, 1000 with plasma markers >= 5; and plasma markers >= 10 without an Ig threshold).
+
+## Amendment 6: CITE-seq cohort with pooled lanes (GSE154826, Leader et al. 2021; fixed before analysis)
+Only the feature list of one lane had been read when this section was written.
+Data: the 20 hashtag-multiplexed CITE-seq lanes of GSE154826 (raw feature-barcode matrices, 8 NSCLC patients,
+87 antibody-derived tags including CD138, CD38, CD27, CD19, CD20, EPCAM, IgD, IgG4, PD-L1). In the 11 lanes of
+patients 695 and 706 (dead-cell depletion, no CD45 enrichment), tumour, non-involved lung and blood (PBMC)
+samples of the same patient were pooled in one droplet run; the other 9 lanes hold CD45-enriched tumour and
+normal lung. Mouse A20 cells (spike-in) are excluded.
+Cells: barcodes with >= 500 RNA UMIs; hashtag call = top hashtag >= 10 counts and >= 2 x the second; barcodes
+whose top two hashtags belong to different samples are cross-sample doublets and are excluded from C1-C3.
+Classes from RNA as in Amendment 4 (plasma = plasma markers >= 5 and Ig constant >= 100; otherwise largest
+marker score among epithelial, T/NK, myeloid, B, fibroblast, endothelial).
+
+C1 Lane-shared ambient pool (primary for this cohort; lanes with PBMC). Blood T/NK cells cannot carry the
+   repertoire of tissue plasma cells unless it reaches them in the droplet suspension. Per lane:
+   ratio = log2(Ig constant CPM of PBMC T/NK / Ig constant CPM of tumour T/NK), and repertoire fingerprint of PBMC
+   T/NK Ig against tissue plasma cells of the same lane and of every lane of the other patient (own-match = same
+   lane ranks first). LANE-SHARED if own-match in >= 80% of lanes and median ratio within [-1, 1];
+   SAMPLE-SPECIFIC if median ratio < -2; otherwise INCONCLUSIVE.
+C2 Protein test for doublets (all lanes). For T/NK and epithelial cells, Ig-high (Ig constant CPM >= 1000) vs
+   Ig-low: f = (mean CD138 tag share Ig-high - Ig-low) / (plasma - Ig-low), tag share = tag counts / all antibody
+   tag counts of the cell (hashtags excluded); CD38 and CD27 as secondary tags. DOUBLET if median f >= 0.3;
+   AMBIENT-CONSISTENT if |median f| <= 0.05 for CD138 in both classes; otherwise MIXED.
+C3 RNA tests of the main plan in this cohort (sample = lane x hashtag sample): L of epithelial and T/NK cells vs
+   plasma cells of the same lane, reported with the Amendment 1 thresholds (median within [-1, 1]).
+C4 Exploratory: IgG4 and PD-L1 tag share in IGHG4-high vs IGHG4-low epithelial cells, with the same contrast in
+   T/NK cells as reference.
