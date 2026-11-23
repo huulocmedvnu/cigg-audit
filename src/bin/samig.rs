@@ -42,7 +42,7 @@ fn main() -> Result<()> {
         v.sort();
         maxlen.insert(c.clone(), v.iter().map(|x| x.1 - x.0).max().unwrap_or(0));
     }
-    let mut seen: HashSet<(Vec<u8>, Vec<u8>, u16)> = HashSet::new();
+    let mut seen: HashSet<u64> = HashSet::new();
     let mut counts: HashMap<Vec<u8>, HashMap<u16, u32>> = HashMap::new();
     let (mut nrec, mut used, mut ambig) = (0u64, 0u64, 0u64);
     let stdin = std::io::stdin();
@@ -98,7 +98,18 @@ fn main() -> Result<()> {
             continue;
         }
         let Some(g) = hit else { continue };
-        if seen.insert((cb.to_vec(), ub.to_vec(), g)) {
+        let key = {
+            use std::hash::{Hash, Hasher};
+            let mut h = std::collections::hash_map::DefaultHasher::new();
+            cb.hash(&mut h);
+            ub.hash(&mut h);
+            g.hash(&mut h);
+            h.finish()
+        };
+        if nrec % 10_000_000 == 0 {
+            eprintln!("progress {nrec} records {used} umis");
+        }
+        if seen.insert(key) {
             used += 1;
             *counts.entry(cb.to_vec()).or_default().entry(g).or_default() += 1;
         }

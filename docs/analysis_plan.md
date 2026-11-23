@@ -57,3 +57,24 @@ Widened verdict:
 - CLASS-SPECIFIC SIGNAL: a class with median L_class > 2 (Ig without the plasma programme), reported
   by class and tissue.
 - Otherwise INCONCLUSIVE.
+
+## Amendment 2: replication of the "Ig-high malignant cell" claim in LuCA (fixed before LuCA analysis)
+Target claim (Nat Commun 2026, PMID 41975179, controlled-access data): NSCLC malignant cells with high Ig
+(IGHG4/IGHG1/IGHA1/IGHG2) form an Ig-high state linked to lymph node metastasis and PD-L1.
+Data: LuCA extended atlas in the 74-dataset extraction (primary cells, raw counts, per-cell records).
+Only per-cell sums are used (cell UMIs N, Ig constant UMIs, plasma marker UMIs).
+
+Definitions per sample (donor x sample): malignant = cell_type "malignant cell"; T/NK reference = T and NK
+classes (cells that cannot make Ig). Ig-high cell: Ig constant CPM >= 1000 (sensitivity 300, 3000).
+Plasma load A as in Amendment 1. Evaluable sample: >= 50 malignant, >= 50 T/NK, >= 10 plasma cells.
+
+Tests:
+T1 Ig-high fraction of malignant cells vs A across samples: Spearman rho.
+T2 R = log2(Ig-high fraction malignant / Ig-high fraction T/NK) in the same sample, computed within
+   matched cell-UMI bins (quartiles of N pooled over both classes) and averaged with bin weights.
+T3 L of the pooled Ig-high malignant cells of a sample (Ig / plasma markers vs plasma cells).
+
+Verdict:
+- AMBIENT-EXPLAINED: rho > 0.5 with P < 0.001, median R within [-1, 1], median L within [-1, 1].
+- INTRINSIC: median R > 2 and median L > 2.
+- Otherwise INCONCLUSIVE. Tissue (lung vs metastatic sites) and histology splits are exploratory.
