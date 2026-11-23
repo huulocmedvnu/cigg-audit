@@ -28,6 +28,7 @@ analysis; the git history records the order.
 | CELLxGENE Census 2025-11-08, 74 datasets (`config/datasets.tsv`, pinned by dataset version id) | atlas-wide tests | open |
 | LuCA extended atlas (Salcher et al. 2022), one of the 74 | replication of the Ig-high malignant cell claim | open |
 | PRJNA903556 (Wu et al. 2023, Cell Discovery), 10 scRNA-seq libraries | reanalysis of the original SCLC data | open (NCBI SRA) |
+| GSE154826 (Leader et al. 2021, Cancer Cell), 20 hashtag-pooled CITE-seq lanes | lane-shared ambient pool, protein tests | open (NCBI GEO) |
 | Ensembl 110 GTF | gene panel and query regions for the SCLC libraries | open |
 
 Datasets were selected by `scripts/select_datasets.py` (>= 50 primary plasma cells and >= 500 primary
@@ -55,6 +56,7 @@ bash workflow/02_atlas_tests.sh  # primary plan (igfit) and Amendment 1 (igamb) 
 bash workflow/03_luca.sh         # Amendments 2 and 3 on LuCA (igluca, igcell, igmeta) (17.6 GB transferred)
 bash workflow/04_sclc.sh         # SCLC libraries: cSRA region queries -> samig -> sclcfit (network bound)
 bash workflow/05_checks.sh       # Amendment 5: positive control, suspension type, doublets, SCLC sensitivity (seconds)
+bash workflow/06_cite.sh         # Amendment 6: GSE154826 CITE-seq lanes -> citefit (2.3 GB transferred)
 ```
 
 Optional: `python scripts/select_datasets.py config/datasets_rebuilt.tsv` rebuilds the dataset list from the
@@ -86,6 +88,7 @@ The summaries produced for the study are in `results/`.
 | `samig` | SAM text from `sam-dump` | per-barcode UMI counts of the panel genes (primary, MAPQ 255, UMI deduplicated per gene) |
 | `igcheck` | `igx` outputs | Amendment 5: in-silico positive control (P1), nucleus vs cell suspensions (N1) |
 | `igdoublet` | `igcell` outputs of LuCA | Amendment 5: doublet tests (D1, D2) |
+| `citefit` | GSE154826 raw feature-barcode matrices | Amendment 6: lane-shared pool (blood vs tumour T/NK), antibody-tag doublet test, L |
 | `sclcfit` | `samig` outputs | Amendment 4: L, repertoire and soup fingerprints, fibroblast/endothelial Ig, ASCL1 contrast vs T/NK reference |
 
 Shared code: `src/fastcsr.rs` (parallel h5ad CSR reader), `src/lib.rs` (cell-class and tissue mapping, pooling).

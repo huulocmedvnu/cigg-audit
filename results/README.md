@@ -11,6 +11,7 @@ Summaries produced by the workflow for the study (inputs: Census 2025-11-08 data
 | `sclc_amendment4.txt`, `sclc_libraries.tsv` | `workflow/04_sclc.sh` (sclcfit) | Amendment 4 |
 | `amendment5_atlas.txt` | `workflow/05_checks.sh` (igcheck) | Amendment 5 P1, N1 |
 | `amendment5_luca_doublets.txt` | `workflow/05_checks.sh` (igdoublet) | Amendment 5 D |
+| `amendment6_cite.txt`, `amendment6_cite_lanes.tsv` | `workflow/06_cite.sh` (citefit) | Amendment 6 |
 | `amendment5_sclc_exploratory.txt` | `workflow/05_checks.sh` (sclcfit, varied plasma definition) | Amendment 5 E (exploratory) |
 
 Per-sample tables are written next to each summary under `$ROOT/results` when the workflow is run.
