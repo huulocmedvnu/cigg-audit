@@ -1,0 +1,13 @@
+[package]
+name = "cigg"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+hdf5 = { package = "hdf5-metno", version = "0.10" }
+rayon = "1.10"
+anyhow = "1"
+loyscope = { path = "../loyscope_dev" }
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
