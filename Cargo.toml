@@ -8,6 +8,7 @@ rayon = "1.10"
 anyhow = "1"
 libdeflater = "1"
 flate2 = "1"
+calamine = "0.30"
 hdf5-sys = { package = "hdf5-metno-sys", version = "0.10" }
 [features]
 h5_114 = []
