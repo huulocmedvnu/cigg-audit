@@ -30,6 +30,7 @@ analysis; the git history records the order.
 | PRJNA903556 (Wu et al. 2023, Cell Discovery), 10 scRNA-seq libraries | reanalysis of the original SCLC data | open (NCBI SRA) |
 | GSE154826 (Leader et al. 2021, Cancer Cell), 20 hashtag-pooled CITE-seq lanes | lane-shared ambient pool, protein tests | open (NCBI GEO) |
 | Cell Model Passports RNA-seq (2022-06-24), ProCan-DepMapSanger proteomics (Goncalves et al. 2022), CCLE proteomics (Nusinow et al. 2020) | cancer cell lines without plasma cells | open |
+| ENCODE DNase-seq of cell lines (207 experiments, `config/encode_dnase_peaks.tsv`) | Ig locus accessibility | open |
 | Ensembl 110 GTF | gene panel and query regions for the SCLC libraries | open |
 
 Datasets were selected by `scripts/select_datasets.py` (>= 50 primary plasma cells and >= 500 primary
@@ -58,7 +59,8 @@ bash workflow/03_luca.sh         # Amendments 2 and 3 on LuCA (igluca, igcell, i
 bash workflow/04_sclc.sh         # SCLC libraries: cSRA region queries -> samig -> sclcfit (network bound)
 bash workflow/05_checks.sh       # Amendment 5: positive control, suspension type, doublets, SCLC sensitivity (seconds)
 bash workflow/06_cite.sh         # Amendment 6: GSE154826 CITE-seq lanes -> citefit (2.3 GB transferred)
-bash workflow/07_celllines.sh    # Amendment 7: cell-line RNA-seq and proteomics -> cellfit (1.2 GB transferred)
+bash workflow/07_celllines.sh    # Amendments 7-8: cell-line RNA-seq and proteomics -> cellfit, cellref (1.2 GB transferred)
+bash workflow/08_chromatin.sh    # Amendment 9: ENCODE DNase-seq peaks at the Ig loci -> chromfit (0.4 GB transferred)
 ```
 
 Optional: `python scripts/select_datasets.py config/datasets_rebuilt.tsv` rebuilds the dataset list from the
@@ -93,6 +95,7 @@ The summaries produced for the study are in `results/`.
 | `citefit` | GSE154826 raw feature-barcode matrices | Amendment 6: lane-shared pool (blood vs tumour T/NK), antibody-tag doublet test, L |
 | `cellfit` | Cell Model Passports RNA-seq, ProCan and CCLE TMT protein tables | Amendment 7: Ig constant RNA and protein in carcinoma vs myeloma lines |
 | `cellref` | same tables as `cellfit` | Amendment 8: genome-wide reference for the RNA-protein correlation |
+| `chromfit` | ENCODE DNase-seq narrowPeak files, Ensembl GTF | Amendment 9: accessibility of Ig J-C elements in B-cell vs carcinoma lines |
 | `sclcfit` | `samig` outputs | Amendment 4: L, repertoire and soup fingerprints, fibroblast/endothelial Ig, ASCL1 contrast vs T/NK reference |
 
 Shared code: `src/fastcsr.rs` (parallel h5ad CSR reader), `src/lib.rs` (cell-class and tissue mapping, pooling).

@@ -1,0 +1,126 @@
+cell_line	group	model_id	experiments	active_ig_loci	chance	ig_rna_tpm
+8988T	other		1	false	0.005	NaN
+A172	other	SIDM00799	1	false	0.026	2.96
+A549	carcinoma	SIDM00903	14	false	0.003	0.26
+A673	other	SIDM00848	2	false	0.017	74.37
+ACHN	carcinoma	SIDM00123	1	false	0.034	3.57
+AG04449	other		1	false	0.011	NaN
+AG04450	other		1	false	0.009	NaN
+AG08395	other		1	false	0.048	NaN
+AG08396	other		1	false	0.023	NaN
+AG09309	other		1	false	0.016	NaN
+AG09319	other		1	false	0.007	NaN
+AG10803	other		1	false	0.042	NaN
+AG20443	other		1	false	0.075	NaN
+BE2C	other	SIDM01232	2	false	0.005	NaN
+BJ	other	SIDM01891	1	false	0.007	NaN
+C803	other		1	false	0.010	NaN
+CMK	other	SIDM00959	1	false	0.004	2.74
+COLO829	other	SIDM00909	1	false	0.003	4.14
+CWRU1	other		1	false	0.020	NaN
+Caco-2	carcinoma	SIDM00891	3	false	0.005	NaN
+Caki2	carcinoma	SIDM01546	1	false	0.013	1.78
+Calu3	carcinoma	SIDM00922	1	false	0.008	0.97
+D341Med	other	SIDM01492	1	false	0.008	4.79
+D721Med	other		1	false	0.005	NaN
+DND-41	other	SIDM00946	1	false	0.006	15.03
+Daoy	other	SIDM00887	1	false	0.024	0.64
+EH	other		1	false	0.061	NaN
+EL	other		1	false	0.041	NaN
+ELF-1	other		1	false	0.044	NaN
+ELR	other		1	false	0.050	NaN
+G401	other	SIDM00856	1	false	0.026	0.38
+GM03348	other		3	false	0.042	NaN
+GM04503	other		1	false	0.006	NaN
+GM04504	other		1	false	0.014	NaN
+GM06990	B_positive_control		1	false	0.007	NaN
+GM10248	B_positive_control		1	true	0.030	NaN
+GM10266	B_positive_control		1	false	0.007	NaN
+GM12864	B_positive_control		1	true	0.002	NaN
+GM12865	B_positive_control		1	false	0.024	NaN
+GM12878	B_positive_control		1	false	0.001	NaN
+GM12891	B_positive_control		1	false	0.007	NaN
+GM12892	B_positive_control		1	false	0.005	NaN
+GM13976	B_positive_control		1	false	0.005	NaN
+GM13977	B_positive_control		1	false	0.002	NaN
+GM18507	B_positive_control		1	false	0.003	NaN
+GM19238	B_positive_control		1	false	0.006	NaN
+GM19239	B_positive_control		1	false	0.006	NaN
+GM19240	B_positive_control		1	false	0.002	NaN
+GM20000	B_positive_control		1	false	0.008	NaN
+GM23248	other		1	false	0.060	NaN
+GM23338	other		2	false	0.032	NaN
+H1	other		3	false	0.006	NaN
+H4	other	SIDM00852	1	false	0.017	3.82
+H54	other		1	false	0.004	NaN
+H7	other		2	true	0.070	NaN
+H9	other	SIDM01251	7	false	0.020	95.93
+HAP-1	other		2	false	0.018	NaN
+HCEC 1CT	other		1	false	0.028	NaN
+HCT116	carcinoma	SIDM00783	16	false	0.005	0.95
+HEK293T	other		1	false	0.012	NaN
+HFF-Myc	other		1	false	0.009	NaN
+HFFc6	other		1	false	0.014	NaN
+HK-2	other	SIDM01818	1	false	0.011	NaN
+HL-60	other	SIDM00829	2	false	0.006	3.24
+HPDE6-E6E7	other		1	false	0.002	NaN
+HS-27A	other		1	false	0.007	NaN
+HS-5	other		1	false	0.015	NaN
+HT-29	carcinoma	SIDM00136	1	false	0.023	0.08
+HT1080	other	SIDM00828	1	false	0.044	0.67
+HTR-8/SVneo	other		1	false	0.005	NaN
+HeLa-S3	carcinoma	SIDM00846	4	false	0.011	0.00
+HepG2	carcinoma	SIDM00904	2	false	0.013	0.15
+HuH-7	carcinoma	SIDM00585	1	false	0.006	0.29
+HuH-7.5	other		1	false	0.002	NaN
+IMR-90	other		2	false	0.034	NaN
+Ishikawa	carcinoma	SIDM00038	4	false	0.012	NaN
+Jurkat, Clone E6-1	other	SIDM01244	1	false	0.010	NaN
+K562	other	SIDM00791	7	false	0.016	1.91
+KBM-7	other		1	true	0.019	NaN
+Karpas-422	B_positive_control	SIDM01008	1	true	0.047	2546.81
+L1-S8	other		1	false	0.032	NaN
+L1-S8R	other		1	false	0.021	NaN
+LHCN-M2	other		1	false	0.049	NaN
+LNCaP clone FGC	carcinoma	SIDM00683	3	false	0.012	12.14
+LoVo	carcinoma	SIDM00839	1	false	0.008	4.11
+M059J	other	SIDM00659	1	false	0.061	0.68
+MCF 10A	other		3	false	0.061	NaN
+MCF-7	carcinoma	SIDM00148	7	false	0.014	2.98
+MG63	other	SIDM00525	2	false	0.023	10.27
+MM.1S	B_positive_control	SIDM01265	1	false	0.008	302.81
+NAMALWA	B_positive_control	SIDM00641	2	true	0.013	12300.84
+NB4	other	SIDM00428	1	true	0.041	9.67
+NCI-H226	other	SIDM00139	1	false	0.028	0.48
+NCI-H460	carcinoma	SIDM00144	1	false	0.012	0.28
+NCI-H929	B_positive_control	SIDM01148	1	true	0.017	4014.30
+NT2/D1	other	SIDM01203	1	false	0.006	0.63
+OCI-LY7	B_positive_control	SIDM00459	1	true	0.005	15355.35
+PC-3	carcinoma	SIDM00088	1	false	0.068	2.49
+PC-9	carcinoma	SIDM00236	2	false	0.017	NaN
+Panc1	carcinoma	SIDM00610	1	false	0.000	1.32
+RCC	other		1	false	0.069	NaN
+RCC 7860	carcinoma	SIDM00125	1	false	0.011	0.59
+RKO	carcinoma	SIDM01090	1	false	0.016	0.03
+RPMI7951	other	SIDM01087	1	false	0.036	1.16
+RPMI8226	B_positive_control	SIDM00087	1	false	0.012	45656.98
+RWPE1	other	SIDM00020	1	false	0.012	NaN
+RWPE2	other	SIDM01234	1	false	0.002	NaN
+SJCRH30	other	SIDM01095	2	false	0.029	232.69
+SJSA1	other	SIDM01112	2	false	0.014	7.94
+SK-MEL-5	other	SIDM00080	1	false	0.030	0.38
+SK-N-DZ	other	SIDM01100	2	false	0.021	1.07
+SK-N-MC	other	SIDM00634	1	false	0.010	1.62
+SK-N-SH	other	SIDM01098	2	false	0.011	1.12
+SW480	carcinoma	SIDM00840	1	false	0.022	1.95
+T47D	carcinoma	SIDM00097	3	false	0.025	0.87
+WERI-Rb-1	other	SIDM01414	2	false	0.010	NaN
+WI38	other		2	false	0.005	NaN
+WTC11	other		1	false	0.005	NaN
+iPS DF 19.11	other		1	false	0.039	NaN
+iPS DF 19.7	other		1	false	0.005	NaN
+iPS DF 4.7	other		1	false	0.000	NaN
+iPS DF 6.9	other		1	false	0.003	NaN
+iPS-NIHi11	other		1	false	0.046	NaN
+iPS-NIHi7	other		1	false	0.069	NaN
+urothelium cell line	other		2	false	0.018	NaN

@@ -1,0 +1,11 @@
+elements: IGK-JC chr2:88857161-88861923 (4762 bp), IGH-JCmu chr14:105856218-105865678 (9460 bp)
+B_positive_control	lines 21	active Ig loci 6 (29%)	mean chance 0.010	active: ["GM10248", "GM12864", "Karpas-422", "NAMALWA", "NCI-H929", "OCI-LY7"]
+carcinoma	lines 22	active Ig loci 0 (0%)	mean chance 0.015	active: []
+other	lines 82	active Ig loci 3 (4%)	mean chance 0.023	active: ["H7", "KBM-7", "NB4"]
+positive-control rate 0.29; carcinoma rate 0.000 (0/22), mean chance 0.015, binomial P 1.00e0
+exploratory: carcinoma Ig constant RNA median TPM, active loci NaN (n 0), inactive 0.95 (n 19)
+exploratory: IGL-JC chr22:22893692-22923034 (29342 bp)
+exploratory B_positive_control	lines 21	IGH-JCmu active 20	IGH-JCmu and (IGK-JC or IGL-JC) active 11
+exploratory carcinoma	lines 22	IGH-JCmu active 0	IGH-JCmu and (IGK-JC or IGL-JC) active 0
+exploratory other	lines 82	IGH-JCmu active 9	IGH-JCmu and (IGK-JC or IGL-JC) active 4
+VERDICT INCONCLUSIVE

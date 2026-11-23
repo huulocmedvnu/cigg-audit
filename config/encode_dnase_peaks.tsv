@@ -1,0 +1,208 @@
+cell_line	experiment	file	bytes	preferred	cell_slims	organ_slims	summary
+8988T	ENCSR000EID	ENCFF533SUL	688997	1	cancer cell	pancreas	Homo sapiens 8988T
+A172	ENCSR932KWJ	ENCFF875TRY	2324914	1	cancer cell	brain	Homo sapiens A172
+A549	ENCSR000EIE	ENCFF302JWZ	915919	1	cancer cell	lung	Homo sapiens A549
+A549	ENCSR000ELW	ENCFF529HMB	2032541	1	cancer cell	lung	Homo sapiens A549
+A549	ENCSR077EYC	ENCFF212GTD	428403	1	cancer cell	lung	Homo sapiens A549 treated with 100 nM dexamethasone (agonist) for 6 hours
+A549	ENCSR128IVG	ENCFF892JFJ	602867	1	cancer cell	lung	Homo sapiens A549 treated with 100 nM dexamethasone (agonist) for 10 hours
+A549	ENCSR136DNA	ENCFF793RUJ	414800	1	cancer cell	lung	Homo sapiens A549
+A549	ENCSR294XUZ	ENCFF852IJI	564001	1	cancer cell	lung	Homo sapiens A549 treated with 100 nM dexamethasone (agonist) for 3 hours
+A549	ENCSR347CEH	ENCFF819SSQ	669775	1	cancer cell	lung	Homo sapiens A549 treated with 100 nM dexamethasone (agonist) for 7 hours
+A549	ENCSR384KCZ	ENCFF604FAK	515706	1	cancer cell	lung	Homo sapiens A549 treated with 100 nM dexamethasone (agonist) for 1 hour
+A549	ENCSR406EMB	ENCFF829CNL	453312	1	cancer cell	lung	Homo sapiens A549 treated with 100 nM dexamethasone (agonist) for 0.5 hours
+A549	ENCSR523FJT	ENCFF657XTL	619346	1	cancer cell	lung	Homo sapiens A549 treated with 100 nM dexamethasone (agonist) for 12 hours
+A549	ENCSR565WPR	ENCFF345BSJ	343937	1	cancer cell	lung	Homo sapiens A549 treated with 100 nM dexamethasone (agonist) for 5 hours
+A549	ENCSR599WJC	ENCFF915ZYJ	433240	1	cancer cell	lung	Homo sapiens A549 treated with 100 nM dexamethasone (agonist) for 4 hours
+A549	ENCSR660OQE	ENCFF106RPJ	471715	1	cancer cell	lung	Homo sapiens A549 treated with 100 nM dexamethasone (agonist) for 8 hours
+A549	ENCSR837VHE	ENCFF639DPC	470594	1	cancer cell	lung	Homo sapiens A549 treated with 100 nM dexamethasone (agonist) for 2 hours
+A673	ENCSR114QAK	ENCFF629STI	464121	1	cancer cell	musculature of body	Homo sapiens A673
+A673	ENCSR346JWH	ENCFF281SJC	2514001	1	cancer cell	musculature of body	Homo sapiens A673
+ACHN	ENCSR257BGZ	ENCFF693FLW	2306275	1	cancer cell	kidney	Homo sapiens ACHN
+AG04449	ENCSR000ELX	ENCFF984DFQ	848943	1	fibroblast	skin of body;connective tissue	Homo sapiens AG04449
+AG04450	ENCSR000ELY	ENCFF265GFT	923275	1	connective tissue cell;fibroblast	lung;connective tissue	Homo sapiens AG04450
+AG08395	ENCSR000EIV	ENCFF719VYO	3880475	1	fibroblast	connective tissue;skin of body	Homo sapiens AG08395
+AG08396	ENCSR000EIW	ENCFF328XMN	2875143	1	fibroblast	lung;connective tissue	Homo sapiens AG08396
+AG09309	ENCSR000ELZ	ENCFF434WGA	1246756	1	fibroblast	connective tissue;skin of body	Homo sapiens AG09309
+AG09319	ENCSR000EMA	ENCFF053ZDW	921445	1	fibroblast	connective tissue;mouth	Homo sapiens AG09319
+AG10803	ENCSR000EMB	ENCFF169UTS	3120620	1	fibroblast	connective tissue;skin of body	Homo sapiens AG10803
+AG20443	ENCSR000EIX	ENCFF799KHU	3992404	1	fibroblast	connective tissue;skin of body	Homo sapiens AG20443
+BE2C	ENCSR000EMD	ENCFF047MCN	1388580	1	neuroblastoma cell;neural cell;cancer cell;stem cell	brain	Homo sapiens BE2C
+BE2C	ENCSR009KWQ	ENCFF744XSP	1420045	1	neural cell;stem cell;cancer cell;neuroblastoma cell	brain	Homo sapiens BE2C
+BJ	ENCSR000EME	ENCFF876DOW	981356	1	connective tissue cell;fibroblast	skin of body;connective tissue;penis	Homo sapiens BJ
+C803	ENCSR000ELI	ENCFF197UWV	1722836	1	epithelial cell	epithelium;nose	Homo sapiens C803
+CMK	ENCSR000EMN	ENCFF273GJR	754822	1	cancer cell;hematopoietic cell;myeloid cell	bodily fluid;bone marrow;blood;bone element	Homo sapiens CMK
+COLO829	ENCSR000EIN	ENCFF199VFY	1234319	1	connective tissue cell;cancer cell;fibroblast	connective tissue;skin of body	Homo sapiens COLO829
+CWRU1	ENCSR000EKI	ENCFF114SKF	2169493	1	induced pluripotent stem cell;stem cell	connective tissue	Homo sapiens CWRU1
+Caco-2	ENCSR000EMI	ENCFF806LJF	414724	1	cancer cell	large intestine;colon;intestine	Homo sapiens Caco-2
+Caco-2	ENCSR030HFV	ENCFF637OJO	1409603	1	cancer cell	large intestine;colon;intestine	Homo sapiens Caco-2
+Caco-2	ENCSR255STJ	ENCFF579UXQ	1457405	1	cancer cell	large intestine;colon;intestine	Homo sapiens Caco-2
+Caki2	ENCSR515EWI	ENCFF489RBX	1989181	1	epithelial cell;cancer cell	epithelium;kidney	Homo sapiens Caki2
+Calu3	ENCSR366NBE	ENCFF930GWQ	1326120	1	cancer cell		Homo sapiens Calu3
+D341Med	ENCSR000ELB	ENCFF677CTE	1495170	1		brain	Homo sapiens D341Med
+D721Med	ENCSR000ELA	ENCFF611NKL	1176962	1	neural cell	brain	Homo sapiens D721Med
+DND-41	ENCSR903SKE	ENCFF777LKL	1081136	1	hematopoietic cell;T cell;leukocyte	bodily fluid;blood	Homo sapiens DND-41
+Daoy	ENCSR346IHH	ENCFF615CKM	2852598	1	neural cell	brain	Homo sapiens Daoy
+EH	ENCSR548MMD	ENCFF221OUO	3848566	1	connective tissue cell;fibroblast	connective tissue;penis	Homo sapiens EH
+EL	ENCSR691MQJ	ENCFF787YLJ	2948259	1	connective tissue cell;fibroblast	connective tissue;penis	Homo sapiens EL
+ELF-1	ENCSR678ILN	ENCFF271EJP	3170414	1	stem cell;embryonic cell	embryo	Homo sapiens ELF-1
+ELR	ENCSR240TPI	ENCFF269JEF	3498717	1	connective tissue cell;fibroblast	connective tissue;penis	Homo sapiens ELR
+G401	ENCSR269SIA	ENCFF077YWQ	2549554	1	cancer cell	kidney	Homo sapiens G401
+GM03348	ENCSR000EIR	ENCFF900SLD	1874323	1	fibroblast	connective tissue;skin of body	Homo sapiens GM03348 genetically modified (insertion) using transduction targeting H. sapiens MYOD1
+GM03348	ENCSR000EIS	ENCFF160DIK	3731406	1	fibroblast	connective tissue;skin of body	Homo sapiens GM03348
+GM03348	ENCSR000EIT	ENCFF563SHX	3718394	1	fibroblast	connective tissue;skin of body	Homo sapiens GM03348 genetically modified (insertion) using transduction targeting H. sapiens MYOD1 treated with 3 μg/mL doxycycline for 10 days
+GM04503	ENCSR000EMO	ENCFF349BOE	1216474	1	fibroblast	connective tissue;skin of body	Homo sapiens GM04503
+GM04504	ENCSR000EMP	ENCFF291QRC	1314153	1	fibroblast	connective tissue;skin of body	Homo sapiens GM04504
+GM06990	ENCSR000EMQ	ENCFF593YOY	1284098	1	leukocyte;hematopoietic cell;B cell	bodily fluid;blood	Homo sapiens GM06990
+GM10248	ENCSR000EJB	ENCFF244DVV	3711668	1	leukocyte;hematopoietic cell;B cell	bodily fluid;blood	Homo sapiens GM10248
+GM10266	ENCSR000EJC	ENCFF126AGH	1080274	1	leukocyte;hematopoietic cell;B cell	bodily fluid;blood	Homo sapiens GM10266
+GM12864	ENCSR000EMR	ENCFF355GZH	709870	1	leukocyte;hematopoietic cell;B cell	bodily fluid;blood	Homo sapiens GM12864
+GM12865	ENCSR000EMS	ENCFF686WRG	2278377	1	hematopoietic cell;B cell;leukocyte	blood;bodily fluid	Homo sapiens GM12865
+GM12878	ENCSR000EMT	ENCFF073ORT	779359	1	hematopoietic cell;B cell;leukocyte	blood;bodily fluid	Homo sapiens GM12878
+GM12891	ENCSR000EJE	ENCFF758ZIM	986049	1	leukocyte;hematopoietic cell;B cell	bodily fluid;blood	Homo sapiens GM12891
+GM12892	ENCSR000EJF	ENCFF647DEH	1013790	1	leukocyte;hematopoietic cell;B cell	bodily fluid;blood	Homo sapiens GM12892
+GM13976	ENCSR000EJG	ENCFF535JRP	1255406	1	leukocyte;hematopoietic cell;B cell	bodily fluid;blood	Homo sapiens GM13976
+GM13977	ENCSR000EJH	ENCFF155GXQ	1193749	1	leukocyte;hematopoietic cell;B cell	bodily fluid;blood	Homo sapiens GM13977
+GM18507	ENCSR000EJI	ENCFF889DVN	576335	1	leukocyte;hematopoietic cell;B cell	lymphoid tissue	Homo sapiens GM18507
+GM19238	ENCSR000EJJ	ENCFF222KTR	928454	1	leukocyte;hematopoietic cell;B cell	bodily fluid;blood	Homo sapiens GM19238
+GM19239	ENCSR000EJK	ENCFF033MQB	848162	1	leukocyte;hematopoietic cell;B cell	bodily fluid;blood	Homo sapiens GM19239
+GM19240	ENCSR000EJL	ENCFF847DTY	761873	1	leukocyte;hematopoietic cell;B cell	bodily fluid;blood	Homo sapiens GM19240
+GM20000	ENCSR000EJM	ENCFF431DCA	1223301	1	leukocyte;hematopoietic cell;B cell	bodily fluid;blood	Homo sapiens GM20000
+GM23248	ENCSR217TAW	ENCFF767NOX	4331590	1	connective tissue cell;fibroblast	connective tissue;skin of body;limb	Homo sapiens GM23248
+GM23338	ENCSR004SUL	ENCFF666TNT	3799897	1	induced pluripotent stem cell;stem cell	skin of body	Homo sapiens GM23338 originated from GM23248
+GM23338	ENCSR108PUO	ENCFF580UGT	958248	1	induced pluripotent stem cell;stem cell	skin of body	Homo sapiens GM23338
+H1	ENCSR000EJN	ENCFF896QPX	1780799	1	embryonic cell;stem cell	embryo	Homo sapiens H1
+H1	ENCSR000EMU	ENCFF030XPN	597287	1	stem cell;embryonic cell	embryo	Homo sapiens H1
+H1	ENCSR951BNY	ENCFF643ZJV	1553165	1	embryonic cell;stem cell	embryo	Homo sapiens H1
+H4	ENCSR809CEA	ENCFF006TIO	2066731	1	epithelial cell	epithelium;brain	Homo sapiens H4
+H54	ENCSR000EJA	ENCFF224XHZ	907028	1	cancer cell	brain	Homo sapiens H54
+H7	ENCSR000EJO	ENCFF511POS	4961897	1	embryonic cell;stem cell	embryo	Homo sapiens H7
+H7	ENCSR000EMZ	ENCFF034TBM	4664219	1	embryonic cell;stem cell	embryo	Homo sapiens H7
+H9	ENCSR000EJP	ENCFF062PST	993726	1	embryonic cell;stem cell	embryo	Homo sapiens H9
+H9	ENCSR017OZH	ENCFF329IHN	2094385	1	embryonic cell;stem cell	embryo	Homo sapiens H9 S1 phase stably expressing CDT1, stably expressing GMNN
+H9	ENCSR275ICP	ENCFF097GAT	2611805	1	embryonic cell;stem cell	embryo	Homo sapiens H9
+H9	ENCSR662RIZ	ENCFF190JAO	1418327	1	embryonic cell;stem cell	embryo	Homo sapiens H9
+H9	ENCSR754LIN	ENCFF542HTX	2095040	1	embryonic cell;stem cell	embryo	Homo sapiens H9 G1 phase stably expressing CDT1, stably expressing GMNN
+H9	ENCSR943SYS	ENCFF177DSB	2587084	1	embryonic cell;stem cell	embryo	Homo sapiens H9 G2 phase stably expressing CDT1, stably expressing GMNN
+H9	ENCSR964WHY	ENCFF228RJT	1827452	1	embryonic cell;stem cell	embryo	Homo sapiens H9 G1b phase stably expressing CDT1, stably expressing GMNN
+HAP-1	ENCSR620QNS	ENCFF944IGS	1747344	1	cancer cell	bone marrow;bone element	Homo sapiens HAP-1
+HAP-1	ENCSR895KTN	ENCFF061YKH	1567383	1	cancer cell	bone marrow;bone element	Homo sapiens HAP-1
+HCEC 1CT	ENCSR038XTK	ENCFF470CHM	2467878	1	epithelial cell	large intestine;colon;intestine	Homo sapiens HCEC 1CT
+HCT116	ENCSR000ENM	ENCFF284GHT	880034	1	epithelial cell;cancer cell	large intestine;colon;epithelium;intestine	Homo sapiens HCT116
+HCT116	ENCSR129EWE	ENCFF152IBX	987416	1	epithelial cell;cancer cell	large intestine;epithelium;colon;intestine	Homo sapiens HCT116 genetically modified (insertion) using CRISPR inserting O. sativa LOC4335696, (insertion) using CRISPR targeting H. sapiens CDK7
+HCT116	ENCSR477IQW	ENCFF685PYY	599953	1	epithelial cell;cancer cell	large intestine;epithelium;colon;intestine	Homo sapiens HCT116 genetically modified (insertion) using CRISPR inserting O. sativa LOC4335696, (insertion) using CRISPR targeting H. sapiens CTCF
+HCT116	ENCSR498JAW	ENCFF474PJP	1151792	1	epithelial cell;cancer cell	large intestine;epithelium;colon;intestine	Homo sapiens HCT116 genetically modified (insertion) using CRISPR inserting O. sativa LOC4335696, (insertion) using CRISPR targeting H. sapiens MED14 treated with 1 μM 5-Phenyl-1H-indole-3-acetic acid for 6 hours
+HCT116	ENCSR521WNU	ENCFF498OAK	1273384	1	epithelial cell;cancer cell	large intestine;epithelium;colon;intestine	Homo sapiens HCT116 genetically modified (insertion) using CRISPR inserting O. sativa LOC4335696, (insertion) using CRISPR targeting H. sapiens BRD4 treated with 1 μM 5-Phenyl-1H-indole-3-acetic acid for 6 hours
+HCT116	ENCSR542UWN	ENCFF706PLX	669799	1	epithelial cell;cancer cell	large intestine;epithelium;colon;intestine	Homo sapiens HCT116 genetically modified (insertion) using CRISPR inserting O. sativa LOC4335696, (insertion) using CRISPR targeting H. sapiens SMARCA5 treated with 1 μM 5-Phenyl-1H-indole-3-acetic acid for 6 hours
+HCT116	ENCSR595CME	ENCFF701EPV	1132714	1	epithelial cell;cancer cell	large intestine;epithelium;colon;intestine	Homo sapiens HCT116 genetically modified (insertion) using CRISPR inserting O. sativa LOC4335696, (insertion) using CRISPR targeting H. sapiens POLR2A treated with 1 μM 5-Phenyl-1H-indole-3-acetic acid for 6 hours
+HCT116	ENCSR690ADK	ENCFF628HOA	1146558	1	epithelial cell;cancer cell	large intestine;epithelium;colon;intestine	Homo sapiens HCT116 genetically modified (insertion) using CRISPR inserting O. sativa LOC4335696, (insertion) using CRISPR targeting H. sapiens SMARCA5
+HCT116	ENCSR694YJR	ENCFF508FIZ	1354170	1	epithelial cell;cancer cell	large intestine;epithelium;colon;intestine	Homo sapiens HCT116 genetically modified (insertion) using CRISPR inserting O. sativa LOC4335696, (insertion) using CRISPR targeting H. sapiens MED14
+HCT116	ENCSR702VYW	ENCFF371VYT	742746	1	epithelial cell;cancer cell	large intestine;epithelium;colon;intestine	Homo sapiens HCT116 genetically modified (insertion) using CRISPR inserting O. sativa LOC4335696, (insertion) using CRISPR targeting H. sapiens CTCF treated with 1 μM 5-Phenyl-1H-indole-3-acetic acid for 6 hours
+HCT116	ENCSR795ZKB	ENCFF497IMR	1188955	1	epithelial cell;cancer cell	large intestine;epithelium;colon;intestine	Homo sapiens HCT116 genetically modified (insertion) using CRISPR inserting O. sativa LOC4335696, (insertion) using CRISPR targeting H. sapiens SUPT16H treated with 1 μM 5-Phenyl-1H-indole-3-acetic acid for 6 hours
+HCT116	ENCSR811COL	ENCFF524SXZ	1124578	1	epithelial cell;cancer cell	large intestine;epithelium;colon;intestine	Homo sapiens HCT116 genetically modified (insertion) using CRISPR inserting O. sativa LOC4335696, (insertion) using CRISPR targeting H. sapiens BRD4
+HCT116	ENCSR823GSV	ENCFF677GUW	795006	1	epithelial cell;cancer cell	large intestine;epithelium;colon;intestine	Homo sapiens HCT116 genetically modified (insertion) using CRISPR inserting O. sativa LOC4335696, (insertion) using CRISPR targeting H. sapiens RAD21
+HCT116	ENCSR867ITQ	ENCFF245SHN	1680149	1	epithelial cell;cancer cell	large intestine;epithelium;colon;intestine	Homo sapiens HCT116 genetically modified (insertion) using CRISPR inserting O. sativa LOC4335696, (insertion) using CRISPR targeting H. sapiens CDK7 treated with 1 μM 5-Phenyl-1H-indole-3-acetic acid for 6 hours
+HCT116	ENCSR878VJL	ENCFF972YNR	932016	1	epithelial cell;cancer cell	large intestine;epithelium;colon;intestine	Homo sapiens HCT116 genetically modified (insertion) using CRISPR inserting O. sativa LOC4335696, (insertion) using CRISPR targeting H. sapiens POLR2A
+HCT116	ENCSR980GWI	ENCFF461INB	711305	1	epithelial cell;cancer cell	large intestine;epithelium;colon;intestine	Homo sapiens HCT116 genetically modified (insertion) using CRISPR inserting O. sativa LOC4335696, (insertion) using CRISPR targeting H. sapiens SUPT16H
+HEK293T	ENCSR000EJR	ENCFF127KSH	2178264	1	epithelial cell	epithelium;kidney	Homo sapiens HEK293T
+HFF-Myc	ENCSR000ENR	ENCFF423CAT	1047757	1	connective tissue cell;fibroblast	connective tissue;penis	Homo sapiens HFF-Myc originated from foreskin fibroblast
+HFFc6	ENCSR672EWY	ENCFF462ILY	1730063	1	connective tissue cell;fibroblast	connective tissue;penis	Homo sapiens HFFc6
+HK-2	ENCSR634YVQ	ENCFF483SPX	1279471	1	epithelial cell	epithelium;kidney	Homo sapiens HK-2
+HL-60	ENCSR000ENU	ENCFF403PMV	987278	1	cancer cell;leukocyte;hematopoietic cell	bodily fluid;blood	Homo sapiens HL-60
+HL-60	ENCSR889WKL	ENCFF773SFA	1459372	1	cancer cell;leukocyte;hematopoietic cell	bodily fluid;blood	Homo sapiens HL-60
+HPDE6-E6E7	ENCSR000EJX	ENCFF062RTM	988746	1	epithelial cell	epithelium;pancreas;exocrine gland	Homo sapiens HPDE6-E6E7
+HS-27A	ENCSR000EMF	ENCFF766WBR	959223	1	epithelial cell	epithelium;bone marrow;bone element	Homo sapiens HS-27A
+HS-5	ENCSR000EMG	ENCFF998FZY	1227245	1	connective tissue cell;fibroblast	connective tissue;bone marrow;bone element	Homo sapiens HS-5
+HT-29	ENCSR814KRX	ENCFF189LQA	2441214	1	epithelial cell;cancer cell	large intestine;epithelium;colon;intestine	Homo sapiens HT-29
+HT1080	ENCSR000FDI	ENCFF748IZS	2874727	1	epithelial cell;cancer cell	connective tissue;epithelium	Homo sapiens HT1080
+HTR-8/SVneo	ENCSR000EKC	ENCFF499NJC	995558	1		placenta;extraembryonic component;embryo	Homo sapiens HTR-8/SVneo
+HeLa-S3	ENCSR000EJS	ENCFF061IBV	1068219	1	epithelial cell;cancer cell	epithelium;uterus	Homo sapiens HeLa-S3 treated with interferon alpha for 4 hours
+HeLa-S3	ENCSR000EJT	ENCFF888QGO	943406	1	epithelial cell;cancer cell	epithelium;uterus	Homo sapiens HeLa-S3
+HeLa-S3	ENCSR000ENO	ENCFF653WTU	809394	1	epithelial cell;cancer cell	epithelium;uterus	Homo sapiens HeLa-S3 G1b phase
+HeLa-S3	ENCSR959ZXU	ENCFF950NDW	2986410	1	epithelial cell;cancer cell	epithelium;uterus	Homo sapiens HeLa-S3
+HepG2	ENCSR000EJV	ENCFF341XEM	894066	1	epithelial cell;cancer cell	endocrine gland;liver;epithelium;exocrine gland	Homo sapiens HepG2
+HepG2	ENCSR149XIL	ENCFF209DJG	1795491	1	cancer cell;epithelial cell	epithelium;endocrine gland;exocrine gland;liver	Homo sapiens HepG2
+HuH-7	ENCSR000EKD	ENCFF920PDE	1013355	1	epithelial cell;cancer cell	exocrine gland;epithelium;liver;endocrine gland	Homo sapiens HuH-7
+HuH-7.5	ENCSR000EKE	ENCFF628BKW	825145	1	epithelial cell;cancer cell	exocrine gland;epithelium;liver;endocrine gland	Homo sapiens HuH-7.5
+IMR-90	ENCSR000EKG	ENCFF221SZF	1826757	1	connective tissue cell;fibroblast	connective tissue;lung	Homo sapiens IMR-90
+IMR-90	ENCSR477RTP	ENCFF530ISG	3140992	1	connective tissue cell;fibroblast	lung;connective tissue	Homo sapiens IMR-90
+Ishikawa	ENCSR000EIO	ENCFF652LDN	1510002	1	cancer cell	uterus	Homo sapiens Ishikawa treated with 10 nM 17β-estradiol for 30 minutes
+Ishikawa	ENCSR000EIP	ENCFF855FJP	2317875	1	cancer cell	uterus	Homo sapiens Ishikawa treated with 0.02% dimethyl sulfoxide for 1 hour
+Ishikawa	ENCSR000EKL	ENCFF826VVN	1173848	1	cancer cell	uterus	Homo sapiens Ishikawa treated with 100 nM  4-hydroxy-tamoxifen for 30 minutes
+Ishikawa	ENCSR000EKM	ENCFF188LXR	1195127	1	cancer cell	uterus	Homo sapiens Ishikawa treated with 10 nM 17β-estradiol for 30 minutes
+Jurkat, Clone E6-1	ENCSR000EOS	ENCFF785KPP	1312176	1	T cell;cancer cell;leukocyte;hematopoietic cell	bodily fluid;blood	Homo sapiens Jurkat, Clone E6-1
+K562	ENCSR000EKN	ENCFF218UJY	4861080	1	cancer cell;leukocyte;hematopoietic cell	bodily fluid;blood	Homo sapiens K562 treated with 1 μM vorinostat for 72 hours
+K562	ENCSR000EKO	ENCFF341HJW	1235941	1	cancer cell;leukocyte;hematopoietic cell	bodily fluid;blood	Homo sapiens K562 treated with 0.05% dimethyl sulfoxide for 72 hours
+K562	ENCSR000EKP	ENCFF541VNT	3945251	1	cancer cell;leukocyte;hematopoietic cell	bodily fluid;blood	Homo sapiens K562 G2 phase
+K562	ENCSR000EKQ	ENCFF336JZY	3775281	1	cancer cell;leukocyte;hematopoietic cell	bodily fluid;blood	Homo sapiens K562 G1 phase
+K562	ENCSR000EKR	ENCFF369DIS	1021720	1	cancer cell;leukocyte;hematopoietic cell	bodily fluid;blood	Homo sapiens K562 treated with 500 μM sodium butyrate for 72 hours
+K562	ENCSR000EKS	ENCFF274YGF	1348006	1	leukocyte;cancer cell;hematopoietic cell	bodily fluid;blood	Homo sapiens K562
+K562	ENCSR000EOT	ENCFF821KDJ	2371334	1	hematopoietic cell;cancer cell;leukocyte	blood;bodily fluid	Homo sapiens K562
+KBM-7	ENCSR426IEA	ENCFF425SBG	2134441	1	cancer cell	bone marrow;bone element	Homo sapiens KBM-7
+Karpas-422	ENCSR019JDO	ENCFF962TGH	3352062	1	leukocyte;hematopoietic cell;B cell	bodily fluid;lymph node;blood	Homo sapiens Karpas-422
+L1-S8	ENCSR314EZY	ENCFF267EVA	2377200	1	induced pluripotent stem cell;stem cell	bone marrow;bone element	Homo sapiens L1-S8
+L1-S8R	ENCSR746ZPP	ENCFF320SBP	2266103	1	stem cell;induced pluripotent stem cell	bone marrow;bone element	Homo sapiens L1-S8R
+LHCN-M2	ENCSR000EPE	ENCFF919FRQ	3234784	1	myoblast;embryonic cell	musculature of body	Homo sapiens LHCN-M2
+LNCaP clone FGC	ENCSR000EKT	ENCFF038XNG	1588682	1	epithelial cell;cancer cell	epithelium;prostate gland	Homo sapiens LNCaP clone FGC
+LNCaP clone FGC	ENCSR000EKU	ENCFF570MWX	1257678	1	epithelial cell;cancer cell	epithelium;prostate gland	Homo sapiens LNCaP clone FGC treated with 1 nM 17β-hydroxy-17-methylestra-4,9,11-trien-3-one for 12 hours
+LNCaP clone FGC	ENCSR000EPF	ENCFF535OEM	1446919	1	epithelial cell;cancer cell	epithelium;prostate gland	Homo sapiens LNCaP clone FGC
+LoVo	ENCSR503BEM	ENCFF586BVY	1476529	1	epithelial cell;cancer cell	large intestine;epithelium;colon;intestine	Homo sapiens LoVo
+M059J	ENCSR000EPG	ENCFF824JFJ	3959441	1	neural cell;cancer cell	brain	Homo sapiens M059J
+MCF 10A	ENCSR385SZQ	ENCFF075MOM	3049604	1	epithelial cell	mammary gland;epithelium;exocrine gland	Homo sapiens MCF 10A treated with 1 μM tamoxifen for 6 hours
+MCF 10A	ENCSR752EPH	ENCFF590ZCD	3699383	1	epithelial cell	mammary gland;epithelium;exocrine gland	Homo sapiens MCF 10A treated with 1 μM tamoxifen for 24 hours
+MCF 10A	ENCSR789VGQ	ENCFF950AKY	2903962	1	epithelial cell	mammary gland;epithelium;exocrine gland	Homo sapiens MCF 10A
+MCF-7	ENCSR000EKV	ENCFF522NDW	1080388	1	epithelial cell;cancer cell	mammary gland;epithelium;exocrine gland	Homo sapiens MCF-7
+MCF-7	ENCSR000EKW	ENCFF774JMS	1635547	1	epithelial cell;cancer cell	mammary gland;epithelium;exocrine gland	Homo sapiens MCF-7 expressing RNAi
+MCF-7	ENCSR000EKX	ENCFF066MNS	1480978	1	epithelial cell;cancer cell	mammary gland;epithelium;exocrine gland	Homo sapiens MCF-7 expressing RNAi targeting H. sapiens CTCF
+MCF-7	ENCSR000EKY	ENCFF056CWU	872083	1	epithelial cell;cancer cell	mammary gland;epithelium;exocrine gland	Homo sapiens MCF-7 treated with 10 mM lactate for 24 hours
+MCF-7	ENCSR000EKZ	ENCFF545USI	1238858	1	epithelial cell;cancer cell	mammary gland;epithelium;exocrine gland	Homo sapiens MCF-7
+MCF-7	ENCSR000EPH	ENCFF229SJW	2146978	1	epithelial cell;cancer cell	exocrine gland;mammary gland;epithelium	Homo sapiens MCF-7
+MCF-7	ENCSR000EPI	ENCFF479AOS	1919492	1	epithelial cell;cancer cell	mammary gland;epithelium;exocrine gland	Homo sapiens MCF-7 treated with 100 nM estradiol for 1 hour
+MG63	ENCSR083STA	ENCFF948CBT	3004261	1	cancer cell	bone element	Homo sapiens MG63
+MG63	ENCSR443YJP	ENCFF776STX	1783848	1	cancer cell	bone element	Homo sapiens MG63
+MM.1S	ENCSR458LIB	ENCFF742USA	1919993	1	cancer cell;leukocyte;hematopoietic cell;B cell	bodily fluid;blood	Homo sapiens MM.1S
+NAMALWA	ENCSR301OGM	ENCFF998IFU	2096716	1	leukocyte;hematopoietic cell;B cell	bodily fluid;blood	Homo sapiens NAMALWA treated with Sendai virus for 2 hours
+NAMALWA	ENCSR662HMO	ENCFF788GHJ	1978842	1	hematopoietic cell;B cell;leukocyte	blood;bodily fluid	Homo sapiens NAMALWA
+NB4	ENCSR000EPL	ENCFF603IUN	2886450	1	cancer cell	bone marrow;bone element	Homo sapiens NB4
+NCI-H226	ENCSR265TEK	ENCFF581PQP	2543643	1	cancer cell	lung	Homo sapiens NCI-H226
+NCI-H460	ENCSR000FJH	ENCFF274CFC	1025677	1	cancer cell;epithelial cell	lung;epithelium	Homo sapiens NCI-H460
+NCI-H929	ENCSR090SMP	ENCFF757IJO	1607206	1	hematopoietic cell;B cell;cancer cell;leukocyte	bone element;bone marrow	Homo sapiens NCI-H929
+NT2/D1	ENCSR000EPS	ENCFF010SHY	1054595	1	epithelial cell;cancer cell	epithelium;testis;gonad	Homo sapiens NT2/D1
+OCI-LY7	ENCSR489NAM	ENCFF903CVK	1468506	1	cancer cell;leukocyte;hematopoietic cell;B cell	bodily fluid;blood	Homo sapiens OCI-LY7
+PC-3	ENCSR052AWE	ENCFF971OHV	3690592	1	cancer cell	prostate gland	Homo sapiens PC-3
+PC-9	ENCSR781TYE	ENCFF424GSV	1224313	1	cancer cell	lung	Homo sapiens PC-9
+PC-9	ENCSR940NLN	ENCFF233UDE	2640601	1	cancer cell	lung	Homo sapiens PC-9
+Panc1	ENCSR000EPT	ENCFF115TDX	529277	1	epithelial cell;cancer cell	pancreas;epithelium	Homo sapiens Panc1
+RCC	ENCSR337IRF	ENCFF820SQD	3599507	1	cancer cell	kidney	Homo sapiens RCC
+RCC 7860	ENCSR037PGI	ENCFF933SKA	1604812	1	epithelial cell;cancer cell	epithelium;kidney	Homo sapiens RCC 7860
+RKO	ENCSR429RHR	ENCFF119ZND	2034217	1	cancer cell;epithelial cell	colon;large intestine;epithelium;intestine	Homo sapiens RKO
+RPMI7951	ENCSR000EPV	ENCFF074VYU	3079469	1	cancer cell;epithelial cell	epithelium;skin of body	Homo sapiens RPMI7951
+RPMI8226	ENCSR594NOE	ENCFF652FDR	2197671	1	cancer cell;leukocyte;hematopoietic cell;B cell	bodily fluid;blood	Homo sapiens RPMI8226
+RWPE1	ENCSR000ELP	ENCFF383AGH	1502585	1	epithelial cell	epithelium;prostate gland	Homo sapiens RWPE1
+RWPE2	ENCSR306BHE	ENCFF939OBM	1189733	1	epithelial cell	epithelium;prostate gland	Homo sapiens RWPE2
+SJCRH30	ENCSR000FFJ	ENCFF669ZOP	3173044	1	connective tissue cell;fibroblast;cancer cell	connective tissue;musculature of body	Homo sapiens SJCRH30
+SJCRH30	ENCSR506QJJ	ENCFF993DGY	1592985	1	connective tissue cell;fibroblast;cancer cell	musculature of body;connective tissue	Homo sapiens SJCRH30
+SJSA1	ENCSR520WTV	ENCFF317YIX	1570920	1	cancer cell	bone element	Homo sapiens SJSA1
+SJSA1	ENCSR620WAR	ENCFF230FYF	2115750	1	cancer cell	bone element	Homo sapiens SJSA1
+SK-MEL-5	ENCSR000FEK	ENCFF798RKP	2401121	1	cancer cell;epithelial cell	epithelium;skin of body	Homo sapiens SK-MEL-5
+SK-N-DZ	ENCSR000FJL	ENCFF151EMN	2920507	1	neural cell;cancer cell;stem cell;neuroblastoma cell	brain	Homo sapiens SK-N-DZ treated with dimethyl sulfoxide for 72 hours
+SK-N-DZ	ENCSR946MVP	ENCFF514OME	2086736	1	neural cell;stem cell;cancer cell;neuroblastoma cell	brain	Homo sapiens SK-N-DZ
+SK-N-MC	ENCSR000EPY	ENCFF377JKG	759811	1	epithelial cell;cancer cell	epithelium;brain	Homo sapiens SK-N-MC
+SK-N-SH	ENCSR000ELQ	ENCFF752OZB	1752043	1	cancer cell;neuroblastoma cell	brain	Homo sapiens SK-N-SH
+SK-N-SH	ENCSR000EPZ	ENCFF401RUD	1614131	1	neuroblastoma cell;cancer cell	brain	Homo sapiens SK-N-SH treated with 6 μM all-trans-retinoic acid for 48 hours
+SW480	ENCSR217SET	ENCFF044QJS	2047762	1	epithelial cell;cancer cell	large intestine;epithelium;colon;intestine	Homo sapiens SW480
+T47D	ENCSR000ELS	ENCFF593WAF	3093446	1	epithelial cell;cancer cell	mammary gland;epithelium;exocrine gland	Homo sapiens T47D treated with 10 nM 17β-estradiol for 30 minutes
+T47D	ENCSR000ELT	ENCFF606YYY	710853	1	epithelial cell;cancer cell	mammary gland;epithelium;exocrine gland	Homo sapiens T47D
+T47D	ENCSR000EQB	ENCFF204PXK	2679307	1	cancer cell;epithelial cell	mammary gland;epithelium;exocrine gland	Homo sapiens T47D
+WERI-Rb-1	ENCSR000EQL	ENCFF120TDC	1321682	1	neural cell;cancer cell	eye	Homo sapiens WERI-Rb-1
+WERI-Rb-1	ENCSR218FSP	ENCFF271TYA	1722343	1	neural cell;cancer cell	eye	Homo sapiens WERI-Rb-1
+WI38	ENCSR000EQM	ENCFF206IHG	984935	1	connective tissue cell;fibroblast	lung;connective tissue	Homo sapiens WI38 stably expressing RAF1 treated with 20 nM afimoxifene for 72 hours
+WI38	ENCSR000EQN	ENCFF482TWZ	883322	1	connective tissue cell;fibroblast	lung;connective tissue	Homo sapiens WI38 stably expressing RAF1
+WTC11	ENCSR785ZUI	ENCFF854DSG	1301424	1	connective tissue cell;fibroblast;induced pluripotent stem cell;stem cell	connective tissue;skin of body	Homo sapiens WTC11
+iPS DF 19.11	ENCSR383SNM	ENCFF607FJQ	2913048	1	induced pluripotent stem cell;stem cell	skin of prepuce of penis;skin of body;penis	Homo sapiens iPS DF 19.11
+iPS DF 19.7	ENCSR440QMR	ENCFF005WXG	682024	1	induced pluripotent stem cell;stem cell	skin of prepuce of penis;skin of body;penis	Homo sapiens iPS DF 19.7
+iPS DF 4.7	ENCSR014FPY	ENCFF155VFF	566758	1	induced pluripotent stem cell;stem cell	skin of prepuce of penis;skin of body;penis	Homo sapiens iPS DF 4.7
+iPS DF 6.9	ENCSR261SMF	ENCFF265QPL	670419	1	induced pluripotent stem cell;stem cell	skin of prepuce of penis;skin of body;penis	Homo sapiens iPS DF 6.9
+iPS-NIHi11	ENCSR000EKJ	ENCFF790CEH	3487241	1	induced pluripotent stem cell;stem cell	skin of body	Homo sapiens iPS-NIHi11 originated from AG20443
+iPS-NIHi7	ENCSR000EKK	ENCFF076QJV	3852857	1	induced pluripotent stem cell;stem cell	skin of body	Homo sapiens iPS-NIHi7 originated from AG08395
+urothelium cell line	ENCSR000ELU	ENCFF725XOR	1352572	1		epithelium	Homo sapiens urothelium cell line treated with UT189 for 1 hour
+urothelium cell line	ENCSR000ELV	ENCFF996COV	2468976	1		epithelium	Homo sapiens urothelium cell line

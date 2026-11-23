@@ -231,3 +231,7 @@ Verdict: CLOSED IN CARCINOMA if >= 80% of positive-control lines have active Ig 
 <= the mean chance rate + 0.05; OPEN IN CARCINOMA if the carcinoma rate is >= 0.3 and exceeds chance (one-sided
 binomial P < 0.001); otherwise INCONCLUSIVE. Exploratory: Ig constant RNA (Amendment 7) of carcinoma lines with
 and without active loci; SCLC lines reported separately.
+Note added after the Amendment 9 result (exploratory, not part of the verdict): the pre-specified rule required the
+kappa J-C element, which lambda-expressing B-cell lines can lose by kappa-deleting rearrangement; the heavy-chain
+element alone, and the heavy-chain element with either light-chain J-C element (IGLJ cluster to IGLC7), are reported
+as exploratory.
