@@ -155,13 +155,13 @@ fn main() -> Result<()> {
     // model list: normalised name -> (model_id, cancer_type)
     let mut s = String::new();
     flate2::read::GzDecoder::new(std::fs::File::open(mlist)?).read_to_string(&mut s)?;
-    let mut ml = s.lines();
-    let head = csv_split(ml.next().unwrap());
+    let recs = cigg::csv_records(&s);
+    let mut ml = recs.into_iter();
+    let head = ml.next().unwrap();
     let col = |n: &str| head.iter().position(|x| x == n).unwrap();
     let (c_id, c_name, c_syn, c_ct) = (col("model_id"), col("model_name"), col("synonyms"), col("cancer_type"));
     let mut cmp: HashMap<String, (String, String)> = HashMap::new();
-    for l in ml {
-        let x = csv_split(l);
+    for x in ml {
         if x.len() <= c_ct {
             continue;
         }

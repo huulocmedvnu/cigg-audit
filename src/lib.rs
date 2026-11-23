@@ -99,3 +99,31 @@ impl Agg {
         keys.iter().map(|g| (self.genes.get(g).copied().unwrap_or(0) as f64).sqrt()).collect()
     }
 }
+
+/// Parse CSV text with quoted fields (commas, doubled quotes and line breaks inside quotes).
+pub fn csv_records(text: &str) -> Vec<Vec<String>> {
+    let mut out = Vec::new();
+    let (mut row, mut cur, mut q) = (Vec::new(), String::new(), false);
+    let mut it = text.chars().peekable();
+    while let Some(ch) = it.next() {
+        match ch {
+            '"' if q && it.peek() == Some(&'"') => {
+                cur.push('"');
+                it.next();
+            }
+            '"' => q = !q,
+            ',' if !q => row.push(std::mem::take(&mut cur)),
+            '\r' if !q => {}
+            '\n' if !q => {
+                row.push(std::mem::take(&mut cur));
+                out.push(std::mem::take(&mut row));
+            }
+            _ => cur.push(ch),
+        }
+    }
+    if !cur.is_empty() || !row.is_empty() {
+        row.push(cur);
+        out.push(row);
+    }
+    out
+}

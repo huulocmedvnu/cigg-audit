@@ -234,14 +234,14 @@ fn main() -> Result<()> {
     std::fs::create_dir_all(odir)?;
     let mut s = String::new();
     flate2::read::GzDecoder::new(std::fs::File::open(mlist)?).read_to_string(&mut s)?;
-    let mut lines = s.lines();
-    let head = csv_split(lines.next().unwrap());
+    let recs = cigg::csv_records(&s);
+    let mut lines = recs.into_iter();
+    let head = lines.next().unwrap();
     let col = |n: &str| head.iter().position(|x| x == n).unwrap();
     let (c_id, c_ct, c_tis, c_ccle) = (col("model_id"), col("cancer_type"), col("tissue"), col("CCLE_ID"));
     let mut models: HashMap<String, Model> = HashMap::new();
     let mut ccle: HashMap<String, String> = HashMap::new();
-    for l in lines {
-        let x = csv_split(l);
+    for x in lines {
         if x.len() <= c_ccle {
             continue;
         }

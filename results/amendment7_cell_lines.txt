@@ -1,15 +1,15 @@
-R1 RNA Ig constant TPM: myeloma n 24 median 12836; B lymphoma n 59 median 6151; carcinoma n 774 median 1.08, fraction >= 10 TPM 0.075, >= 100 TPM 0.004
-P1 ProCan Myeloma	lines 14	Ig constant protein detected 11 (78.6%)	median log2 intensity (detected) 8.09	median genes quantified 2
-P1 ProCan BLymphoma	lines 45	Ig constant protein detected 41 (91.1%)	median log2 intensity (detected) 6.61	median genes quantified 2
-P1 ProCan Carcinoma	lines 530	Ig constant protein detected 253 (47.7%)	median log2 intensity (detected) 3.39	median genes quantified 0
-P1 ProCan Other	lines 326	Ig constant protein detected 176 (54.0%)	median log2 intensity (detected) 3.36	median genes quantified 1
-P1 ProCan myeloma - carcinoma median Ig protein (detected lines) 4.70 log2
-P2 ProCan carcinoma: Spearman Ig protein vs Ig RNA 0.068 (P 2.79e-1, n 252); vs serum index 0.070 (P 2.76e-1, n 244)
+R1 RNA Ig constant TPM: myeloma n 25 median 12808; B lymphoma n 63 median 6151; carcinoma n 812 median 1.00, fraction >= 10 TPM 0.073, >= 100 TPM 0.004
+P1 ProCan Myeloma	lines 15	Ig constant protein detected 12 (80.0%)	median log2 intensity (detected) 7.80	median genes quantified 2
+P1 ProCan BLymphoma	lines 48	Ig constant protein detected 44 (91.7%)	median log2 intensity (detected) 6.56	median genes quantified 2
+P1 ProCan Carcinoma	lines 540	Ig constant protein detected 258 (47.8%)	median log2 intensity (detected) 3.38	median genes quantified 0
+P1 ProCan Other	lines 345	Ig constant protein detected 184 (53.3%)	median log2 intensity (detected) 3.46	median genes quantified 1
+P1 ProCan myeloma - carcinoma median Ig protein (detected lines) 4.43 log2
+P2 ProCan carcinoma: Spearman Ig protein vs Ig RNA 0.052 (P 4.08e-1, n 257); vs serum index 0.064 (P 3.14e-1, n 249)
 VERDICT ProCan NO INTRINSIC IG IN CARCINOMA LINES
 P1 CCLE_TMT Myeloma	lines 6	Ig constant protein detected 6 (100.0%)	median log2 intensity (detected) 6.58	median genes quantified 2
 P1 CCLE_TMT BLymphoma	lines 8	Ig constant protein detected 8 (100.0%)	median log2 intensity (detected) 6.35	median genes quantified 4
-P1 CCLE_TMT Carcinoma	lines 257	Ig constant protein detected 257 (100.0%)	median log2 intensity (detected) 0.63	median genes quantified 2
-P1 CCLE_TMT Other	lines 84	Ig constant protein detected 84 (100.0%)	median log2 intensity (detected) 0.88	median genes quantified 2
+P1 CCLE_TMT Carcinoma	lines 263	Ig constant protein detected 263 (100.0%)	median log2 intensity (detected) 0.63	median genes quantified 2
+P1 CCLE_TMT Other	lines 94	Ig constant protein detected 94 (100.0%)	median log2 intensity (detected) 0.89	median genes quantified 2
 P1 CCLE_TMT myeloma - carcinoma median Ig protein (detected lines) 5.95 log2
-P2 CCLE_TMT carcinoma: Spearman Ig protein vs Ig RNA -0.036 (P 5.70e-1, n 256); vs serum index -0.061 (P 4.93e-1, n 127)
+P2 CCLE_TMT carcinoma: Spearman Ig protein vs Ig RNA -0.030 (P 6.34e-1, n 262); vs serum index -0.049 (P 5.83e-1, n 130)
 VERDICT CCLE_TMT NO INTRINSIC IG IN CARCINOMA LINES
