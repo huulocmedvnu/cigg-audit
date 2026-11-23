@@ -5,7 +5,8 @@
 use anyhow::{bail, Context, Result};
 use flate2::{write::GzEncoder, Compression};
 use hdf5::types::{VarLenAscii, VarLenUnicode};
-use loyscope::{prefetch_csr, row_ranges};
+use cigg::fastcsr::prefetch_csr;
+use loyscope::row_ranges;
 use rayon::prelude::*;
 use std::io::{BufWriter, Write};
 use std::sync::Arc;

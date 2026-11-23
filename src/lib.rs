@@ -1,3 +1,4 @@
+pub mod fastcsr;
 use std::collections::HashMap;
 
 pub const IGC: &[&str] = &[
