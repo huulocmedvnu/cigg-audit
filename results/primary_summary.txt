@@ -1,0 +1,50 @@
+datasets read 74, samples 5497, evaluable 1069, with comparison 1063
+ALL	n 1063	own_match 434 (40.8%)	chance 5.8%	P 6.60e-297	median_L 0.03	datasets 61
+CANCER	n 412	own_match 150 (36.4%)	chance 4.2%	P 4.23e-120	median_L -0.03	datasets 19
+NONCANCER	n 651	own_match 284 (43.6%)	chance 6.8%	P 8.25e-181	median_L 0.09	datasets 46
+tissue:airway	n 17	own_match 6 (35.3%)	chance 5.5%	P 2.77e-5	median_L 0.09	datasets 2
+tissue:ampulla of fallopian tube	n 5	own_match 1 (20.0%)	chance 16.7%	P 5.98e-1	median_L -3.53	datasets 1
+tissue:ascitic fluid	n 1	own_match 0 (0.0%)	chance 2.6%	P 1.00e0	median_L -9.31	datasets 1
+tissue:axilla	n 3	own_match 2 (66.7%)	chance 16.2%	P 6.94e-2	median_L -1.33	datasets 2
+tissue:basal ganglion	n 1	own_match 0 (0.0%)	chance 25.0%	P 1.00e0	median_L -0.76	datasets 1
+tissue:bladder	n 1	own_match 1 (100.0%)	chance 4.0%	P 4.00e-2	median_L 0.39	datasets 1
+tissue:blood	n 2	own_match 2 (100.0%)	chance 50.0%	P 2.50e-1	median_L 1.53	datasets 1
+tissue:brain	n 5	own_match 2 (40.0%)	chance 5.4%	P 5.55e-3	median_L -0.37	datasets 2
+tissue:breast	n 144	own_match 49 (34.0%)	chance 4.4%	P 1.31e-34	median_L 0.04	datasets 9
+tissue:chorioretinal region	n 19	own_match 16 (84.2%)	chance 5.3%	P 2.88e-18	median_L 0.15	datasets 1
+tissue:esophagus	n 4	own_match 3 (75.0%)	chance 5.4%	P 5.94e-4	median_L 0.42	datasets 2
+tissue:eyelid	n 1	own_match 1 (100.0%)	chance 2.7%	P 2.70e-2	median_L -0.22	datasets 1
+tissue:fallopian tube	n 4	own_match 2 (50.0%)	chance 2.9%	P 4.86e-3	median_L -6.63	datasets 2
+tissue:fimbria of fallopian tube	n 1	own_match 1 (100.0%)	chance 16.7%	P 1.67e-1	median_L 0.31	datasets 1
+tissue:intestine	n 125	own_match 40 (32.0%)	chance 5.0%	P 7.95e-24	median_L 0.08	datasets 10
+tissue:kidney	n 50	own_match 25 (50.0%)	chance 8.2%	P 4.17e-17	median_L 0.06	datasets 5
+tissue:labial gland	n 18	own_match 11 (61.1%)	chance 5.6%	P 3.44e-10	median_L 0.30	datasets 1
+tissue:lacrimal gland	n 1	own_match 0 (0.0%)	chance 2.7%	P 1.00e0	median_L 0.01	datasets 1
+tissue:liver	n 44	own_match 24 (54.5%)	chance 14.0%	P 8.45e-11	median_L -0.09	datasets 10
+tissue:lung	n 449	own_match 178 (39.6%)	chance 4.3%	P 9.08e-156	median_L 0.16	datasets 24
+tissue:lymph node	n 16	own_match 6 (37.5%)	chance 13.5%	P 1.09e-2	median_L 1.67	datasets 4
+tissue:marrow	n 1	own_match 1 (100.0%)	chance 20.0%	P 2.00e-1	median_L 0.54	datasets 1
+tissue:neck	n 2	own_match 1 (50.0%)	chance 20.0%	P 3.60e-1	median_L 0.47	datasets 1
+tissue:omentum	n 7	own_match 4 (57.1%)	chance 2.6%	P 1.42e-5	median_L -5.45	datasets 1
+tissue:optic choroid	n 3	own_match 3 (100.0%)	chance 33.3%	P 3.70e-2	median_L -1.87	datasets 1
+tissue:oral	n 29	own_match 9 (31.0%)	chance 4.5%	P 1.99e-6	median_L 0.21	datasets 3
+tissue:oropharynx	n 18	own_match 8 (44.4%)	chance 5.6%	P 2.40e-6	median_L -0.34	datasets 1
+tissue:ovary	n 11	own_match 3 (27.3%)	chance 4.6%	P 1.07e-2	median_L -4.68	datasets 2
+tissue:parietal peritoneum	n 1	own_match 1 (100.0%)	chance 2.6%	P 2.56e-2	median_L -3.40	datasets 1
+tissue:parotid gland	n 3	own_match 2 (66.7%)	chance 2.7%	P 2.15e-3	median_L -0.56	datasets 1
+tissue:peritoneum	n 3	own_match 1 (33.3%)	chance 2.6%	P 7.50e-2	median_L -3.75	datasets 1
+tissue:pleural effusion	n 2	own_match 0 (0.0%)	chance 0.5%	P 1.00e0	median_L 2.70	datasets 1
+tissue:respiratory airway	n 10	own_match 6 (60.0%)	chance 0.8%	P 4.87e-11	median_L 0.00	datasets 1
+tissue:right frontal lobe	n 1	own_match 1 (100.0%)	chance 25.0%	P 2.50e-1	median_L 0.26	datasets 1
+tissue:sclera	n 1	own_match 1 (100.0%)	chance 2.7%	P 2.70e-2	median_L 0.87	datasets 1
+tissue:skin	n 16	own_match 3 (18.8%)	chance 8.5%	P 1.50e-1	median_L -1.02	datasets 3
+tissue:spleen	n 8	own_match 3 (37.5%)	chance 15.0%	P 1.05e-1	median_L -0.16	datasets 2
+tissue:stomach	n 13	own_match 8 (61.5%)	chance 5.3%	P 6.17e-8	median_L 0.29	datasets 3
+tissue:sublingual gland	n 1	own_match 1 (100.0%)	chance 2.7%	P 2.70e-2	median_L 0.31	datasets 1
+tissue:thymus	n 9	own_match 4 (44.4%)	chance 22.8%	P 1.08e-1	median_L -0.96	datasets 3
+tissue:ureter	n 1	own_match 0 (0.0%)	chance 4.0%	P 1.00e0	median_L -0.04	datasets 1
+tissue:uterus	n 11	own_match 3 (27.3%)	chance 2.6%	P 2.38e-3	median_L -5.36	datasets 1
+tissue:vermiform appendix	n 1	own_match 1 (100.0%)	chance 4.0%	P 4.00e-2	median_L -0.27	datasets 1
+ALL(again)	n 1063	own_match 434 (40.8%)	chance 5.8%	P 6.60e-297	median_L 0.03	datasets 61
+tissues meeting ambient rule 2
+VERDICT INCONCLUSIVE

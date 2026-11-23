@@ -1,0 +1,3 @@
+thr 300	samples 101	rho(frac_mal,A) 0.638 P 1.82e-16	median R -0.01	median L 0.48	median frac_mal 0.465	median frac_tnk 0.548	VERDICT AMBIENT-EXPLAINED
+thr 1000	samples 101	rho(frac_mal,A) 0.680 P 2.88e-20	median R -0.12	median L 0.54	median frac_mal 0.100	median frac_tnk 0.148	VERDICT AMBIENT-EXPLAINED  (primary)
+thr 3000	samples 101	rho(frac_mal,A) 0.687 P 5.38e-21	median R -0.02	median L 0.42	median frac_mal 0.012	median frac_tnk 0.022	VERDICT AMBIENT-EXPLAINED
