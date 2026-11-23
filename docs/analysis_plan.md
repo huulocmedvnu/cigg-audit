@@ -119,3 +119,34 @@ Verdict:
   tumour contrast not more negative than the T/NK contrast by more than 1 log2 unit.
 - INTRINSIC: tumour Ig-high L > 2 in >= 2 of 3 patients and own-match <= 50%.
 - Otherwise INCONCLUSIVE.
+
+## Amendment 5: sensitivity, doublets and suspension type (fixed before these analyses)
+No result of P1, D1-D2 or N1 had been computed when this section was written.
+
+P1 Positive control (atlas, igfit evaluable samples). Intrinsic Ig is added in silico to the epithelial pool of
+   every evaluable sample at a fixed CPM c_m = m x (median epithelial Ig constant CPM over evaluable samples),
+   m in {0.3, 1, 3, 10, 30}, with no plasma-marker UMIs. Two profiles: (a) monoclonal, the pooled atlas plasma
+   profile with each family (heavy constant, kappa/lambda constant, IGHV, IGKV/IGLV) concentrated on its most
+   abundant gene; (b) foreign polyclonal, the pooled plasma profile of another dataset. L, own-match and the
+   load slope of Amendment 1 (epithelial class) are recomputed at each m with the original code paths.
+   POWERED if at m = 10 the median L > 2 for both profiles and the load slope falls below 0.5.
+
+D  Doublets (LuCA, Amendment 2 evaluable samples, Ig-high = Ig constant CPM >= 1000).
+   D1 = log2(median cell UMIs of Ig-high / Ig-low malignant cells) per sample; the same in T/NK cells.
+   D2 = fraction of Ig-high malignant cells whose Ig constant UMIs are >= 10% of the median Ig constant UMIs
+        of plasma cells of the same sample (a plasma-tumour doublet carries a whole plasma cell transcriptome).
+   DOUBLET-DOMINANT if median D2 >= 0.5 and median D1 >= 0.5. AMBIENT-CONSISTENT if median D2 <= 0.1 and
+   |median D1 (malignant) - median D1 (T/NK)| <= 0.5. Otherwise MIXED. Author doublet scores, when present,
+   are compared between Ig-high and Ig-low cells as exploratory.
+
+N1 Suspension type (atlas, Amendment 1 sample x class units, sample suspension = majority of its cells).
+   D = log2(Ig constant CPM of the class / Ig constant CPM of plasma cells). Nucleus preparations release
+   cytoplasmic Ig mRNA into the suspension while plasma nuclei retain mostly nascent Ig, so ambient Ig predicts
+   higher D in nucleus than in cell samples; intrinsic Ig predicts no difference. Contrast = median D(nucleus)
+   - median D(cell), per class, with a Mann-Whitney test, overall and within tissues that have both types.
+   AMBIENT-CONSISTENT if the epithelial contrast > 1 with P < 0.001 and the contrast is positive in >= 3 of 5
+   classes; INTRINSIC-CONSISTENT if the epithelial contrast is within [-0.5, 0.5] with >= 30 nucleus samples;
+   otherwise INCONCLUSIVE.
+
+E  Exploratory, no verdict: SCLC L of tumour cells with the plasma definition varied (Ig constant UMIs >= 20, 50,
+   100, 300, 1000 with plasma markers >= 5; and plasma markers >= 10 without an Ig threshold).
