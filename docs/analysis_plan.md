@@ -92,3 +92,30 @@ M1 (metastasis): Ig-high malignant fraction by origin/site (primary tumour, meta
    of malignant cells with sample-clustered terms: group, then group + log10(A) + T/NK Ig-high fraction.
    AMBIENT-MEDIATED if the group effect shrinks by >= 50% after adjustment and the T/NK Ig-high fraction
    differs between groups in the same direction; otherwise reported as unexplained.
+
+## Amendment 4: reanalysis of the SCLC libraries of Wu et al. 2023 (fixed before the full SCLC analysis)
+Disclosure: a marker-based class summary of one library (sc_P3_203) was looked at while the extraction ran.
+Input: per-barcode UMI counts of the panel (Ig constant and V genes, plasma markers, lineage and SCLC markers)
+from the 10 scRNA-seq libraries (3 patients, 5 sites). Total UMIs per barcode are not available.
+Barcodes: cell = >= 10 UMIs of non-Ig, non-plasma-marker, non-haemoglobin panel genes ("marker UMIs");
+soup = barcodes with 1-5 panel UMIs in total (empty droplets).
+Classes (largest marker score, minimum 3): tumour (INSM1, CHGA, SYP, NEUROD1, ASCL1), epithelial, T/NK,
+myeloid, fibroblast, endothelial, B; plasma = plasma-marker UMIs >= 5 and Ig constant UMIs >= 100.
+Ig-high tumour cell = >= 20 Ig constant UMIs.
+
+Tests per library:
+S1 L of pooled tumour cells and of Ig-high tumour cells versus plasma cells of the same library.
+S2 Repertoire fingerprint (Ig constant + V genes, square root, cosine) of tumour cells against the plasma cells
+   of the same library and of the libraries of the other two patients; own-match = own library ranks first.
+S3 Cosine of the tumour Ig profile with the soup Ig profile of the same library versus soups of the other
+   patients' libraries.
+S4 Ig UMIs per marker UMI in fibroblast and endothelial cells relative to tumour cells (the source paper
+   reports negligible fibroblast and endothelial Ig).
+S5 ASCL1 detection in Ig-high versus Ig-low tumour cells within marker-UMI quartiles; the same contrast for
+   CD3E in Ig-high versus Ig-low T/NK cells as the reference for an artefactual anticorrelation.
+
+Verdict:
+- AMBIENT: tumour L within [-1, 1] in >= 2 of 3 patients, own-match (S2) in >= 70% of libraries, and S5
+  tumour contrast not more negative than the T/NK contrast by more than 1 log2 unit.
+- INTRINSIC: tumour Ig-high L > 2 in >= 2 of 3 patients and own-match <= 50%.
+- Otherwise INCONCLUSIVE.
