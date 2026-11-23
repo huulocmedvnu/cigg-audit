@@ -201,3 +201,14 @@ Verdict:
 - INTRINSIC-SUPPORTED: >= 30% of carcinoma lines with TPM >= 10 and Ig protein correlated with Ig RNA (rho >= 0.3,
   P < 0.001).
 - Otherwise INCONCLUSIVE. The CCLE TMT set is analysed with the same rules as replication.
+
+## Amendment 8: reference for the RNA-protein correlation of Amendment 7 (fixed before analysis)
+Question: is the Ig constant RNA-protein correlation in carcinoma lines (P2) lower than expected for proteins
+whose RNA and protein were measured in separate experiments on the same lines?
+Reference: for every gene quantified by protein in >= 100 carcinoma lines that also have RNA-seq, Spearman rho of
+protein log2 intensity with log2(TPM + 0.01) over the carcinoma lines where the protein is quantified (the same
+rule as for Ig). Matched reference = genes whose RNA standard deviation (log2 scale, same lines) lies within
+0.75 to 1.33 times that of the Ig constant sum. Named reference: VIM, CDH1, EPCAM, KRT7, KRT20, CEACAM5, LCN2,
+S100P, AGR2, TFF1.
+Rule, per proteomics set: NOT TRACKING if the Ig rho lies below the 5th percentile of the matched reference;
+TRACKING if it lies above the median of the matched reference; otherwise INTERMEDIATE.
