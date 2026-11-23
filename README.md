@@ -54,6 +54,7 @@ bash workflow/01_extract.sh      # 74 datasets: download -> igx -> delete       
 bash workflow/02_atlas_tests.sh  # primary plan (igfit) and Amendment 1 (igamb)        (seconds)
 bash workflow/03_luca.sh         # Amendments 2 and 3 on LuCA (igluca, igcell, igmeta) (17.6 GB transferred)
 bash workflow/04_sclc.sh         # SCLC libraries: cSRA region queries -> samig -> sclcfit (network bound)
+bash workflow/05_checks.sh       # Amendment 5: positive control, suspension type, doublets, SCLC sensitivity (seconds)
 ```
 
 Optional: `python scripts/select_datasets.py config/datasets_rebuilt.tsv` rebuilds the dataset list from the
@@ -83,6 +84,8 @@ The summaries produced for the study are in `results/`.
 | `igmeta` | `igcell` outputs of LuCA | Amendment 3: per-gene definition, CD274 contrast, metastasis model |
 | `mkpanel` | Ensembl GTF | SCLC panel exons and merged query regions (`config/sclc_*` hold the files used) |
 | `samig` | SAM text from `sam-dump` | per-barcode UMI counts of the panel genes (primary, MAPQ 255, UMI deduplicated per gene) |
+| `igcheck` | `igx` outputs | Amendment 5: in-silico positive control (P1), nucleus vs cell suspensions (N1) |
+| `igdoublet` | `igcell` outputs of LuCA | Amendment 5: doublet tests (D1, D2) |
 | `sclcfit` | `samig` outputs | Amendment 4: L, repertoire and soup fingerprints, fibroblast/endothelial Ig, ASCL1 contrast vs T/NK reference |
 
 Shared code: `src/fastcsr.rs` (parallel h5ad CSR reader), `src/lib.rs` (cell-class and tissue mapping, pooling).

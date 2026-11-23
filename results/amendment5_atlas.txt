@@ -1,0 +1,22 @@
+P1 positive control: evaluable samples 1069, median epithelial Ig CPM 294.2
+P1 monoclonal profile genes ["IGHA1", "IGHV3-23", "IGKC", "IGKV3-20"]
+P1 monoclonal	m 0	CPM added 0	median_L 0.03	frac L>1 0.16	own_match 40.8% (chance 5.8%)	slope 0.64 [0.59, 0.69]
+P1 monoclonal	m 0.3	CPM added 88	median_L 0.43	frac L>1 0.30	own_match 31.0% (chance 5.8%)	slope 0.39 [0.36, 0.42]
+P1 monoclonal	m 1	CPM added 294	median_L 0.85	frac L>1 0.46	own_match 24.7% (chance 5.8%)	slope 0.29 [0.27, 0.31]
+P1 monoclonal	m 3	CPM added 883	median_L 1.63	frac L>1 0.65	own_match 18.1% (chance 5.8%)	slope 0.20 [0.18, 0.21]
+P1 monoclonal	m 10	CPM added 2942	median_L 2.92	frac L>1 0.86	own_match 11.5% (chance 5.8%)	slope 0.11 [0.10, 0.12]
+P1 monoclonal	m 30	CPM added 8826	median_L 4.37	frac L>1 0.95	own_match 8.7% (chance 5.8%)	slope 0.06 [0.05, 0.07]
+P1 foreign	m 0	CPM added 0	median_L 0.03	frac L>1 0.16	own_match 40.8% (chance 5.8%)	slope 0.64 [0.59, 0.69]
+P1 foreign	m 0.3	CPM added 88	median_L 0.41	frac L>1 0.30	own_match 32.1% (chance 5.8%)	slope 0.39 [0.36, 0.42]
+P1 foreign	m 1	CPM added 294	median_L 0.85	frac L>1 0.46	own_match 26.6% (chance 5.8%)	slope 0.29 [0.27, 0.31]
+P1 foreign	m 3	CPM added 883	median_L 1.60	frac L>1 0.63	own_match 20.1% (chance 5.8%)	slope 0.20 [0.18, 0.21]
+P1 foreign	m 10	CPM added 2942	median_L 2.86	frac L>1 0.80	own_match 14.7% (chance 5.8%)	slope 0.11 [0.10, 0.12]
+P1 foreign	m 30	CPM added 8826	median_L 4.30	frac L>1 0.89	own_match 11.2% (chance 5.8%)	slope 0.06 [0.05, 0.07]
+P1 VERDICT POWERED
+N1 Epi	nucleus 120 cell 1142	median D nucleus -8.15 cell -9.62	contrast 1.47	AUC 0.62	P 1.67e-5	matched tissues 3 contrast 1.97 P 2.02e-7	per tissue ["kidney 3.39 (24/41)", "liver 1.56 (8/51)", "lung 1.88 (63/447)"]
+N1 Tnk	nucleus 119 cell 1577	median D nucleus -6.87 cell -8.99	contrast 2.12	AUC 0.73	P 1.13e-16	matched tissues 4 contrast 2.64 P 4.58e-21	per tissue ["chorioretinal region 3.24 (21/8)", "kidney 6.21 (23/47)", "liver 1.54 (8/77)", "lung 2.64 (62/463)"]
+N1 Fib	nucleus 112 cell 757	median D nucleus -7.84 cell -9.39	contrast 1.55	AUC 0.63	P 7.99e-6	matched tissues 4 contrast 2.65 P 1.23e-9	per tissue ["chorioretinal region 3.44 (21/8)", "kidney 5.14 (24/10)", "liver 2.54 (8/14)", "lung 1.76 (56/207)"]
+N1 Endo	nucleus 114 cell 938	median D nucleus -7.73 cell -9.41	contrast 1.69	AUC 0.65	P 1.20e-7	matched tissues 4 contrast 2.09 P 4.03e-10	per tissue ["chorioretinal region 2.50 (21/8)", "kidney 4.16 (24/38)", "liver 1.15 (8/64)", "lung 1.94 (56/307)"]
+N1 Mye	nucleus 116 cell 1519	median D nucleus -7.76 cell -8.99	contrast 1.23	AUC 0.60	P 2.60e-4	matched tissues 4 contrast 1.88 P 3.44e-9	per tissue ["chorioretinal region 3.55 (21/8)", "kidney 5.15 (23/49)", "liver 1.68 (8/75)", "lung 0.16 (59/464)"]
+N1 classes with positive contrast 5
+N1 VERDICT AMBIENT-CONSISTENT

@@ -1,0 +1,6 @@
+evaluable samples 101 (with >= 5 Ig-high malignant cells: 72)
+D1 median log2 UMI ratio Ig-high/Ig-low: malignant -1.15, T/NK -0.10, paired difference -0.95
+D2 median fraction of Ig-high malignant cells with Ig >= 10% of plasma median: 0.000
+doublet_status levels {"NA": 26044, "singlet": 897086}
+exploratory: author doublet call rate Ig-high 0.000 vs Ig-low 0.000 malignant (sample medians)
+VERDICT MIXED

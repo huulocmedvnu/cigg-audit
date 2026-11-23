@@ -9,5 +9,8 @@ Summaries produced by the workflow for the study (inputs: Census 2025-11-08 data
 | `luca_amendment2.txt` | `workflow/03_luca.sh` (igluca) | Amendment 2 |
 | `luca_meta.txt` | `workflow/03_luca.sh` (igmeta) | Amendment 3 |
 | `sclc_amendment4.txt`, `sclc_libraries.tsv` | `workflow/04_sclc.sh` (sclcfit) | Amendment 4 |
+| `amendment5_atlas.txt` | `workflow/05_checks.sh` (igcheck) | Amendment 5 P1, N1 |
+| `amendment5_luca_doublets.txt` | `workflow/05_checks.sh` (igdoublet) | Amendment 5 D |
+| `amendment5_sclc_exploratory.txt` | `workflow/05_checks.sh` (sclcfit, varied plasma definition) | Amendment 5 E (exploratory) |
 
 Per-sample tables are written next to each summary under `$ROOT/results` when the workflow is run.

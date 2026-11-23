@@ -101,6 +101,9 @@ fn main() -> Result<()> {
     let a: Vec<String> = std::env::args().collect();
     let (dir, runs, odir) = (&a[1], &a[2], &a[3]);
     std::fs::create_dir_all(odir)?;
+    // plasma definition (plan Amendment 4: markers >= 5 and Ig constant >= 100; varied in Amendment 5 E)
+    let env = |k: &str, d: f64| std::env::var(k).ok().and_then(|x| x.parse().ok()).unwrap_or(d);
+    let (pc_pm, pc_ig) = (env("SCLC_PC_PM", 5.0), env("SCLC_PC_IG", 100.0));
     let mut libs: Vec<Lib> = Vec::new();
     for l in std::fs::read_to_string(runs)?.lines() {
         let x: Vec<&str> = l.split('\t').collect();
@@ -116,7 +119,10 @@ fn main() -> Result<()> {
         let head: Vec<&str> = it.next().unwrap().split('\t').skip(1).collect();
         let idx = |gs: &[&str]| -> Vec<usize> { head.iter().enumerate().filter(|(_, g)| gs.contains(g)).map(|(i, _)| i).collect() };
         let igc = idx(IGC);
-        let pm = idx(PM);
+        // plasma markers used for the plasma definition and L (Amendment 5 E varies this set)
+        let pm_set: Vec<String> = std::env::var("SCLC_PM_GENES").map(|v| v.split(',').map(String::from).collect()).unwrap_or_else(|_| PM.iter().map(|g| g.to_string()).collect());
+        let pm_ref: Vec<&str> = pm_set.iter().map(|g| g.as_str()).collect();
+        let pm = idx(&pm_ref);
         let vix: Vec<usize> = head.iter().enumerate().filter(|(_, g)| IGC.contains(g) || is_v(g)).map(|(i, _)| i).collect();
         let mk: Vec<usize> = head
             .iter()
@@ -148,7 +154,7 @@ fn main() -> Result<()> {
                 lib.soup.add(ig, p, m, &v);
                 continue;
             }
-            if p >= 5.0 && ig >= 100.0 {
+            if p >= pc_pm && ig >= pc_ig {
                 lib.pools.entry("plasma".into()).or_default().add(ig, p, m, &v);
                 continue;
             }
