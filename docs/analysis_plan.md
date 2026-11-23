@@ -212,3 +212,22 @@ rule as for Ig). Matched reference = genes whose RNA standard deviation (log2 sc
 S100P, AGR2, TFF1.
 Rule, per proteomics set: NOT TRACKING if the Ig rho lies below the 5th percentile of the matched reference;
 TRACKING if it lies above the median of the matched reference; otherwise INTERMEDIATE.
+
+## Amendment 9: chromatin accessibility of the Ig loci in cell lines (ENCODE DNase-seq; fixed before analysis)
+Rationale: ambient RNA changes the RNA content of a droplet but not the chromatin of the cell. Ig transcription by
+a cell requires accessible Ig loci (J-C regions with the kappa intronic enhancer and the heavy-chain intronic
+enhancer Emu). Only the list of ENCODE DNase-seq cell lines had been read when this section was written.
+Data: all released ENCODE DNase-seq experiments on human cell lines with GRCh38 peak files (narrowPeak);
+lineage from the ENCODE biosample and the Cell Model Passports model list. Positive controls: myeloma lines
+(MM.1S, RPMI8226, NCI-H929) and B-cell lines (lymphoblastoid GM lines, Karpas-422, OCI-LY7, NAMALWA).
+Test group: carcinoma lines (including small cell lung carcinoma lines). Other lines are reported separately.
+Elements (from the Ensembl 110 GTF): IGK-JC = IGKJ cluster to IGKC (kappa J-C intron); IGH-JCmu = IGHJ cluster to
+the start of IGHM (Emu and switch mu); reference elements GAPDH promoter (TSS +/- 1 kb) and CD79A promoter.
+An element is active in an experiment if a peak overlapping it has signalValue >= the median signalValue of all
+peaks of that experiment. A line has active Ig loci if both IGK-JC and IGH-JCmu are active (in >= half of its
+experiments). Chance rate: the same rule applied to 1,000 pairs of random windows of the same sizes on the same
+chromosomes in each experiment.
+Verdict: CLOSED IN CARCINOMA if >= 80% of positive-control lines have active Ig loci and the carcinoma rate is
+<= the mean chance rate + 0.05; OPEN IN CARCINOMA if the carcinoma rate is >= 0.3 and exceeds chance (one-sided
+binomial P < 0.001); otherwise INCONCLUSIVE. Exploratory: Ig constant RNA (Amendment 7) of carcinoma lines with
+and without active loci; SCLC lines reported separately.
