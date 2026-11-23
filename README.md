@@ -56,7 +56,7 @@ bash workflow/00_setup.sh        # HDF5 1.14 + sra-tools (micromamba), cargo bui
 bash workflow/01_extract.sh      # 74 datasets: download -> igx -> delete            (~300 GB transferred)
 bash workflow/02_atlas_tests.sh  # primary plan (igfit) and Amendment 1 (igamb)        (seconds)
 bash workflow/03_luca.sh         # Amendments 2 and 3 on LuCA (igluca, igcell, igmeta) (17.6 GB transferred)
-bash workflow/04_sclc.sh         # SCLC libraries: cSRA region queries -> samig       (network bound)
+bash workflow/04_sclc.sh         # SCLC libraries: cSRA region queries -> samig -> sclcfit (network bound)
 ```
 
 Optional: `python scripts/select_datasets.py config/datasets_rebuilt.tsv` rebuilds the dataset list from the
@@ -70,7 +70,7 @@ Census release.
 | 2 | `widened/summary_widened.txt`, `widened/sample_class.tsv` | Amendment 1 |
 | 3 | `luca_amendment2/luca_summary.txt`, `luca_samples.tsv` | Amendment 2 |
 | 3 | `luca_amendment3/meta_summary.txt`, `meta_samples.tsv` | Amendment 3 |
-| 4 | `$ROOT/sclc/out/<run>_<sample>.bc.tsv` (per-barcode panel UMIs) | SCLC reanalysis |
+| 4 | `sclc/sclc_summary.txt`, `sclc/sclc_libraries.tsv` (per-barcode tables in `$ROOT/sclc/out`) | Amendment 4 |
 
 The summaries produced for the study are in `results/`.
 
@@ -86,6 +86,7 @@ The summaries produced for the study are in `results/`.
 | `igmeta` | `igcell` outputs of LuCA | Amendment 3: per-gene definition, CD274 contrast, metastasis model |
 | `mkpanel` | Ensembl GTF | SCLC panel exons and merged query regions (`config/sclc_*` hold the files used) |
 | `samig` | SAM text from `sam-dump` | per-barcode UMI counts of the panel genes (primary, MAPQ 255, UMI deduplicated per gene) |
+| `sclcfit` | `samig` outputs | Amendment 4: L, repertoire and soup fingerprints, fibroblast/endothelial Ig, ASCL1 contrast vs T/NK reference |
 
 Shared code: `src/fastcsr.rs` (parallel CSR reader), `src/lib.rs` (cell-class and tissue mapping, pooling).
 

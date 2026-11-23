@@ -18,3 +18,4 @@ one(){ set -o pipefail; r=$1; n=$2; [ -e done/$r ] && return
 export -f one log; export D SRAENV BIN NICE args
 grep -P '\tsc_' $REPO/config/sclc_runs.tsv | xargs -P 2 -L 1 bash -c 'one "$0" "$1"'
 log "SCLC ALL DONE"
+$BIN/sclcfit $D/out $REPO/config/sclc_runs.tsv $ROOT/results/sclc
