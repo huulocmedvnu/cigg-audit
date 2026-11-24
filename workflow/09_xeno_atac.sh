@@ -23,8 +23,8 @@ nice -n $NICE $BIN/pdxfit $REPO/config/pdx_samples.tsv $X $ROOT/results/xeno
 # A
 A=$ROOT/atac; mkdir -p $A/frag
 GD=https://drive.usercontent.google.com/download
-for x in immune_celltypes_atac.tsv:17a9JlMDXzfB0_uzQRWd316GuH-ED6lwq:c24b86ba794f0b95705337b272dd5277 \
-         epithelial_celltypes_atac.tsv:1Jc6K84-rQARHeZnjnCy1VzmlFVTUZQbV:80ebc08485c56f50d95108567f1da4ca; do
+for x in immune_celltypes_atac.tsv:17a9JlMDXzfB0_uzQRWd316GuH-ED6lwq:80ebc08485c56f50d95108567f1da4ca \
+         epithelial_celltypes_atac.tsv:1Jc6K84-rQARHeZnjnCy1VzmlFVTUZQbV:c24b86ba794f0b95705337b272dd5277; do
   IFS=: read f id md <<< "$x"
   [ "$(md5sum < $A/$f 2>/dev/null | cut -d' ' -f1)" = "$md" ] || curl -sfL -o $A/$f "$GD?id=$id&export=download&confirm=t"
   [ "$(md5sum < $A/$f | cut -d' ' -f1)" = "$md" ] || { echo "label file $f does not match the published version"; exit 1; }
