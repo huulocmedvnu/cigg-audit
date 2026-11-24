@@ -291,3 +291,23 @@ Verdict, per tumour set:
 Secondary and exploratory: the same readouts for IGK-JC and IGL-JC; polyp and normal colon samples of the same
 series; Satpathy et al. 2019 basal cell carcinoma scATAC (GSE129785), with clusters assigned to tumour, B lineage
 and T by accessibility at KRT5/KRT14, MS4A1/CD79A and CD3E promoters (exploratory, hg19 coordinates).
+
+## Amendment 11: exploratory checks raised in review (written before the analyses; no verdicts)
+All analyses in this section are exploratory and descriptive. None changes a pre-specified verdict.
+E1 Cell-line RNA (figure input): Ig constant TPM of every line with RNA-seq by lineage group, as reported in R1
+(Amendment 7), written as a table so that the figure shows the same lines as the text.
+E2 Xenograft human Ig: in the eligible samples of GSE222791, human Ig constant UMIs in human tumour cells by gene,
+the share held by the 10 and 1% most Ig-rich cells, and plasma, B and immune markers (JCHAIN, MZB1, TNFRSF17,
+CD79A, MS4A1, PTPRC) in those cells.
+E3 Cell-line Ig genes: for the ten carcinoma lines with the highest Ig constant TPM (including DMS-79), TPM of
+every IGH, IGK and IGL gene, split into constant, joining, variable and IGLL genes, with the quantified Ig
+proteins of the same lines in both proteomics sets.
+E4 Empty droplets of the CITE-seq lanes: barcodes with 10 to 100 RNA UMIs form the ambient profile of each lane.
+Per lane, L of the ambient profile against the plasma cells of the lane, L of epithelial and T/NK cells against
+the ambient profile, repertoire cosine of epithelial and T/NK Ig with the ambient profile of the same lane and
+of other lanes, and the ratio of the apparent contamination fraction of Ig (class Ig CPM / ambient Ig CPM) to
+that of haemoglobin genes (HBB, HBA1, HBA2), which neither class expresses.
+E5 LuCA UMI dispersion: per sample, the standard deviation of log2 UMI per cell in malignant and in T/NK cells,
+and the fraction of malignant cells below the T/NK median UMI.
+E6 Plasma-marker leave-one-out: median L per non-B class in the atlas samples of Amendment 1 with each of the
+four plasma markers left out in turn.
