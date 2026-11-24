@@ -237,9 +237,9 @@ element alone, and the heavy-chain element with either light-chain J-C element (
 as exploratory.
 
 ## Amendment 10: xenografts (mouse host plasma cells) and tumour chromatin in vivo (fixed before analysis)
-Disclosure: while the data were located, Ig counts were read in one sample from each of five xenograft series
-(PDX F659 of GSE315628, HBCx172 and HBCx221 naive tumours, one SW480 orthotopic replicate of GSE254890 and the
-Can sample of GSE222791). These five samples are reported with the rest, and the verdict is also given for the
+Disclosure: while the data were located, Ig counts were read in seven xenograft samples (PDX F659 of GSE315628,
+HBCx39 and HBCx172 naive tumours of GSE164715, HBCx221 naive and HBCx218 AC of GSE303201, one SW480 orthotopic
+replicate of GSE254890 and the Can sample of GSE222791); they are flagged in config/pdx_samples.tsv. These seven samples are reported with the rest, and the verdict is also given for the
 samples that had not been read (confirmation subset). For the chromatin data, only cell-type labels and file
 lists had been read.
 
