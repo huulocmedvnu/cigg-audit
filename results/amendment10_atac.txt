@@ -1,0 +1,30 @@
+element IGH-JCmu chr14:105856218-105865678 (9460 bp)
+element IGK-JC chr2:88857161-88861923 (4762 bp)
+element IGL-JC chr22:22893692-22923034 (29342 bp)
+== IGH-JCmu (primary)
+CRC-1-8810-D: E epithelial 0.64, B lineage 40.80, T/NK 6.03; log2 epi/T -3.24; epi/B 0.016
+CRC-2-15564-D: E epithelial 1.93, B lineage 10.14, T/NK 3.32; log2 epi/T -0.78; epi/B 0.191
+CRC-3-11773-D: E epithelial 1.82, B lineage 47.79, T/NK 3.90; log2 epi/T -1.10; epi/B 0.038
+CRC-4-8456-D: E epithelial 0.49, B lineage 39.41, T/NK 4.50; log2 epi/T -3.20; epi/B 0.012
+exploratory A001-C-218-D: E epithelial 1.18, B lineage 22.70, T/NK 3.58
+exploratory A014-C-002-D: E epithelial 0.52, B lineage 25.05, T/NK 3.79
+positive control met in 4/4; log2 epi/T <= 0.5 in 4/4; >= 1 in 0/4; epi < 25% of B in 4/4
+VERDICT IGH-JCmu CLOSED IN TUMOUR CELLS
+== IGK-JC (secondary)
+CRC-1-8810-D: E epithelial 3.13, B lineage 21.48, T/NK 0.67; log2 epi/T 2.23; epi/B 0.146
+CRC-2-15564-D: E epithelial 1.11, B lineage 8.18, T/NK 0.78; log2 epi/T 0.52; epi/B 0.136
+CRC-3-11773-D: E epithelial 3.42, B lineage 40.23, T/NK 0.60; log2 epi/T 2.50; epi/B 0.085
+CRC-4-8456-D: E epithelial 4.33, B lineage 37.84, T/NK 0.65; log2 epi/T 2.73; epi/B 0.114
+exploratory A001-C-218-D: E epithelial 5.16, B lineage 30.93, T/NK 3.69
+exploratory A014-C-002-D: E epithelial 4.73, B lineage 31.49, T/NK 2.54
+positive control met in 4/4; log2 epi/T <= 0.5 in 0/4; >= 1 in 3/4; epi < 25% of B in 4/4
+VERDICT IGK-JC OPEN IN TUMOUR CELLS
+== IGL-JC (secondary)
+CRC-1-8810-D: E epithelial 0.36, B lineage 7.28, T/NK 0.72; log2 epi/T -1.01; epi/B 0.049
+CRC-2-15564-D: E epithelial 1.48, B lineage 5.88, T/NK 1.86; log2 epi/T -0.33; epi/B 0.252
+CRC-3-11773-D: E epithelial 0.30, B lineage 8.60, T/NK 0.40; log2 epi/T -0.42; epi/B 0.035
+CRC-4-8456-D: E epithelial 0.34, B lineage 9.65, T/NK 0.90; log2 epi/T -1.39; epi/B 0.036
+exploratory A001-C-218-D: E epithelial 0.63, B lineage 10.91, T/NK 0.00
+exploratory A014-C-002-D: E epithelial 0.45, B lineage 10.22, T/NK 1.03
+positive control met in 4/4; log2 epi/T <= 0.5 in 4/4; >= 1 in 0/4; epi < 25% of B in 3/4
+VERDICT IGL-JC INCONCLUSIVE
