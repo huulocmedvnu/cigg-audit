@@ -160,7 +160,7 @@ for j, s in enumerate(["tumor", "normal", "pbmc"]):
                              boxpoints="all", jitter=0.4, pointpos=0, marker_size=3, showlegend=(i == 0), offsetgroup=s, legendgroup=s), 1, 2)
 fig.add_hrect(y0=-1, y1=1, fillcolor="grey", opacity=0.12, line_width=0, row=1, col=2)
 fig.update_yaxes(title_text="<i>L</i> vs tissue plasma cells of the lane", row=1, col=2)
-share = re.findall(r"C2 tag share lane (\d+)\tCD138 [^\t]+\tCD38 plasma ([\d.]+) T/NK ([\d.]+) epithelial ([\d.]+)", open("../results/amendment6_cite.txt").read())
+share = re.findall(r"C2 tag share lane (\d+)\tCD138 [^\t]+\tCD38 plasma ([\d.]+) T/NK ([\d.]+) epithelial ([\d.]+)", open(D + "cite_summary.txt").read())
 for j, lab in enumerate(["plasma cells", "T/NK", "epithelial"]):
     fig.add_trace(go.Box(y=[float(x[1 + j]) for x in share], name=lab, marker_color=[C[3], C[2], C[0]][j], boxpoints="all", jitter=0.4, pointpos=0, marker_size=4, showlegend=False), 1, 3)
 fig.update_yaxes(type="log", title_text="CD38 share of antibody tags (per lane)", row=1, col=3)

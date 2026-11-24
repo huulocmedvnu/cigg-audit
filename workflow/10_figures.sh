@@ -12,6 +12,7 @@ cp $R/amendment5/amendment5_atlas.txt $R/amendment5/n1_sample_class.tsv $R/amend
 cp $R/sclc/sclc_libraries.tsv $F/sclc_libraries.tsv
 cp $R/amendment5/sclc_noDERL3/sclc_libraries.tsv $F/sclc_noDERL3_libraries.tsv
 cp $R/cite/cite_lanes.tsv $F/amendment6_cite_lanes.tsv
+cp $R/cite/cite_summary.txt $F/cite_summary.txt
 cp $R/cell_lines/cellline_lines.tsv $F/amendment7_cell_lines.tsv
 cp $R/cell_lines/rna_protein_genes.tsv $F/rna_protein_genes.tsv
 cp $R/chromatin/chromatin_summary.txt $F/chromatin_summary.txt
