@@ -235,3 +235,59 @@ Note added after the Amendment 9 result (exploratory, not part of the verdict): 
 kappa J-C element, which lambda-expressing B-cell lines can lose by kappa-deleting rearrangement; the heavy-chain
 element alone, and the heavy-chain element with either light-chain J-C element (IGLJ cluster to IGLC7), are reported
 as exploratory.
+
+## Amendment 10: xenografts (mouse host plasma cells) and tumour chromatin in vivo (fixed before analysis)
+Disclosure: while the data were located, Ig counts were read in one sample from each of five xenograft series
+(PDX F659 of GSE315628, HBCx172 and HBCx221 naive tumours, one SW480 orthotopic replicate of GSE254890 and the
+Can sample of GSE222791). These five samples are reported with the rest, and the verdict is also given for the
+samples that had not been read (confirmation subset). For the chromatin data, only cell-type labels and file
+lists had been read.
+
+### X: human tumour xenografts in mice
+Rationale: in a xenograft the tumour cells are human and the plasma cells of the stroma are mouse. Ambient
+plasma-cell RNA predicts mouse Ig in human tumour cells and human Ig only at the low background of the graft.
+Ig made by the tumour cells predicts human Ig in human tumour cells regardless of the host. Hosts without B cells
+(NSG, NOD/SCID) give the negative control for mouse Ig in human cells, including cross-species mapping.
+Data: droplet scRNA-seq series of carcinoma xenografts quantified against a combined human and mouse reference:
+GSE315628, GSE164715, GSE303201, GSE222791, GSE235216 (nude hosts) and GSE254890, GSE314386 (NSG or NOD/SCID).
+Eligible sample: features include both species and both IGKC and mouse Igkc, >= 300 human cells.
+Species call per barcode (>= 500 UMI): human if mouse UMI < 10% of the total, mouse if human UMI < 10%, otherwise
+mixed (excluded). Human graft-derived plasma cells: human cells with JCHAIN >= 1 and MZB1 >= 1 UMI and human Ig
+constant >= 1% of UMI, excluded from the tumour set and counted. Mouse plasma cells: mouse cells with Jchain >= 1
+UMI and mouse Ig constant >= 1% of UMI. Plasma-rich sample: >= 20 mouse plasma cells.
+Ig constant genes: human IGHG1-4, IGHA1-2, IGHM, IGKC, IGLC1-3, IGLC7; mouse Ighg1, Ighg2b, Ighg2c, Ighg3, Igha,
+Ighm, Igkc, Iglc1-3 (those present in the reference).
+Readouts in pooled human tumour cells of each sample: M = mouse Ig constant CPM, H = human Ig constant CPM,
+mouse share s = M / (M + H) (samples with M + H = 0 have no share), fraction of tumour cells with >= 1 mouse
+Ig UMI and with >= 1 human Ig UMI.
+Reference level: the median epithelial Ig constant CPM of the 74 patient atlases (294 CPM, Amendment 5).
+Verdict:
+- Mapping control fails (INCONCLUSIVE) if the median M of eligible B-cell-deficient hosts is > 5 CPM.
+- AMBIENT-CONSISTENT: in plasma-rich samples of nude hosts, s >= 0.8 in >= 2/3 of samples, and the median H
+  over all eligible samples is < 29 CPM (10% of the patient level).
+- INTRINSIC-SUPPORTED: median H over eligible samples >= 147 CPM (50% of the patient level) and s < 0.5 in
+  most plasma-rich samples.
+- Otherwise INCONCLUSIVE.
+Exploratory: L computed with mouse Ig and mouse plasma markers (Jchain, Mzb1, Derl3, Tnfrsf17) in human tumour
+cells; Spearman rho of M with the mouse plasma-cell fraction across nude samples.
+
+### A: Ig locus chromatin in primary tumours (scATAC-seq)
+Rationale: ambient RNA does not enter chromatin accessibility. Amendment 9 (cell lines) found the heavy-chain J-C
+element (IGHJ cluster to the IGHM start) open in 20 of 21 B lines and in 0 of 22 carcinoma lines (exploratory);
+this element is the primary readout here, in tumour tissue.
+Data, primary: Becker et al. 2022 colorectal cancer scATAC (GSE201349) with the published cell labels; the four
+CRC samples. Cell groups per sample: epithelial (all epithelial labels), B lineage (Plasma, Memory B, Naive B,
+GC), T (CD4+, CD4+ 2, CD4+ 3, CD8+, Tregs, Exhausted T cells, Naive T, NK, ILCs).
+Readout per group and sample: enrichment E = fragments overlapping the element / mean fragments over 1,000 random
+windows of the same length on the same chromosome (excluding 2 Mb around the Ig loci), with the same random
+windows for all groups of the sample. Also the fraction of cells with >= 1 fragment in the element.
+Positive control valid if the B lineage has E >= 4 and E >= 2 times that of T cells in >= 3 of 4 samples;
+otherwise INCONCLUSIVE.
+Verdict, per tumour set:
+- CLOSED IN TUMOUR CELLS: epithelial log2(E / E of T cells) <= 0.5 in >= 3 of 4 samples and epithelial E < 25%
+  of the B-lineage E in every sample.
+- OPEN IN TUMOUR CELLS: epithelial log2(E / E of T cells) >= 1 in >= 3 of 4 samples.
+- Otherwise INCONCLUSIVE.
+Secondary and exploratory: the same readouts for IGK-JC and IGL-JC; polyp and normal colon samples of the same
+series; Satpathy et al. 2019 basal cell carcinoma scATAC (GSE129785), with clusters assigned to tumour, B lineage
+and T by accessibility at KRT5/KRT14, MS4A1/CD79A and CD3E promoters (exploratory, hg19 coordinates).
