@@ -205,3 +205,69 @@ pub fn csv_records(text: &str) -> Vec<Vec<String>> {
     }
     out
 }
+
+/// two-sided P of a t statistic with df degrees of freedom
+pub fn student_p(t: f64, df: f64) -> f64 {
+    let x = df / (df + t * t);
+    inc_beta(df / 2.0, 0.5, x)
+}
+pub fn ln_gamma(x: f64) -> f64 {
+    let c = [
+        76.18009172947146,
+        -86.50532032941677,
+        24.01409824083091,
+        -1.231739572450155,
+        0.1208650973866179e-2,
+        -0.5395239384953e-5,
+    ];
+    let mut y = x;
+    let tmp = x + 5.5 - (x + 0.5) * (x + 5.5).ln();
+    let mut ser = 1.000000000190015;
+    for ci in c {
+        y += 1.0;
+        ser += ci / y;
+    }
+    -tmp + (2.5066282746310005 * ser / x).ln()
+}
+/// regularised incomplete beta function
+pub fn inc_beta(a: f64, b: f64, x: f64) -> f64 {
+    if x <= 0.0 {
+        return 0.0;
+    }
+    if x >= 1.0 {
+        return 1.0;
+    }
+    let bt = (ln_gamma(a + b) - ln_gamma(a) - ln_gamma(b) + a * x.ln() + b * (1.0 - x).ln()).exp();
+    let cf = |a: f64, b: f64, x: f64| {
+        let (qab, qap, qam) = (a + b, a + 1.0, a - 1.0);
+        let (mut c, mut d) = (1.0, 1.0 - qab * x / qap);
+        d = 1.0 / if d.abs() < 1e-30 { 1e-30 } else { d };
+        let mut h = d;
+        for m in 1..300 {
+            let m = m as f64;
+            let m2 = 2.0 * m;
+            let aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+            d = 1.0 + aa * d;
+            d = 1.0 / if d.abs() < 1e-30 { 1e-30 } else { d };
+            c = 1.0 + aa / c;
+            c = if c.abs() < 1e-30 { 1e-30 } else { c };
+            h *= d * c;
+            let aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+            d = 1.0 + aa * d;
+            d = 1.0 / if d.abs() < 1e-30 { 1e-30 } else { d };
+            c = 1.0 + aa / c;
+            c = if c.abs() < 1e-30 { 1e-30 } else { c };
+            let del = d * c;
+            h *= del;
+            if (del - 1.0).abs() < 1e-12 {
+                break;
+            }
+        }
+        h
+    };
+    if x < (a + 1.0) / (a + b + 2.0) {
+        bt * cf(a, b, x) / a
+    } else {
+        1.0 - bt * cf(b, a, 1.0 - x) / b
+    }
+}

@@ -402,7 +402,10 @@ fn main() -> Result<()> {
         if nude.len() >= 4 {
             let mf: Vec<f64> = nude.iter().map(|x| x.n_mpc as f64 / x.n_m as f64).collect();
             let mc: Vec<f64> = nude.iter().map(|x| x.m_cpm).collect();
-            writeln!(sm, "exploratory: Spearman rho of mouse Ig CPM with mouse plasma fraction, nude samples (n {}) {:.2}", nude.len(), spearman(&mf, &mc))?;
+            let r = spearman(&mf, &mc);
+            let n = nude.len() as f64;
+            let pv = cigg::student_p(r * ((n - 2.0) / (1.0 - r * r)).sqrt(), n - 2.0);
+            writeln!(sm, "exploratory: Spearman rho of mouse Ig CPM with mouse plasma fraction, nude samples (n {}) {:.2} (P {:.2e})", nude.len(), r, pv)?;
         }
         let v = if bdef.is_empty() || !(med_m_bdef <= 5.0) {
             "INCONCLUSIVE (mapping control not met)"

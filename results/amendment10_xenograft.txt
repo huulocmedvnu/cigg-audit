@@ -5,7 +5,7 @@ plasma-rich nude samples with mouse share >= 0.8: 0/0; < 0.5: 0/0
 median human Ig CPM in human tumour cells, all eligible 0.06
 median mouse Ig CPM in human tumour cells, plasma-rich nude NaN
 median L (mouse Ig vs mouse plasma markers) in human tumour cells, plasma-rich nude NaN
-exploratory: Spearman rho of mouse Ig CPM with mouse plasma fraction, nude samples (n 23) 0.67
+exploratory: Spearman rho of mouse Ig CPM with mouse plasma fraction, nude samples (n 23) 0.67 (P 5.02e-4)
 VERDICT INCONCLUSIVE
 == confirmation subset (not read before the plan)
 eligible samples 39 (nude 17, B-cell-deficient 22), plasma-rich nude samples 0
@@ -14,5 +14,5 @@ plasma-rich nude samples with mouse share >= 0.8: 0/0; < 0.5: 0/0
 median human Ig CPM in human tumour cells, all eligible 0.06
 median mouse Ig CPM in human tumour cells, plasma-rich nude NaN
 median L (mouse Ig vs mouse plasma markers) in human tumour cells, plasma-rich nude NaN
-exploratory: Spearman rho of mouse Ig CPM with mouse plasma fraction, nude samples (n 17) 0.49
+exploratory: Spearman rho of mouse Ig CPM with mouse plasma fraction, nude samples (n 17) 0.49 (P 4.52e-2)
 VERDICT INCONCLUSIVE

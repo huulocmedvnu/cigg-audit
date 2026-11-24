@@ -190,7 +190,8 @@ g = [r for r in rows("rna_protein_genes.tsv") if r["set"] == "CCLE_TMT"]
 ig = next(r for r in g if r["gene"].startswith("Ig constant"))
 sd0 = float(ig["rna_sd"])
 ref = [float(r["rho"]) for r in g if not r["gene"].startswith("Ig") and num(r["rho"]) is not None and 0.75 * sd0 <= float(r["rna_sd"]) <= 1.33 * sd0]
-fig.add_trace(go.Histogram(x=ref, nbinsx=40, marker_color="lightgrey", name=f"genes with matched RNA variation ({len(ref)})"), 1, 3)
+n_ref = re.search(r"CCLE_TMT: RNA-SD-matched genes n (\d+)", open(D + "rna_protein_reference.txt").read()).group(1)
+fig.add_trace(go.Histogram(x=ref, nbinsx=40, marker_color="lightgrey", name=f"genes with matched RNA variation ({n_ref})"), 1, 3)
 fig.add_vline(x=float(ig["rho"]), line_color=C[1], line_width=2, row=1, col=3)
 fig.add_annotation(text="Ig constant", x=float(ig["rho"]), y=1, yref="y3 domain", xref="x3", showarrow=False, font=dict(color=C[1], size=11), xanchor="right")
 fig.update_xaxes(title_text="Spearman rho, protein vs RNA", row=1, col=3)

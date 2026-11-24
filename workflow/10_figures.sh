@@ -15,6 +15,7 @@ cp $R/cite/cite_lanes.tsv $F/amendment6_cite_lanes.tsv
 cp $R/cite/cite_summary.txt $F/cite_summary.txt
 cp $R/cell_lines/rna_protein_genes.tsv $F/rna_protein_genes.tsv
 cp $R/cell_lines/rna_lines.tsv $F/rna_lines.tsv
+cp $R/cell_lines/rna_protein_reference.txt $F/rna_protein_reference.txt
 cp $R/chromatin/chromatin_summary.txt $F/chromatin_summary.txt
 cp $R/xeno/pdx_samples.tsv $F/xeno_samples.tsv
 cp $R/atac/atac_groups.tsv $F/atac_groups.tsv

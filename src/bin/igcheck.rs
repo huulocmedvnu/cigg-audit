@@ -152,6 +152,7 @@ fn main() -> Result<()> {
         .collect();
     ids.sort();
     let mut samples: Vec<Sample> = Vec::new();
+    let mut nuc_datasets = 0usize;
     for id in &ids {
         let Ok(gtxt) = std::fs::read_to_string(format!("{xdir}/{id}.groups.tsv")) else {
             continue;
@@ -206,6 +207,7 @@ fn main() -> Result<()> {
             e.0.tot += agg.umi;
             e.0.cls.entry(cl).or_default().add(&agg);
         }
+        nuc_datasets += by.values().any(|v| v.2[1] > 0) as usize;
         for (_, (mut s, tc, nc)) in by {
             let best = tc.iter().max_by_key(|x| x.1).unwrap().0.clone();
             s.tissue = best.0;
@@ -496,6 +498,7 @@ fn main() -> Result<()> {
     } else {
         "INCONCLUSIVE"
     };
+    writeln!(sm, "N1 datasets with nucleus suspensions {nuc_datasets}")?;
     writeln!(
         sm,
         "N1 classes with positive contrast {pos}\nN1 VERDICT {n1}"
