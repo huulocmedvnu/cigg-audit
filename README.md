@@ -19,7 +19,7 @@ in `docs/analysis_plan.md`.
 | `workflow/` | numbered steps, `run_all.sh`, `verify.sh`, `check_inputs.sh`, `config.sh` |
 | `config/` | dataset list, download manifests (`pdx_samples.tsv`, `encode_dnase_peaks.tsv`, `sclc_runs.tsv`), `inputs.md5` |
 | `results/` | result tables of the study, compared with a new run by `verify.sh` (see `results/README.md`) |
-| `figures/` | figure script, its pinned requirements and the Figure 1 schematic |
+| `figures/` | figure script, its design-system module (`theme.py`), pinned requirements and the Figure 1 schematic |
 | `docs/analysis_plan.md` | analysis plan and amendments |
 
 ## Data
@@ -112,7 +112,7 @@ Code style is checked with `cargo fmt --check` and `cargo clippy --release --fea
 | 8 | `chromatin/` | Amendment 9 |
 | 9 | `xeno/`, `atac/` | Amendment 10 |
 | 11 | `amendment11/` | Amendment 11 (exploratory) |
-| 10 | `$ROOT/figures/` (PNG and PDF) | article figures |
+| 10 | `$ROOT/figures/` (PDF and SVG at print size, 600 dpi PNG) | article figures |
 
 ## Programs (`src/bin`)
 

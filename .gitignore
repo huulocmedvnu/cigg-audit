@@ -3,3 +3,4 @@ run/
 tools/
 *.h5ad
 manuscript/
+__pycache__/
