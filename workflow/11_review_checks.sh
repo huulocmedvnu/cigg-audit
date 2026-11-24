@@ -2,7 +2,7 @@
 # Step 11: Amendment 11 exploratory checks (no verdicts) and the numbers of cells analysed (cellcount). Uses inputs of steps 1, 3, 6, 7 and 9 only (minutes).
 set -eo pipefail
 source "$(dirname "$0")/config.sh"
-O=$ROOT/results/amendment11; mkdir -p $O
+O=$ROOT/results/exploratory; mkdir -p $O
 nice -n $NICE $BIN/pdxgenes $REPO/config/pdx_samples.tsv $ROOT/xeno GSE222791 $O                              # E2
 P=$ROOT/prot
 nice -n $NICE $BIN/lineig $P/model_list_latest.csv.gz $P/rnaseq_tpm_20220624.csv $P/Protein_matrix_averaged_20221214.tsv \

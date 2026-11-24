@@ -65,50 +65,6 @@ fn gz_lines(
     .lines())
 }
 
-fn median(mut v: Vec<f64>) -> f64 {
-    v.retain(|x| x.is_finite());
-    if v.is_empty() {
-        return f64::NAN;
-    }
-    v.sort_by(|a, b| a.partial_cmp(b).unwrap());
-    let n = v.len();
-    if n % 2 == 1 {
-        v[n / 2]
-    } else {
-        (v[n / 2 - 1] + v[n / 2]) / 2.0
-    }
-}
-
-fn spearman(a: &[f64], b: &[f64]) -> f64 {
-    let rk = |v: &[f64]| {
-        let mut ix: Vec<usize> = (0..v.len()).collect();
-        ix.sort_by(|&x, &y| v[x].partial_cmp(&v[y]).unwrap());
-        let mut r = vec![0.0; v.len()];
-        let mut i = 0;
-        while i < ix.len() {
-            let mut j = i;
-            while j + 1 < ix.len() && v[ix[j + 1]] == v[ix[i]] {
-                j += 1;
-            }
-            for k in i..=j {
-                r[ix[k]] = (i + j) as f64 / 2.0;
-            }
-            i = j + 1;
-        }
-        r
-    };
-    let (x, y) = (rk(a), rk(b));
-    let n = x.len() as f64;
-    let (mx, my) = (x.iter().sum::<f64>() / n, y.iter().sum::<f64>() / n);
-    let (mut sxy, mut sxx, mut syy) = (0.0, 0.0, 0.0);
-    for i in 0..x.len() {
-        sxy += (x[i] - mx) * (y[i] - my);
-        sxx += (x[i] - mx).powi(2);
-        syy += (y[i] - my).powi(2);
-    }
-    sxy / (sxx * syy).sqrt()
-}
-
 struct Res {
     series: String,
     sample: String,
@@ -280,7 +236,7 @@ fn run(dir: &str, series: &str, sample: &str, host: &str, seen: bool) -> Result<
     r.f_mig = tum.iter().filter(|x| x.mig >= 1.0).count() as f64 / n;
     r.f_hig = tum.iter().filter(|x| x.hig >= 1.0).count() as f64 / n;
     if !mpc.is_empty() {
-        let q_t = (mig + 0.5) / (tum.iter().map(|x| x.mpm).sum::<f64>() + 0.5);
+        let q_t = cigg::marker_ratio(mig, tum.iter().map(|x| x.mpm).sum::<f64>());
         let q_p = (mpc.iter().map(|x| x.mig).sum::<f64>() + 0.5)
             / (mpc.iter().map(|x| x.mpm).sum::<f64>() + 0.5);
         r.l_mouse = (q_t / q_p).log2();
@@ -360,8 +316,8 @@ fn main() -> Result<()> {
             .copied()
             .filter(|x| x.host == "nude" && x.n_mpc >= 20)
             .collect();
-        let med_m_bdef = median(bdef.iter().map(|x| x.m_cpm).collect());
-        let med_h = median(el.iter().map(|x| x.h_cpm).collect());
+        let med_m_bdef = cigg::median(bdef.iter().map(|x| x.m_cpm).collect());
+        let med_h = cigg::median(el.iter().map(|x| x.h_cpm).collect());
         let rich_s: Vec<f64> = rich.iter().map(|x| x.share).collect();
         let n_hi = rich_s.iter().filter(|s| **s >= 0.8).count();
         let n_lo = rich_s.iter().filter(|s| **s < 0.5).count();
@@ -391,9 +347,9 @@ fn main() -> Result<()> {
         writeln!(
             sm,
             "median mouse Ig CPM in human tumour cells, plasma-rich nude {:.2}",
-            median(rich.iter().map(|x| x.m_cpm).collect())
+            cigg::median(rich.iter().map(|x| x.m_cpm).collect())
         )?;
-        writeln!(sm, "median L (mouse Ig vs mouse plasma markers) in human tumour cells, plasma-rich nude {:.2}", median(rich.iter().map(|x| x.l_mouse).collect()))?;
+        writeln!(sm, "median L (mouse Ig vs mouse plasma markers) in human tumour cells, plasma-rich nude {:.2}", cigg::median(rich.iter().map(|x| x.l_mouse).collect()))?;
         let nude: Vec<&Res> = el
             .iter()
             .copied()
@@ -402,7 +358,7 @@ fn main() -> Result<()> {
         if nude.len() >= 4 {
             let mf: Vec<f64> = nude.iter().map(|x| x.n_mpc as f64 / x.n_m as f64).collect();
             let mc: Vec<f64> = nude.iter().map(|x| x.m_cpm).collect();
-            let r = spearman(&mf, &mc);
+            let r = cigg::spearman_rho(&mf, &mc);
             let n = nude.len() as f64;
             let pv = cigg::student_p(r * ((n - 2.0) / (1.0 - r * r)).sqrt(), n - 2.0);
             writeln!(sm, "exploratory: Spearman rho of mouse Ig CPM with mouse plasma fraction, nude samples (n {}) {:.2} (P {:.2e})", nude.len(), r, pv)?;

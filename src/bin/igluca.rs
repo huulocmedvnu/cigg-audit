@@ -16,63 +16,12 @@ struct S {
     total_umi: u64,
     pc_ig: u64,
 }
+/// Spearman rho with a two-sided P from the t statistic referred to the normal distribution (n > 100 here)
 fn spearman(x: &[f64], y: &[f64]) -> (f64, f64) {
-    let rank = |v: &[f64]| {
-        let mut ix: Vec<usize> = (0..v.len()).collect();
-        ix.sort_by(|&a, &b| v[a].partial_cmp(&v[b]).unwrap());
-        let mut r = vec![0.0; v.len()];
-        let mut i = 0;
-        while i < ix.len() {
-            let mut j = i;
-            while j + 1 < ix.len() && v[ix[j + 1]] == v[ix[i]] {
-                j += 1;
-            }
-            for k in i..=j {
-                r[ix[k]] = (i + j) as f64 / 2.0;
-            }
-            i = j + 1;
-        }
-        r
-    };
-    let (a, b) = (rank(x), rank(y));
-    let n = a.len() as f64;
-    let (ma, mb) = (a.iter().sum::<f64>() / n, b.iter().sum::<f64>() / n);
-    let (mut sab, mut saa, mut sbb) = (0.0, 0.0, 0.0);
-    for i in 0..a.len() {
-        sab += (a[i] - ma) * (b[i] - mb);
-        saa += (a[i] - ma).powi(2);
-        sbb += (b[i] - mb).powi(2);
-    }
-    let r = sab / (saa * sbb).sqrt();
-    // t approximation, two-sided normal tail on t for large n
+    let r = cigg::spearman_rho(x, y);
+    let n = x.len() as f64;
     let t = r * ((n - 2.0) / (1.0 - r * r)).sqrt();
-    let p = erfc(t.abs() / 2f64.sqrt());
-    (r, p)
-}
-fn erfc(x: f64) -> f64 {
-    let t = 1.0 / (1.0 + 0.5 * x);
-    t * (-x * x - 1.26551223
-        + t * (1.00002368
-            + t * (0.37409196
-                + t * (0.09678418
-                    + t * (-0.18628806
-                        + t * (0.27886807
-                            + t * (-1.13520398
-                                + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))))
-        .exp()
-}
-fn median(mut v: Vec<f64>) -> f64 {
-    v.retain(|x| x.is_finite());
-    if v.is_empty() {
-        return f64::NAN;
-    }
-    v.sort_by(|a, b| a.partial_cmp(b).unwrap());
-    let n = v.len();
-    if n % 2 == 1 {
-        v[n / 2]
-    } else {
-        0.5 * (v[n / 2 - 1] + v[n / 2])
-    }
+    (r, cigg::erfc(t.abs() / 2f64.sqrt()))
 }
 
 fn main() -> Result<()> {
@@ -156,7 +105,7 @@ fn main() -> Result<()> {
             }
             let r = if wsum > 0.0 { num / wsum } else { f64::NAN };
             let hm: Vec<_> = s.mal.iter().filter(|c| high(c)).collect();
-            let qq = |ig: f64, p: f64| (ig + 0.5) / (p + 0.5);
+            let qq = cigg::marker_ratio;
             let pc_ig: f64 = s.pc.iter().map(|c| c.1 as f64).sum();
             let pc_p: f64 = s.pc.iter().map(|c| c.2 as f64).sum();
             let l = if hm.len() >= 5 {
@@ -190,7 +139,7 @@ fn main() -> Result<()> {
             ls.push(l);
         }
         let (rho, p) = spearman(&xa, &yf);
-        let (mr, ml) = (median(rs.clone()), median(ls.clone()));
+        let (mr, ml) = (cigg::median(rs.clone()), cigg::median(ls.clone()));
         let verdict = if rho > 0.5 && p < 1e-3 && mr.abs() <= 1.0 && ml.abs() <= 1.0 {
             "AMBIENT-EXPLAINED"
         } else if mr > 2.0 && ml > 2.0 {
@@ -199,7 +148,7 @@ fn main() -> Result<()> {
             "INCONCLUSIVE"
         };
         writeln!(sm, "thr {thr}\tsamples {nev}\trho(frac_mal,A) {rho:.3} P {p:.2e}\tmedian R {mr:.2}\tmedian L {ml:.2}\tmedian frac_mal {:.3}\tmedian frac_tnk {:.3}\tVERDICT {verdict}{}",
-            median(yf.clone()), median(yt.clone()), if thr == 1000.0 { "  (primary)" } else { "" })?;
+            cigg::median(yf.clone()), cigg::median(yt.clone()), if thr == 1000.0 { "  (primary)" } else { "" })?;
     }
     eprint!(
         "{}",

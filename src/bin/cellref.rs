@@ -27,23 +27,6 @@ fn csv_split(l: &str) -> Vec<String> {
     out.push(cur);
     out
 }
-fn ranks(v: &[f64]) -> Vec<f64> {
-    let mut ix: Vec<usize> = (0..v.len()).collect();
-    ix.sort_by(|&a, &b| v[a].partial_cmp(&v[b]).unwrap());
-    let mut r = vec![0.0; v.len()];
-    let mut i = 0;
-    while i < ix.len() {
-        let mut j = i;
-        while j + 1 < ix.len() && v[ix[j + 1]] == v[ix[i]] {
-            j += 1;
-        }
-        for k in i..=j {
-            r[ix[k]] = (i + j) as f64 / 2.0;
-        }
-        i = j + 1;
-    }
-    r
-}
 fn pearson(a: &[f64], b: &[f64]) -> f64 {
     let n = a.len() as f64;
     let (ma, mb) = (a.iter().sum::<f64>() / n, b.iter().sum::<f64>() / n);
@@ -242,7 +225,7 @@ fn main() -> Result<()> {
             let y: Vec<f64> = pairs.iter().map(|x| x.1).collect();
             let s = sd(&y);
             let rho = if s > 0.0 && sd(&x) > 0.0 {
-                pearson(&ranks(&x), &ranks(&y))
+                pearson(&cigg::ranks(&x), &cigg::ranks(&y))
             } else {
                 f64::NAN
             };

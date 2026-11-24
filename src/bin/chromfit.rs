@@ -32,19 +32,6 @@ fn norm(s: &str) -> String {
         .collect::<String>()
         .to_uppercase()
 }
-fn median(mut v: Vec<f64>) -> f64 {
-    v.retain(|x| x.is_finite());
-    if v.is_empty() {
-        return f64::NAN;
-    }
-    v.sort_by(|a, b| a.partial_cmp(b).unwrap());
-    let n = v.len();
-    if n % 2 == 1 {
-        v[n / 2]
-    } else {
-        0.5 * (v[n / 2 - 1] + v[n / 2])
-    }
-}
 /// P(X >= k), X ~ Binomial(n, p)
 fn binom_upper(n: usize, k: usize, p: f64) -> f64 {
     let mut lp = vec![0.0f64; n + 1];
@@ -92,7 +79,7 @@ impl Peaks {
         }
         Ok(Peaks {
             by,
-            med: median(sig),
+            med: cigg::median(sig),
         })
     }
     /// max signal of peaks overlapping the window
@@ -398,7 +385,7 @@ fn main() -> Result<()> {
     writeln!(sm, "positive-control rate {pos_rate:.2}; carcinoma rate {rate:.3} ({kc}/{}), mean chance {chance:.3}, binomial P {p:.2e}", carc.len())?;
     let ra: Vec<f64> = carc.iter().filter(|x| x.0).map(|x| x.2).collect();
     let rn: Vec<f64> = carc.iter().filter(|x| !x.0).map(|x| x.2).collect();
-    writeln!(sm, "exploratory: carcinoma Ig constant RNA median TPM, active loci {:.2} (n {}), inactive {:.2} (n {})", median(ra.clone()), ra.iter().filter(|x| x.is_finite()).count(), median(rn.clone()), rn.iter().filter(|x| x.is_finite()).count())?;
+    writeln!(sm, "exploratory: carcinoma Ig constant RNA median TPM, active loci {:.2} (n {}), inactive {:.2} (n {})", cigg::median(ra.clone()), ra.iter().filter(|x| x.is_finite()).count(), cigg::median(rn.clone()), rn.iter().filter(|x| x.is_finite()).count())?;
     // exploratory (defined after the pre-specified result): heavy-chain element alone; heavy plus kappa or lambda
     writeln!(
         sm,

@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code or the derived tables, please cite the article and this repository."
+title: "cigg-audit: ambient plasma-cell RNA and cancer-cell immunoglobulin transcripts in droplet single-cell data"
+type: software
+authors:
+  - family-names: Tran
+    given-names: Thai Huu Loc
+    affiliation: "Department of Obstetrics and Gynecology, Hong Hung Hospital, Tay Ninh, Viet Nam"
+    orcid: "https://orcid.org/0009-0009-1810-010X"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/huulocmedvnu/cigg-audit"
+keywords:
+  - ambient RNA
+  - immunoglobulin
+  - plasma cells
+  - single-cell RNA sequencing
+  - reproducibility
+preferred-citation:
+  type: article
+  title: "Ambient plasma-cell RNA explains cancer-cell immunoglobulin transcripts in droplet single-cell data"
+  authors:
+    - family-names: Tran
+      given-names: Thai Huu Loc
+      orcid: "https://orcid.org/0009-0009-1810-010X"
+  year: 2026
+  status: submitted

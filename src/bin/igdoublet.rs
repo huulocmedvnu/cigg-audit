@@ -17,20 +17,6 @@ struct Samp {
     pc: Vec<usize>,
 }
 
-fn median(mut v: Vec<f64>) -> f64 {
-    v.retain(|x| x.is_finite());
-    if v.is_empty() {
-        return f64::NAN;
-    }
-    v.sort_by(|a, b| a.partial_cmp(b).unwrap());
-    let n = v.len();
-    if n % 2 == 1 {
-        v[n / 2]
-    } else {
-        0.5 * (v[n / 2 - 1] + v[n / 2])
-    }
-}
-
 fn main() -> Result<()> {
     let a: Vec<String> = std::env::args().collect();
     let (pre, odir) = (&a[1], &a[2]);
@@ -125,7 +111,7 @@ fn main() -> Result<()> {
         if h.len() < 5 || lo.len() < 5 {
             f64::NAN
         } else {
-            (median(h) / median(lo)).log2()
+            (cigg::median(h) / cigg::median(lo)).log2()
         }
     };
     let rate = |v: &[usize], hi: bool| -> f64 {
@@ -146,7 +132,7 @@ fn main() -> Result<()> {
             continue;
         }
         nev += 1;
-        let pcm = median(s.pc.iter().map(|&i| ig[i]).collect());
+        let pcm = cigg::median(s.pc.iter().map(|&i| ig[i]).collect());
         let hm: Vec<usize> = s.mal.iter().copied().filter(|&i| high(i)).collect();
         let x2 = if hm.len() >= 5 {
             hm.iter().filter(|&&i| ig[i] >= 0.1 * pcm).count() as f64 / hm.len() as f64
@@ -160,7 +146,7 @@ fn main() -> Result<()> {
             "{k}\t{}\t{}\t{a1:.3}\t{b1:.3}\t{x2:.3}\t{pcm:.0}\t{:.0}\t{rh:.3}\t{rl:.3}",
             s.mal.len(),
             hm.len(),
-            median(hm.iter().map(|&i| ig[i]).collect())
+            cigg::median(hm.iter().map(|&i| ig[i]).collect())
         )?;
         d1m.push(a1);
         d1t.push(b1);
@@ -168,20 +154,24 @@ fn main() -> Result<()> {
         dh.push(rh);
         dl.push(rl);
     }
-    let (m1, t1, m2) = (median(d1m.clone()), median(d1t.clone()), median(d2.clone()));
+    let (m1, t1, m2) = (
+        cigg::median(d1m.clone()),
+        cigg::median(d1t.clone()),
+        cigg::median(d2.clone()),
+    );
     let paired: Vec<f64> = d1m.iter().zip(&d1t).map(|(a, b)| a - b).collect();
     writeln!(
         sm,
         "evaluable samples {nev} (with >= 5 Ig-high malignant cells: {})",
         d2.iter().filter(|x| x.is_finite()).count()
     )?;
-    writeln!(sm, "D1 median log2 UMI ratio Ig-high/Ig-low: malignant {m1:.2}, T/NK {t1:.2}, paired difference {:.2}", median(paired))?;
+    writeln!(sm, "D1 median log2 UMI ratio Ig-high/Ig-low: malignant {m1:.2}, T/NK {t1:.2}, paired difference {:.2}", cigg::median(paired))?;
     writeln!(
         sm,
         "D2 median fraction of Ig-high malignant cells with Ig >= 10% of plasma median: {m2:.3}"
     )?;
     writeln!(sm, "doublet_status levels {:?}", dbl_levels)?;
-    writeln!(sm, "exploratory: author doublet call rate Ig-high {:.3} vs Ig-low {:.3} malignant (sample medians)", median(dh), median(dl))?;
+    writeln!(sm, "exploratory: author doublet call rate Ig-high {:.3} vs Ig-low {:.3} malignant (sample medians)", cigg::median(dh), cigg::median(dl))?;
     let v = if m2 >= 0.5 && m1 >= 0.5 {
         "DOUBLET-DOMINANT"
     } else if m2 <= 0.1 && (m1 - t1).abs() <= 0.5 {

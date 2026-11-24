@@ -36,20 +36,6 @@ fn is_v(g: &str) -> bool {
         && b[4].is_ascii_digit()
 }
 
-fn median(mut v: Vec<f64>) -> f64 {
-    v.retain(|x| x.is_finite());
-    if v.is_empty() {
-        return f64::NAN;
-    }
-    v.sort_by(|a, b| a.partial_cmp(b).unwrap());
-    let n = v.len();
-    if n % 2 == 1 {
-        v[n / 2]
-    } else {
-        0.5 * (v[n / 2 - 1] + v[n / 2])
-    }
-}
-
 #[derive(Default, Clone)]
 struct Pool {
     n: usize,
@@ -61,7 +47,7 @@ struct Pool {
 }
 impl Pool {
     fn q(&self) -> f64 {
-        (self.ig + 0.5) / (self.pm + 0.5)
+        cigg::marker_ratio(self.ig, self.pm)
     }
     fn cpm(&self, x: f64) -> f64 {
         x * 1e6 / self.umi.max(1.0)
@@ -284,7 +270,7 @@ fn main() -> Result<()> {
         writeln!(
             sm,
             "median {k} {:.3} (range {:.3} to {:.3})",
-            median(v.clone()),
+            cigg::median(v.clone()),
             v.iter()
                 .copied()
                 .filter(|x| x.is_finite())

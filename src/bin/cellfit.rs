@@ -31,36 +31,6 @@ fn csv_split(l: &str) -> Vec<String> {
     out.push(cur);
     out
 }
-fn median(mut v: Vec<f64>) -> f64 {
-    v.retain(|x| x.is_finite());
-    if v.is_empty() {
-        return f64::NAN;
-    }
-    v.sort_by(|a, b| a.partial_cmp(b).unwrap());
-    let n = v.len();
-    if n % 2 == 1 {
-        v[n / 2]
-    } else {
-        0.5 * (v[n / 2 - 1] + v[n / 2])
-    }
-}
-fn ranks(v: &[f64]) -> Vec<f64> {
-    let mut ix: Vec<usize> = (0..v.len()).collect();
-    ix.sort_by(|&a, &b| v[a].partial_cmp(&v[b]).unwrap());
-    let mut r = vec![0.0; v.len()];
-    let mut i = 0;
-    while i < ix.len() {
-        let mut j = i;
-        while j + 1 < ix.len() && v[ix[j + 1]] == v[ix[i]] {
-            j += 1;
-        }
-        for k in i..=j {
-            r[ix[k]] = (i + j) as f64 / 2.0;
-        }
-        i = j + 1;
-    }
-    r
-}
 /// Spearman rho and two-sided P (t approximation)
 fn spearman(pairs: &[(f64, f64)]) -> (f64, f64, usize) {
     let p: Vec<(f64, f64)> = pairs
@@ -72,8 +42,8 @@ fn spearman(pairs: &[(f64, f64)]) -> (f64, f64, usize) {
     if n < 5 {
         return (f64::NAN, f64::NAN, n);
     }
-    let a = ranks(&p.iter().map(|x| x.0).collect::<Vec<_>>());
-    let b = ranks(&p.iter().map(|x| x.1).collect::<Vec<_>>());
+    let a = cigg::ranks(&p.iter().map(|x| x.0).collect::<Vec<_>>());
+    let b = cigg::ranks(&p.iter().map(|x| x.1).collect::<Vec<_>>());
     let (ma, mb) = (
         a.iter().sum::<f64>() / n as f64,
         b.iter().sum::<f64>() / n as f64,
@@ -298,9 +268,9 @@ fn main() -> Result<()> {
     };
     let (rmy, rbl, rca) = (by(Grp::Myeloma), by(Grp::BLymphoma), by(Grp::Carcinoma));
     let ca10 = rca.iter().filter(|&&v| v >= 10.0).count() as f64 / rca.len().max(1) as f64;
-    let (mmy, mca) = (median(rmy.clone()), median(rca.clone()));
+    let (mmy, mca) = (cigg::median(rmy.clone()), cigg::median(rca.clone()));
     writeln!(sm, "R1 RNA Ig constant TPM: myeloma n {} median {:.0}; B lymphoma n {} median {:.0}; carcinoma n {} median {:.2}, fraction >= 10 TPM {:.3}, >= 100 TPM {:.3}",
-        rmy.len(), mmy, rbl.len(), median(rbl), rca.len(), mca, ca10, rca.iter().filter(|&&v| v >= 100.0).count() as f64 / rca.len().max(1) as f64)?;
+        rmy.len(), mmy, rbl.len(), cigg::median(rbl), rca.len(), mca, ca10, rca.iter().filter(|&&v| v >= 100.0).count() as f64 / rca.len().max(1) as f64)?;
     let rna_ok = mca < 0.01 * mmy && ca10 < 0.1;
     // every line with RNA-seq (figure input, Amendment 11 E1)
     {
@@ -336,12 +306,12 @@ fn main() -> Result<()> {
         for (g, v) in &per {
             let det = v.iter().filter(|x| x.0.is_finite()).count();
             writeln!(sm, "P1 {set} {g:?}\tlines {}\tIg constant protein detected {det} ({:.1}%)\tmedian log2 intensity (detected) {:.2}\tmedian genes quantified {:.0}",
-                v.len(), 100.0 * det as f64 / v.len() as f64, median(v.iter().map(|x| x.0).collect()), median(v.iter().map(|x| x.3 as f64).collect()))?;
+                v.len(), 100.0 * det as f64 / v.len() as f64, cigg::median(v.iter().map(|x| x.0).collect()), cigg::median(v.iter().map(|x| x.3 as f64).collect()))?;
         }
         let ca = per.get(&Grp::Carcinoma).cloned().unwrap_or_default();
         let my = per.get(&Grp::Myeloma).cloned().unwrap_or_default();
-        let gap =
-            median(my.iter().map(|x| x.0).collect()) - median(ca.iter().map(|x| x.0).collect());
+        let gap = cigg::median(my.iter().map(|x| x.0).collect())
+            - cigg::median(ca.iter().map(|x| x.0).collect());
         let (r_rna, p_rna, n_rna) = spearman(
             &ca.iter()
                 .map(|x| (x.0, (x.1 + 0.01).log2()))

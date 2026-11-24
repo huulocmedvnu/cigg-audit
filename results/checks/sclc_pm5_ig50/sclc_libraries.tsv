@@ -1,0 +1,11 @@
+run	sample	patient	class_cells	plasma	tumour	igh_tumour	L_tumour	L_ighigh	S2_rank	S2_n	S2_own	S2_best_other	S3_own	S3_best_other	S4_fib	S4_endo	S5_tumour_ASCL1	S5_tnk_CD3E
+SRR22352793	sc_P1_203	P1	b:415,endothelial:44,epithelial:508,fibroblast:24,myeloid:964,plasma:422,tnk:1928,tumour:2399	422	2399	512	-1.57	-1.31	1	6	0.9630	0.9360	0.9937	0.9497	0.59	0.93	-0.01	-0.11
+SRR22352794	sc_P1_301	P1	b:5,endothelial:262,epithelial:1094,fibroblast:69,myeloid:9772,plasma:48,tnk:897,tumour:456	48	456	0	-4.09	NaN	1	6	0.8127	0.7326	0.8122	0.7391	0.23	1.22	NaN	NaN
+SRR22352795	sc_P1_401	P1	b:15,endothelial:74,epithelial:1210,fibroblast:90,myeloid:14546,plasma:180,tnk:2531,tumour:3	180	3	0	-2.51	NaN	5	6	0.4634	0.5607	0.5113	0.5392	1.07	2.36	NaN	NaN
+SRR22352796	sc_P2_201	P2	b:130,endothelial:6,epithelial:319,fibroblast:2,myeloid:98,plasma:750,tnk:946,tumour:100	750	100	8	-0.71	-2.18	1	9	0.9574	0.9208	0.9787	0.9360	NaN	NaN	NaN	0.14
+SRR22352797	sc_P2_401	P2	b:12,endothelial:336,epithelial:1140,fibroblast:496,myeloid:4476,plasma:216,tnk:1583,tumour:1	216	1	0	-5.03	NaN	1	1	NaN	NaN	NaN	NaN	inf	inf	NaN	NaN
+SRR22352798	sc_P3_201	P3	b:218,endothelial:51,epithelial:1183,fibroblast:56,myeloid:1055,plasma:147,tnk:1603,tumour:106	147	106	52	-2.41	-2.40	1	8	0.9710	0.9703	0.9724	0.9761	0.36	0.57	1.47	-0.02
+SRR22352799	sc_P3_203	P3	b:73,endothelial:7,epithelial:317,fibroblast:21,myeloid:514,plasma:84,tnk:870,tumour:63	84	63	44	-1.90	-1.85	1	8	0.9674	0.9614	0.9622	0.9815	0.32	NaN	-0.10	0.00
+SRR22352800	sc_P3_401	P3	b:1,endothelial:7,epithelial:4315,fibroblast:9,myeloid:172,plasma:15,tnk:99	15	0	0	-6.21	NaN	1	1	NaN	NaN	NaN	NaN	NaN	NaN	NaN	NaN
+SRR22352801	sc_P1_201	P1	b:22,endothelial:53,epithelial:580,fibroblast:69,myeloid:171,plasma:635,tnk:1011,tumour:2674	635	2674	727	-1.48	-1.19	1	6	0.9839	0.9504	0.9976	0.9669	1.06	0.84	-0.01	-0.01
+SRR22352803	sc_P1_101	P1	b:60,endothelial:64,epithelial:522,fibroblast:55,myeloid:187,plasma:853,tnk:1249,tumour:3801	853	3801	1525	-0.97	-0.88	1	6	0.9478	0.9263	0.9934	0.9348	0.71	1.02	-0.00	-0.02

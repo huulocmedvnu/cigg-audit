@@ -271,3 +271,279 @@ pub fn inc_beta(a: f64, b: f64, x: f64) -> f64 {
         1.0 - bt * cf(b, a, 1.0 - x) / b
     }
 }
+
+// ---------- statistics shared by the analysis programs ----------
+
+/// Median of the finite values (mean of the two middle values for an even count); NaN when none.
+pub fn median(mut v: Vec<f64>) -> f64 {
+    v.retain(|x| x.is_finite());
+    if v.is_empty() {
+        return f64::NAN;
+    }
+    v.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    let n = v.len();
+    if n % 2 == 1 {
+        v[n / 2]
+    } else {
+        0.5 * (v[n / 2 - 1] + v[n / 2])
+    }
+}
+
+/// Upper median (the higher middle value for an even count), used by the epithelial atlas tests; NaN when empty.
+pub fn median_upper(mut v: Vec<f64>) -> f64 {
+    if v.is_empty() {
+        return f64::NAN;
+    }
+    v.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    v[v.len() / 2]
+}
+
+/// Cosine similarity; NaN when either vector is zero.
+pub fn cosine(a: &[f64], b: &[f64]) -> f64 {
+    let (mut ab, mut aa, mut bb) = (0.0, 0.0, 0.0);
+    for (x, y) in a.iter().zip(b) {
+        ab += x * y;
+        aa += x * x;
+        bb += y * y;
+    }
+    if aa == 0.0 || bb == 0.0 {
+        f64::NAN
+    } else {
+        ab / (aa * bb).sqrt()
+    }
+}
+
+/// P(X >= x) for a sum of independent Bernoulli(p_i)
+pub fn poisbin_upper(ps: &[f64], x: usize) -> f64 {
+    let mut d = vec![0f64; ps.len() + 1];
+    d[0] = 1.0;
+    for (i, &p) in ps.iter().enumerate() {
+        for k in (0..=i + 1).rev() {
+            d[k] = d[k] * (1.0 - p) + if k > 0 { d[k - 1] * p } else { 0.0 };
+        }
+    }
+    d[x..].iter().sum()
+}
+
+/// Mid-ranks (ties share the mean rank), 0-based.
+pub fn ranks(v: &[f64]) -> Vec<f64> {
+    let mut ix: Vec<usize> = (0..v.len()).collect();
+    ix.sort_by(|&a, &b| v[a].partial_cmp(&v[b]).unwrap());
+    let mut r = vec![0.0; v.len()];
+    let mut i = 0;
+    while i < ix.len() {
+        let mut j = i;
+        while j + 1 < ix.len() && v[ix[j + 1]] == v[ix[i]] {
+            j += 1;
+        }
+        for k in i..=j {
+            r[ix[k]] = (i + j) as f64 / 2.0;
+        }
+        i = j + 1;
+    }
+    r
+}
+
+/// Spearman correlation: Pearson correlation of mid-ranks.
+pub fn spearman_rho(x: &[f64], y: &[f64]) -> f64 {
+    let (a, b) = (ranks(x), ranks(y));
+    let n = a.len() as f64;
+    let (ma, mb) = (a.iter().sum::<f64>() / n, b.iter().sum::<f64>() / n);
+    let (mut sab, mut saa, mut sbb) = (0.0, 0.0, 0.0);
+    for i in 0..a.len() {
+        sab += (a[i] - ma) * (b[i] - mb);
+        saa += (a[i] - ma).powi(2);
+        sbb += (b[i] - mb).powi(2);
+    }
+    sab / (saa * sbb).sqrt()
+}
+
+/// Complementary error function (Numerical Recipes erfcc, relative error < 1.2e-7).
+pub fn erfc(x: f64) -> f64 {
+    let z = x.abs();
+    let t = 1.0 / (1.0 + 0.5 * z);
+    let r = t
+        * (-z * z - 1.26551223
+            + t * (1.00002368
+                + t * (0.37409196
+                    + t * (0.09678418
+                        + t * (-0.18628806
+                            + t * (0.27886807
+                                + t * (-1.13520398
+                                    + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))))
+            .exp();
+    if x >= 0.0 {
+        r
+    } else {
+        2.0 - r
+    }
+}
+
+/// two-sided Mann-Whitney test, normal approximation with tie correction; returns (U / (n1 n2), P)
+pub fn mann_whitney(a: &[f64], b: &[f64]) -> (f64, f64) {
+    let mut v: Vec<(f64, usize)> = a
+        .iter()
+        .map(|&x| (x, 0))
+        .chain(b.iter().map(|&x| (x, 1)))
+        .collect();
+    v.sort_by(|x, y| x.0.partial_cmp(&y.0).unwrap());
+    let n = v.len();
+    let mut r = vec![0.0; n];
+    let mut tie = 0.0;
+    let mut i = 0;
+    while i < n {
+        let mut j = i;
+        while j + 1 < n && v[j + 1].0 == v[i].0 {
+            j += 1;
+        }
+        let t = (j - i + 1) as f64;
+        tie += t * t * t - t;
+        for k in i..=j {
+            r[k] = (i + j) as f64 / 2.0 + 1.0;
+        }
+        i = j + 1;
+    }
+    let (n1, n2) = (a.len() as f64, b.len() as f64);
+    let r1: f64 = (0..n).filter(|&k| v[k].1 == 0).map(|k| r[k]).sum();
+    let u = r1 - n1 * (n1 + 1.0) / 2.0;
+    let nn = n1 + n2;
+    let var = n1 * n2 / 12.0 * ((nn + 1.0) - tie / (nn * (nn - 1.0)));
+    let z = (u - n1 * n2 / 2.0).abs() / var.sqrt();
+    (u / (n1 * n2), erfc(z / std::f64::consts::SQRT_2))
+}
+
+/// Within-group (fixed-effects) OLS slope of y on x with groups given by the key; returns
+/// (slope, standard error sqrt(RSS / ((N - G - 1) Sxx)), N, G).
+pub fn fe_slope(pts: &[(String, f64, f64)]) -> (f64, f64, usize, usize) {
+    let mut g: HashMap<&str, (f64, f64, f64)> = HashMap::new();
+    for (k, x, y) in pts {
+        let e = g.entry(k.as_str()).or_default();
+        e.0 += x;
+        e.1 += y;
+        e.2 += 1.0;
+    }
+    let (mut sxy, mut sxx) = (0.0, 0.0);
+    let dm: Vec<(f64, f64)> = pts
+        .iter()
+        .map(|(k, x, y)| {
+            let e = g[k.as_str()];
+            (x - e.0 / e.2, y - e.1 / e.2)
+        })
+        .collect();
+    for (x, y) in &dm {
+        sxy += x * y;
+        sxx += x * x;
+    }
+    let b = sxy / sxx;
+    let rss: f64 = dm.iter().map(|(x, y)| (y - b * x).powi(2)).sum();
+    let df = pts.len() as f64 - g.len() as f64 - 1.0;
+    let se = if df > 0.0 {
+        (rss / df / sxx).sqrt()
+    } else {
+        f64::NAN
+    };
+    (b, se, pts.len(), g.len())
+}
+
+/// Ig-to-plasma-marker UMI ratio with a pseudocount of 0.5 on both counts (defined for zero counts);
+/// the plasma-marker ratio L is log2 of this ratio in a cell class over that in the plasma cells.
+pub fn marker_ratio(ig: f64, pm: f64) -> f64 {
+    (ig + 0.5) / (pm + 0.5)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    const EPS: f64 = 1e-9;
+
+    #[test]
+    fn median_variants() {
+        assert_eq!(median(vec![3.0, 1.0, 2.0]), 2.0);
+        assert_eq!(median(vec![4.0, 1.0, 3.0, 2.0]), 2.5);
+        assert_eq!(median(vec![4.0, f64::NAN, 1.0, 3.0, 2.0]), 2.5);
+        assert!(median(vec![]).is_nan());
+        assert_eq!(median_upper(vec![4.0, 1.0, 3.0, 2.0]), 3.0);
+        assert_eq!(median_upper(vec![3.0, 1.0, 2.0]), 2.0);
+    }
+
+    #[test]
+    fn marker_ratio_and_l() {
+        assert!((marker_ratio(0.0, 0.0) - 1.0).abs() < EPS);
+        // a class with the plasma-cell composition at any depth gives L = 0
+        let l = (marker_ratio(99.5, 9.5) / marker_ratio(9999.5, 999.5)).log2();
+        assert!(l.abs() < EPS);
+        // Ig without markers raises L
+        assert!((marker_ratio(400.0, 9.5) / marker_ratio(9999.5, 999.5)).log2() > 2.0);
+    }
+
+    #[test]
+    fn cosine_cases() {
+        assert!((cosine(&[1.0, 0.0], &[0.0, 2.0])).abs() < EPS);
+        assert!((cosine(&[1.0, 2.0], &[2.0, 4.0]) - 1.0).abs() < EPS);
+        assert!(cosine(&[0.0, 0.0], &[1.0, 1.0]).is_nan());
+    }
+
+    #[test]
+    fn poisson_binomial_tail() {
+        assert!((poisbin_upper(&[0.5, 0.5], 0) - 1.0).abs() < EPS);
+        assert!((poisbin_upper(&[0.5, 0.5], 1) - 0.75).abs() < EPS);
+        assert!((poisbin_upper(&[0.5, 0.5], 2) - 0.25).abs() < EPS);
+        assert!((poisbin_upper(&[0.1, 0.2, 0.3], 3) - 0.006).abs() < EPS);
+    }
+
+    #[test]
+    fn ranks_and_spearman() {
+        assert_eq!(ranks(&[10.0, 20.0, 20.0, 30.0]), vec![0.0, 1.5, 1.5, 3.0]);
+        assert!((spearman_rho(&[1.0, 2.0, 3.0, 4.0], &[1.0, 4.0, 9.0, 16.0]) - 1.0).abs() < EPS);
+        assert!((spearman_rho(&[1.0, 2.0, 3.0, 4.0], &[4.0, 3.0, 2.0, 1.0]) + 1.0).abs() < EPS);
+    }
+
+    #[test]
+    fn erfc_values() {
+        assert!((erfc(0.0) - 1.0).abs() < 1e-7);
+        assert!((erfc(1.0) - 0.157_299_207).abs() < 1e-7);
+        assert!((erfc(-1.0) - 1.842_700_793).abs() < 1e-7);
+    }
+
+    #[test]
+    fn t_test_p() {
+        assert!((student_p(0.0, 10.0) - 1.0).abs() < 1e-9);
+        // two-sided 5% critical value of t with 10 df
+        assert!((student_p(2.228_138_85, 10.0) - 0.05).abs() < 1e-6);
+    }
+
+    #[test]
+    fn mann_whitney_cases() {
+        let (a, b) = ([1.0, 2.0, 3.0, 4.0, 5.0], [6.0, 7.0, 8.0, 9.0, 10.0]);
+        let (u1, p1) = mann_whitney(&a, &b);
+        let (u2, p2) = mann_whitney(&b, &a);
+        assert!((u1 + u2 - 1.0).abs() < EPS);
+        assert!((p1 - p2).abs() < EPS && p1 < 0.05);
+        let (u, p) = mann_whitney(&a, &a);
+        assert!((u - 0.5).abs() < EPS && (p - 1.0).abs() < 1e-6);
+    }
+
+    #[test]
+    fn fixed_effects_slope() {
+        // y = 2x + group offset, exactly: slope 2, zero standard error
+        let pts: Vec<(String, f64, f64)> = [
+            ("a", 0.0),
+            ("a", 1.0),
+            ("a", 2.0),
+            ("b", 5.0),
+            ("b", 7.0),
+            ("b", 8.0),
+        ]
+        .iter()
+        .map(|(g, x)| {
+            (
+                g.to_string(),
+                *x,
+                2.0 * x + if *g == "a" { 1.0 } else { -30.0 },
+            )
+        })
+        .collect();
+        let (b, se, n, g) = fe_slope(&pts);
+        assert!((b - 2.0).abs() < EPS && se.abs() < 1e-9 && n == 6 && g == 2);
+    }
+}

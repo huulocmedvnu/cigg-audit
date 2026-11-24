@@ -42,19 +42,6 @@ fn col(h: &[String], n: &str) -> usize {
         .unwrap_or_else(|| panic!("column {n}"))
 }
 
-fn median(mut v: Vec<u64>) -> f64 {
-    if v.is_empty() {
-        return f64::NAN;
-    }
-    v.sort();
-    let n = v.len();
-    if n % 2 == 1 {
-        v[n / 2] as f64
-    } else {
-        0.5 * (v[n / 2 - 1] + v[n / 2]) as f64
-    }
-}
-
 fn main() -> Result<()> {
     let a: Vec<String> = std::env::args().collect();
     let (xdir, dsfile, res, luca, odir) = (&a[1], &a[2], &a[3], &a[4], &a[5]);
@@ -170,7 +157,7 @@ fn main() -> Result<()> {
     writeln!(
         sm,
         "atlas cells per dataset: median {:.0}, range {}-{}",
-        median(per_ds.clone()),
+        cigg::median(per_ds.clone().into_iter().map(|x| x as f64).collect()),
         per_ds.iter().min().unwrap_or(&0),
         per_ds.iter().max().unwrap_or(&0)
     )?;
@@ -179,7 +166,7 @@ fn main() -> Result<()> {
         "evaluable samples {} in {} datasets, cells {tot_ev}; cells per evaluable sample median {:.0}, range {}-{}",
         per_samp_ev.len(),
         per_ds_ev.len(),
-        median(per_samp_ev.clone()),
+        cigg::median(per_samp_ev.clone().into_iter().map(|x| x as f64).collect()),
         per_samp_ev.iter().min().unwrap_or(&0),
         per_samp_ev.iter().max().unwrap_or(&0)
     )?;
@@ -205,7 +192,7 @@ fn main() -> Result<()> {
             }
         }
     }
-    let (h, rows) = tsv(&format!("{res}/luca_amendment2/luca_samples.tsv"))?;
+    let (h, rows) = tsv(&format!("{res}/luca_ighigh/luca_samples.tsv"))?;
     let (th, m, t, p) = (
         col(&h, "thr"),
         col(&h, "n_mal"),

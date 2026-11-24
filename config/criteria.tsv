@@ -1,0 +1,22 @@
+id	table1_test	status	file	line	expected	criterion
+A1	Epithelial L and repertoire	pre-specified	primary/summary.txt	^VERDICT	INCONCLUSIVE	ambient: own-match >= 70% with P < 0.001 and median L in [-1, 1] in >= 3 tissues including cancer; intrinsic: median L > 2 in cancer epithelium with own-match <= 2 x chance
+A2	L and load slope, five classes	pre-specified	widened/summary_widened.txt	^VERDICT	AMBIENT-GENERAL	ambient: in every class with >= 30 samples, median L in [-1, 1] and slope in [0.5, 1.5] with 95% CI excluding 0
+A3	Positive control	pre-specified	checks/atlas_checks.txt	^P1 VERDICT	POWERED	sensitive: at m = 10 for both profiles, median L > 2 and slope < 0.5
+A4	Nucleus vs cell	pre-specified	checks/atlas_checks.txt	^N1 VERDICT	AMBIENT-CONSISTENT	ambient: epithelial contrast > 1 with P < 0.001 and positive contrast in >= 3 of 5 classes
+L1	Ig-high malignant cells	pre-specified	luca_ighigh/luca_summary.txt	^thr 1000\t	VERDICT AMBIENT-EXPLAINED	ambient: rho > 0.5 with P < 0.001, medians of R and L of Ig-high malignant cells in [-1, 1]
+L2	Published four-gene definition, 1,000 CPM	pre-specified	luca_sites/meta_summary.txt	^G1 DEF4 thr 1000\t	AMBIENT-EXPLAINED	as L1
+L3	Published four-gene definition, 3,000 CPM	pre-specified	luca_sites/meta_summary.txt	^G1 DEF4 thr 3000\t	INCONCLUSIVE	as L1
+L4	Lymph node metastasis	pre-specified	luca_sites/meta_summary.txt	^M1 LN_metastasis vs primary	shrink 46%	ambient: site effect reduced by >= 50% after adjustment (not met at 46%)
+L5	Doublets	pre-specified	checks/doublet_summary.txt	^VERDICT	MIXED	ambient: doublet measure <= 0.1 and malignant depth ratio within 0.5 of T/NK; doublet: >= 0.5 and depth ratio >= 0.5
+C1	Blood vs tumour T/NK	pre-specified	cite/cite_summary.txt	^C1 lanes	VERDICT INCONCLUSIVE	run-shared pool: own-match >= 80% and median log2 blood/tumour Ig in [-1, 1]
+C2	Protein doublet test	pre-specified	cite/cite_summary.txt	^C2 VERDICT	DOUBLET	ambient: median CD138 excess <= 0.05; the CD138 tag did not separate plasma cells and the result is reported as not interpretable
+S1	SCLC libraries	pre-specified	sclc/sclc_summary.txt	^VERDICT	INCONCLUSIVE	ambient: tumour L in [-1, 1] in >= 2 patients, own-match >= 70% of libraries, ASCL1 contrast >= CD3E contrast - 1
+R1	Carcinoma lines, ProCan	pre-specified	cell_lines/cellline_summary.txt	^VERDICT ProCan	NO INTRINSIC IG	carcinoma Ig RNA < 1% of myeloma, < 10% of lines >= 10 TPM, protein >= 6.6 log2 below myeloma or rho < 0.2
+R2	Carcinoma lines, CCLE TMT	pre-specified	cell_lines/cellline_summary.txt	^VERDICT CCLE_TMT	NO INTRINSIC IG	as R1
+R3	RNA-protein reference, TMT	pre-specified	cell_lines/rna_protein_reference.txt	^VERDICT CCLE_TMT	NOT TRACKING	Ig correlation below the 5th percentile of RNA-SD-matched genes
+R4	RNA-protein reference, ProCan	pre-specified	cell_lines/rna_protein_reference.txt	^VERDICT ProCan	INTERMEDIATE	as R3
+X1	Xenografts, all samples	pre-specified	xeno/pdx_summary.txt	^VERDICT	INCONCLUSIVE	mapping control median mouse Ig <= 5 CPM; ambient: mouse share >= 0.8 in >= 2/3 of plasma-rich nude samples and median human Ig < 29 CPM; intrinsic: median human Ig >= 147 CPM
+H1	Ig locus chromatin, cell lines	pre-specified	chromatin/chromatin_summary.txt	^VERDICT	INCONCLUSIVE	closed: B-line rate >= 80% and carcinoma rate <= chance + 0.05
+H2	Heavy-chain J-Cmu, tumour cells	pre-specified	atac/atac_summary.txt	^VERDICT IGH-JCmu	CLOSED IN TUMOUR CELLS	closed: log2(E_epi/E_T) <= 0.5 in 3 of 4 tumours and E_epi < 25% of B lineage in every tumour; open: >= 1 in 3 of 4
+H3	Kappa J-C, tumour cells	pre-specified	atac/atac_summary.txt	^VERDICT IGK-JC	OPEN IN TUMOUR CELLS	as H2
+H4	Lambda J-C, tumour cells	pre-specified	atac/atac_summary.txt	^VERDICT IGL-JC	INCONCLUSIVE	as H2

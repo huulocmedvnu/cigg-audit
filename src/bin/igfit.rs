@@ -6,31 +6,6 @@ use std::io::Write;
 
 use cigg::{classify, coarse_tissue, is_cancer, Agg, Class, IGC, PLASMA};
 
-fn cosine(a: &[f64], b: &[f64]) -> f64 {
-    let (mut ab, mut aa, mut bb) = (0.0, 0.0, 0.0);
-    for (x, y) in a.iter().zip(b) {
-        ab += x * y;
-        aa += x * x;
-        bb += y * y;
-    }
-    if aa == 0.0 || bb == 0.0 {
-        f64::NAN
-    } else {
-        ab / (aa * bb).sqrt()
-    }
-}
-/// P(X >= x) for a sum of independent Bernoulli(p_i)
-fn poisbin_upper(ps: &[f64], x: usize) -> f64 {
-    let mut d = vec![0f64; ps.len() + 1];
-    d[0] = 1.0;
-    for (i, &p) in ps.iter().enumerate() {
-        for k in (0..=i + 1).rev() {
-            d[k] = d[k] * (1.0 - p) + if k > 0 { d[k - 1] * p } else { 0.0 };
-        }
-    }
-    d[x..].iter().sum()
-}
-
 struct Sample {
     ds: String,
     donor: String,
@@ -172,14 +147,14 @@ fn main() -> Result<()> {
     for &i in &eval {
         let s = &samples[i];
         let (pc, ep) = (get(s, Class::Plasma), get(s, Class::Epi));
-        let q = |a: &Agg| (a.sum(IGC) as f64 + 0.5) / (a.sum(PLASMA) as f64 + 0.5);
+        let q = |a: &Agg| cigg::marker_ratio(a.sum(IGC) as f64, a.sum(PLASMA) as f64);
         let l = (q(&ep) / q(&pc)).log2();
         let ev = ep.igvec(&keys);
-        let own = cosine(&ev, &pc.igvec(&keys));
+        let own = cigg::cosine(&ev, &pc.igvec(&keys));
         let others: Vec<f64> = eval
             .iter()
             .filter(|&&j| j != i && samples[j].ds == s.ds)
-            .map(|&j| cosine(&ev, &get(&samples[j], Class::Plasma).igvec(&keys)))
+            .map(|&j| cigg::cosine(&ev, &get(&samples[j], Class::Plasma).igvec(&keys)))
             .filter(|x| x.is_finite())
             .collect();
         let rank = 1 + others.iter().filter(|&&x| x >= own).count();
@@ -211,24 +186,17 @@ fn main() -> Result<()> {
             });
         }
     }
-    let median = |mut v: Vec<f64>| -> f64 {
-        if v.is_empty() {
-            return f64::NAN;
-        }
-        v.sort_by(|a, b| a.partial_cmp(b).unwrap());
-        v[v.len() / 2]
-    };
     let mut sm = std::fs::File::create(format!("{odir}/summary.txt"))?;
     let report = |sm: &mut std::fs::File, name: &str, r: &[&R]| -> Result<(bool, f64, f64, f64)> {
         let n = r.len();
         let k = r.iter().filter(|x| x.own1).count();
         let ps: Vec<f64> = r.iter().map(|x| x.chance).collect();
         let p = if n > 0 {
-            poisbin_upper(&ps, k)
+            cigg::poisbin_upper(&ps, k)
         } else {
             f64::NAN
         };
-        let ml = median(r.iter().map(|x| x.l).collect());
+        let ml = cigg::median_upper(r.iter().map(|x| x.l).collect());
         let frac = k as f64 / n.max(1) as f64;
         let chance = ps.iter().sum::<f64>() / n.max(1) as f64;
         writeln!(sm, "{name}\tn {n}\town_match {k} ({:.1}%)\tchance {:.1}%\tP {:.2e}\tmedian_L {:.2}\tdatasets {}", 100.0 * frac, 100.0 * chance, p, ml,

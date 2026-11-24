@@ -104,7 +104,7 @@ T.letters(fig, [("a", 1, 1), ("b", 1, 2), ("c", 2, 1), ("d", 2, 2)])
 T.save(fig, OUT, "fig2_atlas")
 
 # ---------------- Figure 3: positive control and suspension type ----------------
-txt = text("amendment5_atlas.txt")
+txt = text("atlas_checks.txt")
 p1 = re.findall(r"P1 (\w+)\tm ([\d.]+)\tCPM added \d+\tmedian_L ([-\d.]+)\tfrac L>1 [\d.]+\town_match ([\d.]+)% \(chance ([\d.]+)%\)\tslope ([-\d.]+) \[([-\d.]+), ([-\d.]+)\]", txt)
 fig = T.new(2, 2, T.FULL_MM, 145, margin=(14, 3, 7, 16), horizontal_spacing=0.13, vertical_spacing=0.2)
 PROF = [("monoclonal", "Monoclonal", T.SERIES[0]), ("foreign", "Foreign polyclonal", T.SERIES[1])]
@@ -193,7 +193,7 @@ T.letters(fig, [("a", 1, 1), ("b", 1, 2), ("c", 2, 1), ("d", 2, 2)])
 T.save(fig, OUT, "fig4_luca")
 
 # ---------------- Figure 5: CITE-seq pooled runs ----------------
-cl = rows("amendment6_cite_lanes.tsv")
+cl = rows("cite_lanes.tsv")
 lanes = sorted({r["lane"] for r in cl if r["sample"] == "pbmc"}, key=int)
 pats = sorted({r["patient"] for r in cl if r["lane"] in lanes}, key=lambda q: -sum(1 for l in lanes if next(r["patient"] for r in cl if r["lane"] == l) == q))
 PCOL = {q: T.SERIES[i] for i, q in enumerate(pats)}

@@ -30,19 +30,6 @@ const CLASSES: &[(&str, &[&str])] = &[
 fn is_v(g: &str) -> bool {
     g.starts_with("IGHV") || g.starts_with("IGKV") || g.starts_with("IGLV")
 }
-fn cosine(a: &[f64], b: &[f64]) -> f64 {
-    let (mut ab, mut aa, mut bb) = (0.0, 0.0, 0.0);
-    for (x, y) in a.iter().zip(b) {
-        ab += x * y;
-        aa += x * x;
-        bb += y * y;
-    }
-    if aa == 0.0 || bb == 0.0 {
-        f64::NAN
-    } else {
-        ab / (aa * bb).sqrt()
-    }
-}
 
 #[derive(Default, Clone)]
 struct Pool {
@@ -66,7 +53,7 @@ impl Pool {
         }
     }
     fn q(&self) -> f64 {
-        (self.ig + 0.5) / (self.pm + 0.5)
+        cigg::marker_ratio(self.ig, self.pm)
     }
     fn sv(&self) -> Vec<f64> {
         self.vec.iter().map(|x| x.sqrt()).collect()
@@ -261,19 +248,19 @@ fn main() -> Result<()> {
             f64::NAN
         };
         let tv = tu.sv();
-        let own = cosine(&tv, &pc.sv());
+        let own = cigg::cosine(&tv, &pc.sv());
         let others: Vec<f64> = libs
             .iter()
             .filter(|o| o.patient != l.patient)
-            .map(|o| cosine(&tv, &get(o, "plasma").sv()))
+            .map(|o| cigg::cosine(&tv, &get(o, "plasma").sv()))
             .filter(|x| x.is_finite())
             .collect();
         let rank = 1 + others.iter().filter(|&&x| x >= own).count();
-        let so = cosine(&tv, &l.soup.sv());
+        let so = cigg::cosine(&tv, &l.soup.sv());
         let soth = libs
             .iter()
             .filter(|o| o.patient != l.patient)
-            .map(|o| cosine(&tv, &o.soup.sv()))
+            .map(|o| cigg::cosine(&tv, &o.soup.sv()))
             .fold(f64::NAN, f64::max);
         let rate = |p: &Pool| p.ig / p.marker.max(1.0);
         let (f, e) = (get(l, "fibroblast"), get(l, "endothelial"));

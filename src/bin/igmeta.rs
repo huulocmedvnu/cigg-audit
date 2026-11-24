@@ -27,48 +27,6 @@ struct Samp {
     tot: u64,
 }
 
-fn median(mut v: Vec<f64>) -> f64 {
-    v.retain(|x| x.is_finite());
-    if v.is_empty() {
-        return f64::NAN;
-    }
-    v.sort_by(|a, b| a.partial_cmp(b).unwrap());
-    let n = v.len();
-    if n % 2 == 1 {
-        v[n / 2]
-    } else {
-        0.5 * (v[n / 2 - 1] + v[n / 2])
-    }
-}
-fn spearman(x: &[f64], y: &[f64]) -> f64 {
-    let rank = |v: &[f64]| {
-        let mut ix: Vec<usize> = (0..v.len()).collect();
-        ix.sort_by(|&a, &b| v[a].partial_cmp(&v[b]).unwrap());
-        let mut r = vec![0.0; v.len()];
-        let mut i = 0;
-        while i < ix.len() {
-            let mut j = i;
-            while j + 1 < ix.len() && v[ix[j + 1]] == v[ix[i]] {
-                j += 1;
-            }
-            for k in i..=j {
-                r[ix[k]] = (i + j) as f64 / 2.0;
-            }
-            i = j + 1;
-        }
-        r
-    };
-    let (a, b) = (rank(x), rank(y));
-    let n = a.len() as f64;
-    let (ma, mb) = (a.iter().sum::<f64>() / n, b.iter().sum::<f64>() / n);
-    let (mut sab, mut saa, mut sbb) = (0.0, 0.0, 0.0);
-    for i in 0..a.len() {
-        sab += (a[i] - ma) * (b[i] - mb);
-        saa += (a[i] - ma).powi(2);
-        sbb += (b[i] - mb).powi(2);
-    }
-    sab / (saa * sbb).sqrt()
-}
 /// binomial GLM (logit) on aggregated counts by IRLS; returns coefficients
 fn logit_glm(x: &[Vec<f64>], y: &[f64], n: &[f64]) -> Vec<f64> {
     let p = x[0].len();
@@ -299,7 +257,7 @@ fn main() -> Result<()> {
                 }
                 let r = if wsum > 0.0 { num / wsum } else { f64::NAN };
                 let hm: Vec<usize> = s.mal.iter().copied().filter(|&i| high(i)).collect();
-                let q2 = |ig: f64, p: f64| (ig + 0.5) / (p + 0.5);
+                let q2 = cigg::marker_ratio;
                 let pci: f64 = s.pc.iter().map(|&i| sumg(&cells[i], IGC)).sum();
                 let pcp: f64 = s.pc.iter().map(|&i| sumg(&cells[i], PM)).sum();
                 let l = if hm.len() >= 5 {
@@ -320,8 +278,8 @@ fn main() -> Result<()> {
                 cdm.push(c1);
                 cdt.push(c2);
             }
-            let rho = spearman(&xa, &yf);
-            let (mr, ml) = (median(rr), median(ll));
+            let rho = cigg::spearman_rho(&xa, &yf);
+            let (mr, ml) = (cigg::median(rr), cigg::median(ll));
             let v = if rho > 0.5 && mr.abs() <= 1.0 && ml.abs() <= 1.0 {
                 "AMBIENT-EXPLAINED"
             } else if mr > 2.0 && ml > 2.0 {
@@ -330,7 +288,7 @@ fn main() -> Result<()> {
                 "INCONCLUSIVE"
             };
             writeln!(sm, "G1 {dn} thr {thr}\tn {}\trho {rho:.3}\tmedian R {mr:.2}\tmedian L {ml:.2}\tmedian frac mal {:.3} T {:.3}\tCD274 Ig-high/low log2 mal {:.2} T/NK {:.2}\t{v}",
-                ev.len(), median(yf.clone()), f64::NAN, median(cdm), median(cdt))?;
+                ev.len(), cigg::median(yf.clone()), f64::NAN, cigg::median(cdm), cigg::median(cdt))?;
         }
     }
     // M1 metastasis model with DEF4 thr 1000

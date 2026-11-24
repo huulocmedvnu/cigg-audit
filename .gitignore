@@ -4,3 +4,7 @@ tools/
 *.h5ad
 manuscript/
 __pycache__/
+.DS_Store
+*.log
+out/
+figdata/

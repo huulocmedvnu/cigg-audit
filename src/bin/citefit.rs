@@ -33,32 +33,6 @@ fn is_v(g: &str) -> bool {
         && b[3] == b'V'
         && b[4].is_ascii_digit()
 }
-fn cosine(a: &[f64], b: &[f64]) -> f64 {
-    let (mut ab, mut aa, mut bb) = (0.0, 0.0, 0.0);
-    for (x, y) in a.iter().zip(b) {
-        ab += x * y;
-        aa += x * x;
-        bb += y * y;
-    }
-    if aa == 0.0 || bb == 0.0 {
-        f64::NAN
-    } else {
-        ab / (aa * bb).sqrt()
-    }
-}
-fn median(mut v: Vec<f64>) -> f64 {
-    v.retain(|x| x.is_finite());
-    if v.is_empty() {
-        return f64::NAN;
-    }
-    v.sort_by(|a, b| a.partial_cmp(b).unwrap());
-    let n = v.len();
-    if n % 2 == 1 {
-        v[n / 2]
-    } else {
-        0.5 * (v[n / 2 - 1] + v[n / 2])
-    }
-}
 
 #[derive(Default, Clone)]
 struct Pool {
@@ -80,7 +54,7 @@ impl Pool {
         self.vec.iter_mut().zip(v).for_each(|(a, b)| *a += b);
     }
     fn q(&self) -> f64 {
-        (self.ig + 0.5) / (self.pm + 0.5)
+        cigg::marker_ratio(self.ig, self.pm)
     }
     fn cpm(&self) -> f64 {
         self.ig * 1e6 / self.umi.max(1.0)
@@ -393,7 +367,7 @@ fn main() -> Result<()> {
             sm,
             "C3 L {k}\tn {}\tmedian {:.2}\trange [{:.2}, {:.2}]",
             v.len(),
-            median(v.clone()),
+            cigg::median(v.clone()),
             v.iter().cloned().fold(f64::INFINITY, f64::min),
             v.iter().cloned().fold(f64::NEG_INFINITY, f64::max)
         )?;
@@ -411,19 +385,19 @@ fn main() -> Result<()> {
             continue;
         }
         let ratio = (pb.cpm().max(1e-3) / tu.cpm().max(1e-3)).log2();
-        let own = cosine(&pb.sv(), &pc.sv());
+        let own = cigg::cosine(&pb.sv(), &pc.sv());
         let others: Vec<f64> = lanes
             .iter()
             .filter(|o| o.patient != l.patient)
-            .map(|o| cosine(&pb.sv(), &lane_pc(o).sv()))
+            .map(|o| cigg::cosine(&pb.sv(), &lane_pc(o).sv()))
             .filter(|x| x.is_finite())
             .collect();
         let rank = 1 + others.iter().filter(|&&x| x >= own).count();
-        let tu_own = cosine(&tu.sv(), &pc.sv());
+        let tu_own = cigg::cosine(&tu.sv(), &pc.sv());
         let tu_oth = lanes
             .iter()
             .filter(|o| o.patient != l.patient)
-            .map(|o| cosine(&tu.sv(), &lane_pc(o).sv()))
+            .map(|o| cigg::cosine(&tu.sv(), &lane_pc(o).sv()))
             .fold(f64::NAN, f64::max);
         writeln!(sm, "C1 lane {} patient {}\tPBMC T/NK {} cells, Ig CPM {:.0}; tumour T/NK {} cells, Ig CPM {:.0}; log2 ratio {ratio:.2}\tPBMC T/NK fingerprint own {own:.3} best other {:.3} rank {rank}/{}\ttumour T/NK own {tu_own:.3} best other {tu_oth:.3}\tPBMC plasma cells {}",
             l.id, l.patient, pb.cells, pb.cpm(), tu.cells, tu.cpm(), others.iter().cloned().fold(f64::NAN, f64::max), others.len() + 1, get(l, "pbmc", "plasma").cells)?;
@@ -433,7 +407,7 @@ fn main() -> Result<()> {
         }
         ratios.push(ratio);
     }
-    let mr = median(ratios);
+    let mr = cigg::median(ratios);
     let frac = own1 as f64 / n1.max(1) as f64;
     let v1 = if n1 > 0 && frac >= 0.8 && mr.abs() <= 1.0 {
         "LANE-SHARED"
@@ -525,7 +499,7 @@ fn main() -> Result<()> {
     }
     let mut amb = true;
     for ((cl, t), v) in &c2 {
-        let m = median(v.clone());
+        let m = cigg::median(v.clone());
         writeln!(
             sm,
             "C2 {cl} {}\tunits {}\tmedian f {m:.3}",
@@ -539,7 +513,7 @@ fn main() -> Result<()> {
     let m138: Vec<f64> = c2
         .iter()
         .filter(|((_, t), _)| *t == 0)
-        .map(|(_, v)| median(v.clone()))
+        .map(|(_, v)| cigg::median(v.clone()))
         .collect();
     let v2 = if m138.iter().any(|&m| m >= 0.3) {
         "DOUBLET"
@@ -555,7 +529,7 @@ fn main() -> Result<()> {
             "C4 exploratory {cl} IGHG4-high vs low, log2 {} tag share\tunits {}\tmedian {:.2}",
             TAGS[*t],
             v.len(),
-            median(v.clone())
+            cigg::median(v.clone())
         )?;
     }
     eprint!(

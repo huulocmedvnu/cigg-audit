@@ -1,0 +1,13 @@
+datasets 74 samples 5497
+Endo	n 1138	median_L 0.23	frac_|L|<=1 0.57	slope 0.59 [0.53, 0.65]	n 1052 datasets 61
+Epi	n 1371	median_L 0.25	frac_|L|<=1 0.57	slope 0.64 [0.59, 0.69]	n 1262 datasets 69
+Fib	n 946	median_L 0.16	frac_|L|<=1 0.55	slope 0.59 [0.53, 0.66]	n 869 datasets 58
+Mye	n 1747	median_L 0.29	frac_|L|<=1 0.57	slope 0.59 [0.55, 0.64]	n 1635 datasets 71
+Tnk	n 1823	median_L -0.08	frac_|L|<=1 0.59	slope 0.58 [0.54, 0.61]	n 1696 datasets 72
+plasma-free Endo	n 259	median CPM 0.2
+plasma-free Epi	n 465	median CPM 0.3
+plasma-free Fib	n 249	median CPM 0.6
+plasma-free Mye	n 291	median CPM 1.0
+plasma-free Tnk	n 305	median CPM 3.4
+classes tested 5
+VERDICT AMBIENT-GENERAL

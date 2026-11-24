@@ -5,20 +5,6 @@ use cigg::{classify, Class};
 use std::collections::BTreeMap;
 use std::io::{BufRead, Read, Write};
 
-fn median(mut v: Vec<f64>) -> f64 {
-    v.retain(|x| x.is_finite());
-    if v.is_empty() {
-        return f64::NAN;
-    }
-    v.sort_by(|a, b| a.partial_cmp(b).unwrap());
-    let n = v.len();
-    if n % 2 == 1 {
-        v[n / 2]
-    } else {
-        0.5 * (v[n / 2 - 1] + v[n / 2])
-    }
-}
-
 fn sd(v: &[f64]) -> f64 {
     let n = v.len() as f64;
     let m = v.iter().sum::<f64>() / n;
@@ -94,7 +80,7 @@ fn main() -> Result<()> {
         if m.len() < 50 || t.len() < 50 || *pc < 10 {
             continue;
         }
-        let tm = median(t.clone());
+        let tm = cigg::median(t.clone());
         let f = m.iter().filter(|&&u| u < tm).count() as f64 / m.len() as f64;
         let (a, b) = (sd(m), sd(t));
         writeln!(w, "{k}\t{}\t{}\t{a:.3}\t{b:.3}\t{f:.3}", m.len(), t.len())?;
@@ -110,11 +96,11 @@ fn main() -> Result<()> {
         "samples {} (>= 50 malignant, >= 50 T/NK, >= 10 plasma cells)",
         sm_.len()
     )?;
-    writeln!(s, "median SD of log2 UMI per cell: malignant {:.2}, T/NK {:.2}; median ratio {:.2}; malignant wider in {wider}/{}", median(sm_.clone()), median(st.clone()), median(ratio.clone()), ratio.len())?;
+    writeln!(s, "median SD of log2 UMI per cell: malignant {:.2}, T/NK {:.2}; median ratio {:.2}; malignant wider in {wider}/{}", cigg::median(sm_.clone()), cigg::median(st.clone()), cigg::median(ratio.clone()), ratio.len())?;
     writeln!(
         s,
         "median fraction of malignant cells below the T/NK median UMI {:.2}",
-        median(fb)
+        cigg::median(fb)
     )?;
     eprint!(
         "{}",

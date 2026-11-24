@@ -1,0 +1,6 @@
+patient P1	plasma 1540	tumour 9373	Ig-high tumour 2804	L_tumour -1.17	L_ighigh -0.95
+patient P2	plasma 605	tumour 101	Ig-high tumour 8	L_tumour -0.37	L_ighigh -1.84
+patient P3	plasma 165	tumour 175	Ig-high tumour 102	L_tumour -2.42	L_ighigh -2.43
+S2 own-match 6/7 (86%)	S5 median (tumour ASCL1 - T/NK CD3E) log2 0.02
+patients with L_tumour in [-1,1]: 1; with L_ighigh > 2: 0
+VERDICT INCONCLUSIVE

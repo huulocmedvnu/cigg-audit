@@ -17,115 +17,6 @@ struct Sample {
     tot: u64,
 }
 
-fn median(mut v: Vec<f64>) -> f64 {
-    v.retain(|x| x.is_finite());
-    if v.is_empty() {
-        return f64::NAN;
-    }
-    v.sort_by(|a, b| a.partial_cmp(b).unwrap());
-    let n = v.len();
-    if n % 2 == 1 {
-        v[n / 2]
-    } else {
-        0.5 * (v[n / 2 - 1] + v[n / 2])
-    }
-}
-fn cosine(a: &[f64], b: &[f64]) -> f64 {
-    let (mut ab, mut aa, mut bb) = (0.0, 0.0, 0.0);
-    for (x, y) in a.iter().zip(b) {
-        ab += x * y;
-        aa += x * x;
-        bb += y * y;
-    }
-    if aa == 0.0 || bb == 0.0 {
-        f64::NAN
-    } else {
-        ab / (aa * bb).sqrt()
-    }
-}
-/// OLS slope with group fixed effects (as in igamb); returns (b, se)
-fn fe_slope(pts: &[(String, f64, f64)]) -> (f64, f64) {
-    let mut g: HashMap<&str, (f64, f64, f64)> = HashMap::new();
-    for (k, x, y) in pts {
-        let e = g.entry(k.as_str()).or_default();
-        e.0 += x;
-        e.1 += y;
-        e.2 += 1.0;
-    }
-    let dm: Vec<(f64, f64)> = pts
-        .iter()
-        .map(|(k, x, y)| {
-            let e = g[k.as_str()];
-            (x - e.0 / e.2, y - e.1 / e.2)
-        })
-        .collect();
-    let sxy: f64 = dm.iter().map(|(x, y)| x * y).sum();
-    let sxx: f64 = dm.iter().map(|(x, _)| x * x).sum();
-    let b = sxy / sxx;
-    let rss: f64 = dm.iter().map(|(x, y)| (y - b * x).powi(2)).sum();
-    let df = pts.len() as f64 - g.len() as f64 - 1.0;
-    (
-        b,
-        if df > 0.0 {
-            (rss / df / sxx).sqrt()
-        } else {
-            f64::NAN
-        },
-    )
-}
-/// two-sided Mann-Whitney test, normal approximation with tie correction; returns (U / (n1 n2), P)
-fn mann_whitney(a: &[f64], b: &[f64]) -> (f64, f64) {
-    let mut v: Vec<(f64, usize)> = a
-        .iter()
-        .map(|&x| (x, 0))
-        .chain(b.iter().map(|&x| (x, 1)))
-        .collect();
-    v.sort_by(|x, y| x.0.partial_cmp(&y.0).unwrap());
-    let n = v.len();
-    let mut r = vec![0.0; n];
-    let mut tie = 0.0;
-    let mut i = 0;
-    while i < n {
-        let mut j = i;
-        while j + 1 < n && v[j + 1].0 == v[i].0 {
-            j += 1;
-        }
-        let t = (j - i + 1) as f64;
-        tie += t * t * t - t;
-        for k in i..=j {
-            r[k] = (i + j) as f64 / 2.0 + 1.0;
-        }
-        i = j + 1;
-    }
-    let (n1, n2) = (a.len() as f64, b.len() as f64);
-    let r1: f64 = (0..n).filter(|&k| v[k].1 == 0).map(|k| r[k]).sum();
-    let u = r1 - n1 * (n1 + 1.0) / 2.0;
-    let nn = n1 + n2;
-    let var = n1 * n2 / 12.0 * ((nn + 1.0) - tie / (nn * (nn - 1.0)));
-    let z = (u - n1 * n2 / 2.0).abs() / var.sqrt();
-    (u / (n1 * n2), erfc(z / std::f64::consts::SQRT_2))
-}
-fn erfc(x: f64) -> f64 {
-    // Numerical Recipes erfcc, relative error < 1.2e-7
-    let z = x.abs();
-    let t = 1.0 / (1.0 + 0.5 * z);
-    let r = t
-        * (-z * z - 1.26551223
-            + t * (1.00002368
-                + t * (0.37409196
-                    + t * (0.09678418
-                        + t * (-0.18628806
-                            + t * (0.27886807
-                                + t * (-1.13520398
-                                    + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))))
-            .exp();
-    if x >= 0.0 {
-        r
-    } else {
-        2.0 - r
-    }
-}
-
 fn family(g: &str) -> usize {
     let b = g.as_bytes();
     if b.len() > 4 && b[3] == b'V' {
@@ -216,7 +107,7 @@ fn main() -> Result<()> {
         }
     }
     let get = |s: &Sample, c: Class| s.cls.get(&c).cloned().unwrap_or_default();
-    let q = |ig: f64, pm: f64| (ig + 0.5) / (pm + 0.5);
+    let q = cigg::marker_ratio;
     let mut keys: Vec<String> = {
         let mut set = std::collections::BTreeSet::new();
         for s in &samples {
@@ -240,7 +131,7 @@ fn main() -> Result<()> {
             .map(|g| a.genes.get(g).copied().unwrap_or(0) as f64)
             .collect()
     };
-    let mut sm = std::fs::File::create(format!("{odir}/amendment5_atlas.txt"))?;
+    let mut sm = std::fs::File::create(format!("{odir}/atlas_checks.txt"))?;
 
     // ---------- P1 positive control ----------
     let eval: Vec<usize> = (0..samples.len())
@@ -259,7 +150,7 @@ fn main() -> Result<()> {
             e.sum(IGC) as f64 * 1e6 / e.umi.max(1) as f64
         })
         .collect();
-    let base_cpm = median(epi_cpm);
+    let base_cpm = cigg::median(epi_cpm);
     // pooled plasma profiles: atlas and per dataset (constant + V genes, proportions)
     let norm = |v: &mut Vec<f64>| {
         let t: f64 = v.iter().sum();
@@ -333,11 +224,11 @@ fn main() -> Result<()> {
                 .log2();
                 ls.push(l);
                 let sq: Vec<f64> = v.iter().map(|x| x.sqrt()).collect();
-                let own = cosine(&sq, &pc.igvec(&keys));
+                let own = cigg::cosine(&sq, &pc.igvec(&keys));
                 let others: Vec<f64> = eval
                     .iter()
                     .filter(|&&j| j != i && samples[j].ds == s.ds)
-                    .map(|&j| cosine(&sq, &get(&samples[j], Class::Plasma).igvec(&keys)))
+                    .map(|&j| cigg::cosine(&sq, &get(&samples[j], Class::Plasma).igvec(&keys)))
                     .filter(|x| x.is_finite())
                     .collect();
                 let rank = 1 + others.iter().filter(|&&x| x >= own).count();
@@ -369,8 +260,8 @@ fn main() -> Result<()> {
                 let cpm = ep.sum(IGC) as f64 * 1e6 / ep.umi as f64 + c;
                 pts.push((s.ds.clone(), amb.log10(), (cpm + 0.1).log10()));
             }
-            let (b, se) = fe_slope(&pts);
-            let ml = median(ls.clone());
+            let (b, se, _, _) = cigg::fe_slope(&pts);
+            let ml = cigg::median(ls.clone());
             let fl1 = ls.iter().filter(|&&x| x > 1.0).count() as f64 / ls.len() as f64;
             writeln!(
                 sm,
@@ -436,8 +327,8 @@ fn main() -> Result<()> {
             )?;
             continue;
         }
-        let con = median(nu.clone()) - median(ce.clone());
-        let (auc, p) = mann_whitney(&nu, &ce);
+        let con = cigg::median(nu.clone()) - cigg::median(ce.clone());
+        let (auc, p) = cigg::mann_whitney(&nu, &ce);
         if con > 0.0 {
             pos += 1;
         }
@@ -454,7 +345,14 @@ fn main() -> Result<()> {
         let both: Vec<(&str, f64, usize, usize)> = tis
             .iter()
             .filter(|(_, (a, b))| a.len() >= 3 && b.len() >= 3)
-            .map(|(t, (a, b))| (*t, median(a.clone()) - median(b.clone()), a.len(), b.len()))
+            .map(|(t, (a, b))| {
+                (
+                    *t,
+                    cigg::median(a.clone()) - cigg::median(b.clone()),
+                    a.len(),
+                    b.len(),
+                )
+            })
             .collect();
         let (rn, rc): (Vec<f64>, Vec<f64>) = {
             let ts: Vec<&str> = both.iter().map(|x| x.0).collect();
@@ -471,8 +369,8 @@ fn main() -> Result<()> {
         };
         let (rcon, rp) = if rn.len() >= 3 && rc.len() >= 3 {
             (
-                median(rn.clone()) - median(rc.clone()),
-                mann_whitney(&rn, &rc).1,
+                cigg::median(rn.clone()) - cigg::median(rc.clone()),
+                cigg::mann_whitney(&rn, &rc).1,
             )
         } else {
             (f64::NAN, f64::NAN)
@@ -482,8 +380,8 @@ fn main() -> Result<()> {
             "N1 {c:?}\tnucleus {} cell {}\tmedian D nucleus {:.2} cell {:.2}\tcontrast {con:.2}\tAUC {auc:.2}\tP {p:.2e}\tmatched tissues {} contrast {rcon:.2} P {rp:.2e}\tper tissue {:?}",
             nu.len(),
             ce.len(),
-            median(nu.clone()),
-            median(ce.clone()),
+            cigg::median(nu.clone()),
+            cigg::median(ce.clone()),
             both.len(),
             both.iter().map(|x| format!("{} {:.2} ({}/{})", x.0, x.1, x.2, x.3)).collect::<Vec<_>>()
         )?;
@@ -505,7 +403,7 @@ fn main() -> Result<()> {
     )?;
     eprint!(
         "{}",
-        std::fs::read_to_string(format!("{odir}/amendment5_atlas.txt"))?
+        std::fs::read_to_string(format!("{odir}/atlas_checks.txt"))?
     );
     Ok(())
 }

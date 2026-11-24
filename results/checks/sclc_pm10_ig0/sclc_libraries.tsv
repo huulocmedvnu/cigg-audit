@@ -1,0 +1,11 @@
+run	sample	patient	class_cells	plasma	tumour	igh_tumour	L_tumour	L_ighigh	S2_rank	S2_n	S2_own	S2_best_other	S3_own	S3_best_other	S4_fib	S4_endo	S5_tumour_ASCL1	S5_tnk_CD3E
+SRR22352793	sc_P1_203	P1	b:421,endothelial:44,epithelial:509,fibroblast:24,myeloid:964,plasma:328,tnk:1930,tumour:2409	328	2409	522	-1.37	-0.99	1	6	0.9607	0.9519	0.9924	0.9546	0.53	0.84	-0.01	-0.10
+SRR22352794	sc_P1_301	P1	b:5,endothelial:262,epithelial:1094,fibroblast:69,myeloid:9774,plasma:36,tnk:897,tumour:456	36	456	0	-4.09	NaN	1	6	0.8136	0.7323	0.8122	0.7391	0.23	1.22	NaN	NaN
+SRR22352795	sc_P1_401	P1	b:17,endothelial:74,epithelial:1209,fibroblast:90,myeloid:14563,plasma:139,tnk:2531,tumour:3	139	3	0	-2.47	NaN	5	6	0.4586	0.5611	0.5113	0.5392	1.07	2.36	NaN	NaN
+SRR22352796	sc_P2_201	P2	b:134,endothelial:6,epithelial:321,fibroblast:2,myeloid:96,plasma:553,tnk:946,tumour:101	553	101	9	0.51	0.85	1	9	0.8275	0.7894	0.8600	0.8504	NaN	NaN	NaN	0.14
+SRR22352797	sc_P2_401	P2	b:13,endothelial:335,epithelial:1140,fibroblast:496,myeloid:4475,plasma:110,tnk:1583,tumour:1	110	1	0	-5.04	NaN	1	1	NaN	NaN	NaN	NaN	inf	inf	NaN	NaN
+SRR22352798	sc_P3_201	P3	b:222,endothelial:50,epithelial:1200,fibroblast:56,myeloid:1059,plasma:99,tnk:1605,tumour:107	99	107	53	-2.44	-2.45	1	8	0.9721	0.9698	0.9725	0.9776	0.35	0.55	1.43	-0.02
+SRR22352799	sc_P3_203	P3	b:73,endothelial:7,epithelial:331,fibroblast:21,myeloid:517,plasma:54,tnk:871,tumour:64	54	64	45	-1.95	-1.91	1	8	0.9673	0.9594	0.9623	0.9813	0.32	NaN	-0.12	0.02
+SRR22352800	sc_P3_401	P3	b:1,endothelial:7,epithelial:4314,fibroblast:9,myeloid:172,plasma:9,tnk:99	9	0	0	-6.19	NaN	1	1	NaN	NaN	NaN	NaN	NaN	NaN	NaN	NaN
+SRR22352801	sc_P1_201	P1	b:23,endothelial:51,epithelial:580,fibroblast:69,myeloid:170,plasma:498,tnk:1012,tumour:2688	498	2688	741	-1.19	-0.80	1	6	0.9788	0.9652	0.9949	0.9727	0.88	0.67	-0.01	0.00
+SRR22352803	sc_P1_101	P1	b:61,endothelial:65,epithelial:523,fibroblast:56,myeloid:185,plasma:610,tnk:1253,tumour:3824	610	3824	1548	-0.86	-0.75	1	6	0.9474	0.9316	0.9943	0.9398	0.98	2.01	-0.00	-0.04

@@ -1,0 +1,304 @@
+sample	tissue	disease	n_mal	n_tnk	n_pc	A	thr	frac_mal	frac_tnk	R_matched	L_ighigh	n_ighigh_mal
+Chen_Zhang_2020_NSCLC-10|Chen_Zhang_2020_NSCLC-10	lung	non-small cell lung carcinoma	1439	10049	996	1.488e-1	300	0.9986	0.9974	-0.000	0.013	1437
+Chen_Zhang_2020_NSCLC-11|Chen_Zhang_2020_NSCLC-11	lung	non-small cell lung carcinoma	226	2853	4644	1.342e-1	300	0.9912	0.9930	-0.011	0.015	224
+Chen_Zhang_2020_NSCLC-4|Chen_Zhang_2020_NSCLC-4	lung	non-small cell lung carcinoma	61	3344	242	5.771e-2	300	1.0000	0.9997	-0.013	0.857	61
+Chen_Zhang_2020_NSCLC-5|Chen_Zhang_2020_NSCLC-5	lung	non-small cell lung carcinoma	180	5559	590	8.184e-2	300	1.0000	1.0000	-0.008	0.778	180
+Chen_Zhang_2020_NSCLC-6|Chen_Zhang_2020_NSCLC-6	lung	non-small cell lung carcinoma	225	2735	482	7.144e-2	300	1.0000	0.9960	0.001	-0.621	225
+Chen_Zhang_2020_NSCLC-7|Chen_Zhang_2020_NSCLC-7	lung	non-small cell lung carcinoma	287	2736	37	7.070e-4	300	0.0732	0.1020	-0.384	-1.109	21
+Chen_Zhang_2020_NSCLC-8|Chen_Zhang_2020_NSCLC-8	lung	non-small cell lung carcinoma	924	3032	24	1.124e-3	300	0.1829	0.2388	-0.422	1.521	169
+Goveia_Carmeliet_2020_patient_40|Goveia_Carmeliet_2020_patient_40_tumor_primary	lung	squamous cell lung carcinoma	82	335	31	5.123e-3	300	0.5366	0.6030	-0.153	2.060	44
+Goveia_Carmeliet_2020_patient_41|Goveia_Carmeliet_2020_patient_41_tumor_primary	lung	squamous cell lung carcinoma	1241	499	33	4.784e-3	300	0.4601	0.5070	-0.107	0.563	571
+Goveia_Carmeliet_2020_patient_46|Goveia_Carmeliet_2020_patient_46_tumor_primary	lung	lung adenocarcinoma	86	59	278	1.239e-1	300	1.0000	0.9831	0.015	0.335	86
+He_Fan_2021_P1|He_Fan_2021_LUAD1	lung	lung adenocarcinoma	717	1837	100	1.082e-2	300	0.9470	0.6173	0.266	0.048	679
+He_Fan_2021_P2|He_Fan_2021_LUAD2	lung	lung adenocarcinoma	554	3864	147	2.119e-2	300	0.9188	0.8393	0.077	0.076	509
+He_Fan_2021_P3|He_Fan_2021_LUAD3	lung	lung adenocarcinoma	2764	1395	19	8.674e-4	300	0.0213	0.0573	-0.627	1.153	59
+He_Fan_2021_P4|He_Fan_2021_LUAD4	lung	lung adenocarcinoma	302	1238	26	2.655e-3	300	0.1060	0.0767	0.321	1.643	32
+He_Fan_2021_P5|He_Fan_2021_LUAD5	lung	lung adenocarcinoma	296	4673	553	1.094e-1	300	1.0000	0.9998	-0.009	0.369	296
+Kim_Lee_2020_P0006|Kim_Lee_2020_LUNG_T06	lung	lung adenocarcinoma	50	1552	25	1.350e-2	300	0.8400	0.7429	0.247	0.744	42
+Kim_Lee_2020_P0018|Kim_Lee_2020_LUNG_T18	lung	lung adenocarcinoma	791	1113	30	1.392e-2	300	0.5183	0.5274	0.372	0.018	410
+Kim_Lee_2020_P0019|Kim_Lee_2020_LUNG_T19	lung	lung adenocarcinoma	72	1979	31	9.489e-3	300	0.5833	0.3714	1.332	1.135	42
+Kim_Lee_2020_P0020|Kim_Lee_2020_LUNG_T20	lung	lung adenocarcinoma	293	2290	18	6.417e-6	300	0.0034	0.0236	-1.207	NaN	1
+Kim_Lee_2020_P0028|Kim_Lee_2020_LUNG_T28	lung	lung adenocarcinoma	682	1682	272	8.677e-2	300	0.9971	0.9851	-0.011	0.604	680
+Kim_Lee_2020_P0031|Kim_Lee_2020_LUNG_T31	lung	lung adenocarcinoma	96	3372	262	1.406e-1	300	1.0000	0.9997	-0.014	0.701	96
+Kim_Lee_2020_P0034|Kim_Lee_2020_LUNG_T34	lung	lung adenocarcinoma	353	396	16	5.629e-3	300	0.0623	0.2449	-0.915	1.201	22
+Kim_Lee_2020_P1006|Kim_Lee_2020_EFFUSION_06	pleural effusion	lung adenocarcinoma	128	3137	111	1.736e-2	300	0.7891	0.7823	0.097	0.513	101
+Kim_Lee_2020_P1010|Kim_Lee_2020_EBUS_10	lymph node	lung adenocarcinoma	206	1396	120	5.004e-2	300	0.9757	0.9334	0.058	0.529	201
+Kim_Lee_2020_P1011|Kim_Lee_2020_BRONCHO_11	lymph node	lung adenocarcinoma	138	755	15	3.742e-3	300	0.3478	0.3974	0.156	-0.305	48
+Kim_Lee_2020_P1011|Kim_Lee_2020_EFFUSION_11	pleural effusion	lung adenocarcinoma	52	1764	113	2.907e-4	300	0.0192	0.1298	-2.402	NaN	1
+Kim_Lee_2020_P1012|Kim_Lee_2020_EBUS_12	lymph node	lung adenocarcinoma	103	328	37	1.537e-2	300	0.2233	0.4573	-1.194	-0.480	23
+Kim_Lee_2020_P1013|Kim_Lee_2020_EBUS_13	lymph node	lung adenocarcinoma	271	1093	40	6.524e-3	300	0.7085	0.5910	0.112	0.317	192
+Kim_Lee_2020_P1019|Kim_Lee_2020_EBUS_19	lymph node	lung adenocarcinoma	123	1342	20	1.626e-2	300	0.6504	0.4426	0.651	-1.157	80
+Kim_Lee_2020_P1049|Kim_Lee_2020_EBUS_49	lung	lung adenocarcinoma	101	1085	15	1.277e-2	300	0.9406	0.8452	0.067	0.003	95
+Kim_Lee_2020_P1058|Kim_Lee_2020_BRONCHO_58	lung	lung adenocarcinoma	289	1509	33	3.021e-2	300	0.9585	0.9596	-0.027	0.990	277
+Kim_Lee_2020_P3007|Kim_Lee_2020_NS_07	brain	lung adenocarcinoma	3883	156	40	5.834e-3	300	0.1501	0.3269	-0.085	0.054	583
+Kim_Lee_2020_P3013|Kim_Lee_2020_NS_13	brain	lung adenocarcinoma	69	1801	238	1.561e-1	300	1.0000	1.0000	-0.010	0.322	69
+Kim_Lee_2020_P3016|Kim_Lee_2020_NS_16	brain	lung adenocarcinoma	58	341	144	2.656e-1	300	1.0000	1.0000	-0.004	0.480	58
+Kim_Lee_2020_P3017|Kim_Lee_2020_NS_17	brain	lung adenocarcinoma	603	390	14	9.610e-3	300	0.1161	0.1615	0.104	1.286	70
+Kim_Lee_2020_P3019|Kim_Lee_2020_NS_19	brain	lung adenocarcinoma	473	355	37	3.155e-2	300	0.9556	0.9268	0.019	-0.389	452
+Leader_Merad_2021_370|Leader_Merad_2021_311	lung	lung adenocarcinoma	118	855	21	8.145e-3	300	0.2203	0.1520	0.185	0.340	26
+Leader_Merad_2021_371|Leader_Merad_2021_313	lung	lung adenocarcinoma	52	1446	215	9.296e-2	300	0.5192	0.5851	-0.332	0.672	27
+Leader_Merad_2021_378|Leader_Merad_2021_317	lung	lung adenocarcinoma	53	2386	23	6.281e-3	300	0.2264	0.1936	0.202	2.291	12
+Leader_Merad_2021_403|Leader_Merad_2021_320	lung	lung adenocarcinoma	305	374	1018	2.630e-1	300	1.0000	1.0000	0.009	0.433	305
+Leader_Merad_2021_406|Leader_Merad_2021_324	lung	lung adenocarcinoma	481	1120	64	2.662e-2	300	0.7879	0.6321	0.279	-0.208	379
+Leader_Merad_2021_408|Leader_Merad_2021_326	lung	lung adenocarcinoma	419	1281	1298	3.469e-1	300	1.0000	1.0000	-0.010	-0.019	419
+Leader_Merad_2021_410|Leader_Merad_2021_328	lung	lung adenocarcinoma	71	1127	163	6.882e-2	300	0.8873	0.8350	0.229	0.589	63
+Leader_Merad_2021_522|Leader_Merad_2021_340	lung	squamous cell lung carcinoma	174	1508	341	9.133e-2	300	1.0000	0.9257	0.056	0.270	174
+Leader_Merad_2021_522|Leader_Merad_2021_344	lung	squamous cell lung carcinoma	125	1425	282	1.277e-2	300	0.0160	0.1432	-1.935	NaN	2
+Leader_Merad_2021_564|Leader_Merad_2021_38	lung	lung adenocarcinoma	868	1655	263	3.022e-2	300	0.8975	0.7505	0.104	0.398	779
+Leader_Merad_2021_593|Leader_Merad_2021_56	lung	lung adenocarcinoma	55	4104	41	2.937e-3	300	0.1455	0.1194	0.048	1.189	8
+Leader_Merad_2021_695|Leader_Merad_2021_103	lung	lung adenocarcinoma	86	1246	1117	3.094e-1	300	1.0000	1.0000	-0.015	0.193	86
+Leader_Merad_2021_695|Leader_Merad_2021_107	lung	lung adenocarcinoma	80	1209	1017	3.100e-1	300	1.0000	1.0000	-0.008	0.197	80
+Leader_Merad_2021_695|Leader_Merad_2021_111	lung	lung adenocarcinoma	74	1248	1038	3.027e-1	300	1.0000	1.0000	-0.009	0.235	74
+Leader_Merad_2021_695|Leader_Merad_2021_99	lung	lung adenocarcinoma	78	1280	1118	2.998e-1	300	1.0000	1.0000	-0.007	0.164	78
+Leader_Merad_2021_706|Leader_Merad_2021_448	lung	squamous cell lung carcinoma	140	1325	179	8.931e-2	300	1.0000	0.9992	-0.008	0.300	140
+Leader_Merad_2021_706|Leader_Merad_2021_452	lung	squamous cell lung carcinoma	93	1341	127	6.175e-2	300	1.0000	0.9963	-0.008	0.594	93
+Leader_Merad_2021_706|Leader_Merad_2021_456	lung	squamous cell lung carcinoma	112	1345	170	8.808e-2	300	1.0000	0.9985	-0.011	-0.002	112
+Leader_Merad_2021_706|Leader_Merad_2021_460	lung	squamous cell lung carcinoma	103	1346	144	6.952e-2	300	1.0000	0.9993	-0.012	-0.202	103
+Leader_Merad_2021_706|Leader_Merad_2021_464	lung	squamous cell lung carcinoma	105	1307	141	7.009e-2	300	1.0000	0.9969	-0.013	0.520	105
+Leader_Merad_2021_706|Leader_Merad_2021_468	lung	squamous cell lung carcinoma	89	1321	158	9.409e-2	300	0.9888	0.9992	-0.031	0.109	88
+Leader_Merad_2021_706|Leader_Merad_2021_472	lung	squamous cell lung carcinoma	111	1353	143	6.556e-2	300	0.9910	0.9963	-0.018	0.172	110
+Maynard_Bivona_2020_TH171|Maynard_Bivona_2020_LT_S63	lymph node	squamous cell lung carcinoma	639	127	146	8.514e-2	300	0.0751	0.0630	0.178	0.672	48
+Maynard_Bivona_2020_TH179|Maynard_Bivona_2020_LT_S58	lung	lung adenocarcinoma	58	224	94	8.636e-2	300	0.0517	0.0089	1.738	NaN	3
+Maynard_Bivona_2020_TH179|Maynard_Bivona_2020_LT_S79	lung	lung adenocarcinoma	55	313	77	1.007e-1	300	0.0000	0.0863	-1.552	NaN	0
+Maynard_Bivona_2020_TH226|Maynard_Bivona_2020_LT_S57	lung	lung adenocarcinoma	171	210	27	2.135e-2	300	0.0351	0.1095	-0.979	-1.741	6
+Maynard_Bivona_2020_TH236|Maynard_Bivona_2020_LT_S71	lung	lung adenocarcinoma	86	219	109	1.490e-1	300	0.0000	0.0731	-1.227	NaN	0
+Maynard_Bivona_2020_TH238|Maynard_Bivona_2020_LT_S66	lung	lung adenocarcinoma	246	422	46	4.012e-2	300	0.0000	0.0095	-0.788	NaN	0
+Maynard_Bivona_2020_TH248|Maynard_Bivona_2020_LT_S69	lymph node	lung adenocarcinoma	241	114	13	2.791e-2	300	0.0290	0.0351	-0.662	-3.963	7
+Maynard_Bivona_2020_TH248|Maynard_Bivona_2020_LT_S74	lung	lung adenocarcinoma	51	196	173	3.297e-1	300	0.0196	0.0306	-1.826	NaN	1
+UKIM-V-2_P10|UKIM-V-2_P10_tumor_primary	lung	lung adenocarcinoma	214	3200	85	3.042e-4	300	0.0000	0.0466	-4.275	NaN	0
+UKIM-V-2_P11|UKIM-V-2_P11_tumor_primary	lung	lung adenocarcinoma	727	2489	230	2.202e-2	300	0.1678	0.4894	-1.005	0.312	122
+UKIM-V-2_P12|UKIM-V-2_P12_tumor_primary	lung	squamous cell lung carcinoma	463	4430	416	3.864e-2	300	0.8726	0.8420	0.044	1.242	404
+UKIM-V-2_P14|UKIM-V-2_P14_tumor_primary	lung	lung adenocarcinoma	577	2602	86	4.572e-3	300	0.0312	0.1337	-1.794	-0.870	18
+UKIM-V-2_P15|UKIM-V-2_P15_tumor_primary	lung	lung adenocarcinoma	404	1847	162	1.795e-2	300	0.1139	0.2296	-1.362	0.980	46
+UKIM-V-2_P16|UKIM-V-2_P16_tumor_primary	lung	lung adenocarcinoma	143	1431	25	1.414e-3	300	0.0140	0.0328	-0.934	NaN	2
+UKIM-V-2_P4|UKIM-V-2_P4_tumor_primary	lung	lung adenocarcinoma	139	1018	65	1.377e-2	300	0.0216	0.1562	-2.327	NaN	3
+UKIM-V-2_P6|UKIM-V-2_P6_tumor_primary	lung	squamous cell lung carcinoma	133	1147	38	1.139e-3	300	0.0075	0.0357	-2.231	NaN	1
+UKIM-V-2_P7|UKIM-V-2_P7_tumor_primary	lung	lung adenocarcinoma	143	1348	10	1.758e-4	300	0.0000	0.0156	-2.926	NaN	0
+UKIM-V-2_P9|UKIM-V-2_P9_normal_adjacent	lung	lung adenocarcinoma	111	1211	21	1.963e-3	300	0.4144	0.5483	-0.664	2.299	46
+UKIM-V-2_P9|UKIM-V-2_P9_tumor_primary	lung	lung adenocarcinoma	452	3121	459	4.624e-2	300	0.3142	0.5764	-1.024	1.078	142
+UKIM-V_P1|UKIM-V_P1_tumor_primary	lung	lung adenocarcinoma	113	326	32	6.413e-3	300	0.0088	0.0061	1.080	NaN	1
+UKIM-V_P2|UKIM-V_P2_tumor_primary	lung	squamous cell lung carcinoma	2091	1089	190	2.328e-2	300	0.1243	0.3067	-0.173	-0.499	260
+UKIM-V_P3|UKIM-V_P3_tumor_primary	lung	lung adenocarcinoma	326	1726	43	6.678e-3	300	0.0031	0.0336	-1.957	NaN	1
+Wu_Zhou_2021_P12|Wu_Zhou_2021_GSM4453587	lung	lung adenocarcinoma	61	80	63	3.945e-2	300	0.7705	0.7625	-0.067	0.621	47
+Wu_Zhou_2021_P13|Wu_Zhou_2021_GSM4453588	lung	lung adenocarcinoma	118	84	85	1.096e-1	300	0.9153	0.8929	0.049	-0.459	108
+Wu_Zhou_2021_P24|Wu_Zhou_2021_GSM4453599	lung	lung adenocarcinoma	74	93	52	2.316e-1	300	0.8919	0.9032	-0.044	2.664	66
+Wu_Zhou_2021_P28|Wu_Zhou_2021_GSM4453603	lung	lung adenocarcinoma	389	142	98	4.672e-2	300	0.4653	0.7254	-0.723	-0.267	181
+Wu_Zhou_2021_P38|Wu_Zhou_2021_GSM4453613	lung	lung adenocarcinoma	134	149	16	1.689e-3	300	0.0224	0.0336	1.196	NaN	3
+Wu_Zhou_2021_P39|Wu_Zhou_2021_GSM4453614	lung	lung adenocarcinoma	269	186	180	4.587e-2	300	0.9033	0.9140	-0.051	0.580	243
+Wu_Zhou_2021_P42|Wu_Zhou_2021_GSM4453617	lung	non-small cell lung carcinoma	166	312	59	6.303e-2	300	0.5904	0.6250	-0.376	0.596	98
+Wu_Zhou_2021_P4|Wu_Zhou_2021_GSM4453579	lung	squamous cell lung carcinoma	604	272	313	4.254e-2	300	0.7947	0.9265	-0.122	0.549	480
+Wu_Zhou_2021_P7|Wu_Zhou_2021_GSM4453582	lung	squamous cell lung carcinoma	80	828	589	1.634e-1	300	0.9125	0.9783	-0.096	0.659	73
+Wu_Zhou_2021_P8|Wu_Zhou_2021_GSM4453583	lung	lung adenocarcinoma	174	131	73	4.238e-2	300	0.2701	0.6718	-0.566	-0.262	47
+Zilionis_Klein_2019_patient_1|Zilionis_Klein_2019_p1t1	lung	squamous cell lung carcinoma	247	489	99	2.184e-2	300	0.0688	0.1043	-0.273	1.734	17
+Zilionis_Klein_2019_patient_1|Zilionis_Klein_2019_p1t2	lung	squamous cell lung carcinoma	281	542	112	2.810e-2	300	0.1744	0.1624	0.119	0.912	49
+Zilionis_Klein_2019_patient_1|Zilionis_Klein_2019_p1t3	lung	squamous cell lung carcinoma	153	358	42	1.937e-2	300	0.0654	0.1285	-0.512	0.692	10
+Zilionis_Klein_2019_patient_1|Zilionis_Klein_2019_p1t4	lung	squamous cell lung carcinoma	168	386	51	1.421e-2	300	0.0536	0.1010	-0.976	1.898	9
+Zilionis_Klein_2019_patient_3|Zilionis_Klein_2019_p3t1	lung	lung adenocarcinoma	94	704	79	2.677e-2	300	0.1489	0.1974	-0.741	2.250	14
+Zilionis_Klein_2019_patient_3|Zilionis_Klein_2019_p3t2	lung	lung adenocarcinoma	105	796	69	1.975e-2	300	0.2762	0.2186	0.128	2.062	29
+Zilionis_Klein_2019_patient_3|Zilionis_Klein_2019_p3t3	lung	lung adenocarcinoma	119	601	100	3.721e-2	300	0.2353	0.1963	0.170	3.439	28
+Zilionis_Klein_2019_patient_5|Zilionis_Klein_2019_p5t1	lung	lung adenocarcinoma	118	89	86	2.312e-2	300	0.1525	0.1011	-0.100	0.423	18
+Zilionis_Klein_2019_patient_5|Zilionis_Klein_2019_p5t2	lung	lung adenocarcinoma	124	513	104	4.207e-2	300	0.1371	0.1540	-1.130	1.545	17
+Zilionis_Klein_2019_patient_7|Zilionis_Klein_2019_p7t1	lung	lung adenocarcinoma	219	278	104	2.701e-2	300	0.1507	0.0971	0.611	-0.034	33
+Zilionis_Klein_2019_patient_7|Zilionis_Klein_2019_p7t2	lung	lung adenocarcinoma	219	251	125	2.897e-2	300	0.1644	0.1195	0.302	0.670	36
+Chen_Zhang_2020_NSCLC-10|Chen_Zhang_2020_NSCLC-10	lung	non-small cell lung carcinoma	1439	10049	996	1.488e-1	1000	0.9604	0.9830	-0.031	0.031	1382
+Chen_Zhang_2020_NSCLC-11|Chen_Zhang_2020_NSCLC-11	lung	non-small cell lung carcinoma	226	2853	4644	1.342e-1	1000	0.9602	0.9117	0.018	0.002	217
+Chen_Zhang_2020_NSCLC-4|Chen_Zhang_2020_NSCLC-4	lung	non-small cell lung carcinoma	61	3344	242	5.771e-2	1000	1.0000	0.9991	-0.013	0.857	61
+Chen_Zhang_2020_NSCLC-5|Chen_Zhang_2020_NSCLC-5	lung	non-small cell lung carcinoma	180	5559	590	8.184e-2	1000	1.0000	0.9996	-0.008	0.778	180
+Chen_Zhang_2020_NSCLC-6|Chen_Zhang_2020_NSCLC-6	lung	non-small cell lung carcinoma	225	2735	482	7.144e-2	1000	0.9244	0.9682	-0.060	-0.640	208
+Chen_Zhang_2020_NSCLC-7|Chen_Zhang_2020_NSCLC-7	lung	non-small cell lung carcinoma	287	2736	37	7.070e-4	1000	0.0174	0.0040	0.939	-0.710	5
+Chen_Zhang_2020_NSCLC-8|Chen_Zhang_2020_NSCLC-8	lung	non-small cell lung carcinoma	924	3032	24	1.124e-3	1000	0.0942	0.0518	0.638	2.125	87
+Goveia_Carmeliet_2020_patient_40|Goveia_Carmeliet_2020_patient_40_tumor_primary	lung	squamous cell lung carcinoma	82	335	31	5.123e-3	1000	0.2561	0.2209	-0.273	2.121	21
+Goveia_Carmeliet_2020_patient_41|Goveia_Carmeliet_2020_patient_41_tumor_primary	lung	squamous cell lung carcinoma	1241	499	33	4.784e-3	1000	0.2345	0.2465	-0.199	0.551	291
+Goveia_Carmeliet_2020_patient_46|Goveia_Carmeliet_2020_patient_46_tumor_primary	lung	lung adenocarcinoma	86	59	278	1.239e-1	1000	0.9884	0.9831	0.015	0.333	85
+He_Fan_2021_P1|He_Fan_2021_LUAD1	lung	lung adenocarcinoma	717	1837	100	1.082e-2	1000	0.3654	0.5150	0.433	0.322	262
+He_Fan_2021_P2|He_Fan_2021_LUAD2	lung	lung adenocarcinoma	554	3864	147	2.119e-2	1000	0.4097	0.5419	-0.149	0.838	227
+He_Fan_2021_P3|He_Fan_2021_LUAD3	lung	lung adenocarcinoma	2764	1395	19	8.674e-4	1000	0.0007	0.0473	-5.074	NaN	2
+He_Fan_2021_P4|He_Fan_2021_LUAD4	lung	lung adenocarcinoma	302	1238	26	2.655e-3	1000	0.0166	0.0679	0.971	-0.859	5
+He_Fan_2021_P5|He_Fan_2021_LUAD5	lung	lung adenocarcinoma	296	4673	553	1.094e-1	1000	1.0000	0.9998	-0.009	0.369	296
+Kim_Lee_2020_P0006|Kim_Lee_2020_LUNG_T06	lung	lung adenocarcinoma	50	1552	25	1.350e-2	1000	0.1000	0.1939	-0.387	1.167	5
+Kim_Lee_2020_P0018|Kim_Lee_2020_LUNG_T18	lung	lung adenocarcinoma	791	1113	30	1.392e-2	1000	0.0392	0.0863	0.925	0.054	31
+Kim_Lee_2020_P0019|Kim_Lee_2020_LUNG_T19	lung	lung adenocarcinoma	72	1979	31	9.489e-3	1000	0.0417	0.0313	0.082	NaN	3
+Kim_Lee_2020_P0020|Kim_Lee_2020_LUNG_T20	lung	lung adenocarcinoma	293	2290	18	6.417e-6	1000	0.0000	0.0004	1.208	NaN	0
+Kim_Lee_2020_P0028|Kim_Lee_2020_LUNG_T28	lung	lung adenocarcinoma	682	1682	272	8.677e-2	1000	0.9707	0.8811	0.043	0.622	662
+Kim_Lee_2020_P0031|Kim_Lee_2020_LUNG_T31	lung	lung adenocarcinoma	96	3372	262	1.406e-1	1000	1.0000	0.9988	-0.013	0.701	96
+Kim_Lee_2020_P0034|Kim_Lee_2020_LUNG_T34	lung	lung adenocarcinoma	353	396	16	5.629e-3	1000	0.0028	0.0177	-0.502	NaN	1
+Kim_Lee_2020_P1006|Kim_Lee_2020_EFFUSION_06	pleural effusion	lung adenocarcinoma	128	3137	111	1.736e-2	1000	0.2656	0.2474	-0.241	-0.150	34
+Kim_Lee_2020_P1010|Kim_Lee_2020_EBUS_10	lymph node	lung adenocarcinoma	206	1396	120	5.004e-2	1000	0.5437	0.5716	0.012	0.672	112
+Kim_Lee_2020_P1011|Kim_Lee_2020_BRONCHO_11	lymph node	lung adenocarcinoma	138	755	15	3.742e-3	1000	0.0217	0.0424	0.320	NaN	3
+Kim_Lee_2020_P1011|Kim_Lee_2020_EFFUSION_11	pleural effusion	lung adenocarcinoma	52	1764	113	2.907e-4	1000	0.0000	0.0017	3.152	NaN	0
+Kim_Lee_2020_P1012|Kim_Lee_2020_EBUS_12	lymph node	lung adenocarcinoma	103	328	37	1.537e-2	1000	0.0097	0.0610	-1.938	NaN	1
+Kim_Lee_2020_P1013|Kim_Lee_2020_EBUS_13	lymph node	lung adenocarcinoma	271	1093	40	6.524e-3	1000	0.0996	0.0723	0.982	1.477	27
+Kim_Lee_2020_P1019|Kim_Lee_2020_EBUS_19	lymph node	lung adenocarcinoma	123	1342	20	1.626e-2	1000	0.0244	0.0306	1.930	NaN	3
+Kim_Lee_2020_P1049|Kim_Lee_2020_EBUS_49	lung	lung adenocarcinoma	101	1085	15	1.277e-2	1000	0.2574	0.3023	-0.359	0.413	26
+Kim_Lee_2020_P1058|Kim_Lee_2020_BRONCHO_58	lung	lung adenocarcinoma	289	1509	33	3.021e-2	1000	0.8339	0.7402	0.149	1.026	241
+Kim_Lee_2020_P3007|Kim_Lee_2020_NS_07	brain	lung adenocarcinoma	3883	156	40	5.834e-3	1000	0.0103	0.0705	-0.903	0.941	40
+Kim_Lee_2020_P3013|Kim_Lee_2020_NS_13	brain	lung adenocarcinoma	69	1801	238	1.561e-1	1000	1.0000	0.9961	-0.002	0.322	69
+Kim_Lee_2020_P3016|Kim_Lee_2020_NS_16	brain	lung adenocarcinoma	58	341	144	2.656e-1	1000	1.0000	0.9560	0.073	0.480	58
+Kim_Lee_2020_P3017|Kim_Lee_2020_NS_17	brain	lung adenocarcinoma	603	390	14	9.610e-3	1000	0.0282	0.0154	1.169	2.180	17
+Kim_Lee_2020_P3019|Kim_Lee_2020_NS_19	brain	lung adenocarcinoma	473	355	37	3.155e-2	1000	0.8034	0.5831	0.435	-0.323	380
+Leader_Merad_2021_370|Leader_Merad_2021_311	lung	lung adenocarcinoma	118	855	21	8.145e-3	1000	0.0254	0.0094	2.142	NaN	3
+Leader_Merad_2021_371|Leader_Merad_2021_313	lung	lung adenocarcinoma	52	1446	215	9.296e-2	1000	0.1346	0.2040	-0.934	0.538	7
+Leader_Merad_2021_378|Leader_Merad_2021_317	lung	lung adenocarcinoma	53	2386	23	6.281e-3	1000	0.0000	0.0218	-0.390	NaN	0
+Leader_Merad_2021_403|Leader_Merad_2021_320	lung	lung adenocarcinoma	305	374	1018	2.630e-1	1000	1.0000	1.0000	0.009	0.433	305
+Leader_Merad_2021_406|Leader_Merad_2021_324	lung	lung adenocarcinoma	481	1120	64	2.662e-2	1000	0.1830	0.1482	1.038	1.227	88
+Leader_Merad_2021_408|Leader_Merad_2021_326	lung	lung adenocarcinoma	419	1281	1298	3.469e-1	1000	1.0000	1.0000	-0.010	-0.019	419
+Leader_Merad_2021_410|Leader_Merad_2021_328	lung	lung adenocarcinoma	71	1127	163	6.882e-2	1000	0.1127	0.3771	-1.009	1.750	8
+Leader_Merad_2021_522|Leader_Merad_2021_340	lung	squamous cell lung carcinoma	174	1508	341	9.133e-2	1000	0.5345	0.6764	-0.269	0.486	93
+Leader_Merad_2021_522|Leader_Merad_2021_344	lung	squamous cell lung carcinoma	125	1425	282	1.277e-2	1000	0.0000	0.0133	-0.350	NaN	0
+Leader_Merad_2021_564|Leader_Merad_2021_38	lung	lung adenocarcinoma	868	1655	263	3.022e-2	1000	0.2800	0.3378	0.129	1.124	243
+Leader_Merad_2021_593|Leader_Merad_2021_56	lung	lung adenocarcinoma	55	4104	41	2.937e-3	1000	0.0364	0.0448	-0.286	NaN	2
+Leader_Merad_2021_695|Leader_Merad_2021_103	lung	lung adenocarcinoma	86	1246	1117	3.094e-1	1000	1.0000	1.0000	-0.015	0.193	86
+Leader_Merad_2021_695|Leader_Merad_2021_107	lung	lung adenocarcinoma	80	1209	1017	3.100e-1	1000	1.0000	1.0000	-0.008	0.197	80
+Leader_Merad_2021_695|Leader_Merad_2021_111	lung	lung adenocarcinoma	74	1248	1038	3.027e-1	1000	1.0000	1.0000	-0.009	0.235	74
+Leader_Merad_2021_695|Leader_Merad_2021_99	lung	lung adenocarcinoma	78	1280	1118	2.998e-1	1000	1.0000	1.0000	-0.007	0.164	78
+Leader_Merad_2021_706|Leader_Merad_2021_448	lung	squamous cell lung carcinoma	140	1325	179	8.931e-2	1000	0.9071	0.9819	-0.143	0.322	127
+Leader_Merad_2021_706|Leader_Merad_2021_452	lung	squamous cell lung carcinoma	93	1341	127	6.175e-2	1000	0.8817	0.9642	-0.153	0.536	82
+Leader_Merad_2021_706|Leader_Merad_2021_456	lung	squamous cell lung carcinoma	112	1345	170	8.808e-2	1000	0.9554	0.9770	-0.043	-0.041	107
+Leader_Merad_2021_706|Leader_Merad_2021_460	lung	squamous cell lung carcinoma	103	1346	144	6.952e-2	1000	0.9320	0.9487	-0.018	-0.275	96
+Leader_Merad_2021_706|Leader_Merad_2021_464	lung	squamous cell lung carcinoma	105	1307	141	7.009e-2	1000	0.9810	0.9839	-0.024	0.501	103
+Leader_Merad_2021_706|Leader_Merad_2021_468	lung	squamous cell lung carcinoma	89	1321	158	9.409e-2	1000	0.9101	0.9599	-0.104	0.289	81
+Leader_Merad_2021_706|Leader_Merad_2021_472	lung	squamous cell lung carcinoma	111	1353	143	6.556e-2	1000	0.8649	0.9557	-0.118	0.329	96
+Maynard_Bivona_2020_TH171|Maynard_Bivona_2020_LT_S63	lymph node	squamous cell lung carcinoma	639	127	146	8.514e-2	1000	0.0516	0.0315	0.190	0.771	33
+Maynard_Bivona_2020_TH179|Maynard_Bivona_2020_LT_S58	lung	lung adenocarcinoma	58	224	94	8.636e-2	1000	0.0000	0.0089	-0.328	NaN	0
+Maynard_Bivona_2020_TH179|Maynard_Bivona_2020_LT_S79	lung	lung adenocarcinoma	55	313	77	1.007e-1	1000	0.0000	0.0575	-0.980	NaN	0
+Maynard_Bivona_2020_TH226|Maynard_Bivona_2020_LT_S57	lung	lung adenocarcinoma	171	210	27	2.135e-2	1000	0.0234	0.0810	-1.492	NaN	4
+Maynard_Bivona_2020_TH236|Maynard_Bivona_2020_LT_S71	lung	lung adenocarcinoma	86	219	109	1.490e-1	1000	0.0000	0.0411	-0.837	NaN	0
+Maynard_Bivona_2020_TH238|Maynard_Bivona_2020_LT_S66	lung	lung adenocarcinoma	246	422	46	4.012e-2	1000	0.0000	0.0047	-0.378	NaN	0
+Maynard_Bivona_2020_TH248|Maynard_Bivona_2020_LT_S69	lymph node	lung adenocarcinoma	241	114	13	2.791e-2	1000	0.0249	0.0175	-0.060	-3.967	6
+Maynard_Bivona_2020_TH248|Maynard_Bivona_2020_LT_S74	lung	lung adenocarcinoma	51	196	173	3.297e-1	1000	0.0000	0.0051	-0.604	NaN	0
+UKIM-V-2_P10|UKIM-V-2_P10_tumor_primary	lung	lung adenocarcinoma	214	3200	85	3.042e-4	1000	0.0000	0.0084	-1.200	NaN	0
+UKIM-V-2_P11|UKIM-V-2_P11_tumor_primary	lung	lung adenocarcinoma	727	2489	230	2.202e-2	1000	0.0303	0.1145	-0.509	0.438	22
+UKIM-V-2_P12|UKIM-V-2_P12_tumor_primary	lung	squamous cell lung carcinoma	463	4430	416	3.864e-2	1000	0.1533	0.4081	-1.392	2.774	71
+UKIM-V-2_P14|UKIM-V-2_P14_tumor_primary	lung	lung adenocarcinoma	577	2602	86	4.572e-3	1000	0.0069	0.0169	-2.700	NaN	4
+UKIM-V-2_P15|UKIM-V-2_P15_tumor_primary	lung	lung adenocarcinoma	404	1847	162	1.795e-2	1000	0.0124	0.0428	-2.493	-0.120	5
+UKIM-V-2_P16|UKIM-V-2_P16_tumor_primary	lung	lung adenocarcinoma	143	1431	25	1.414e-3	1000	0.0000	0.0049	-1.382	NaN	0
+UKIM-V-2_P4|UKIM-V-2_P4_tumor_primary	lung	lung adenocarcinoma	139	1018	65	1.377e-2	1000	0.0000	0.0275	-2.599	NaN	0
+UKIM-V-2_P6|UKIM-V-2_P6_tumor_primary	lung	squamous cell lung carcinoma	133	1147	38	1.139e-3	1000	0.0000	0.0017	-0.264	NaN	0
+UKIM-V-2_P7|UKIM-V-2_P7_tumor_primary	lung	lung adenocarcinoma	143	1348	10	1.758e-4	1000	0.0000	0.0030	-0.811	NaN	0
+UKIM-V-2_P9|UKIM-V-2_P9_normal_adjacent	lung	lung adenocarcinoma	111	1211	21	1.963e-3	1000	0.1532	0.2386	-0.437	1.435	17
+UKIM-V-2_P9|UKIM-V-2_P9_tumor_primary	lung	lung adenocarcinoma	452	3121	459	4.624e-2	1000	0.0819	0.2365	-1.591	0.913	37
+UKIM-V_P1|UKIM-V_P1_tumor_primary	lung	lung adenocarcinoma	113	326	32	6.413e-3	1000	0.0088	0.0000	1.698	NaN	1
+UKIM-V_P2|UKIM-V_P2_tumor_primary	lung	squamous cell lung carcinoma	2091	1089	190	2.328e-2	1000	0.0536	0.1221	-0.137	-0.338	112
+UKIM-V_P3|UKIM-V_P3_tumor_primary	lung	lung adenocarcinoma	326	1726	43	6.678e-3	1000	0.0000	0.0151	-2.550	NaN	0
+Wu_Zhou_2021_P12|Wu_Zhou_2021_GSM4453587	lung	lung adenocarcinoma	61	80	63	3.945e-2	1000	0.1475	0.5875	-1.091	1.023	9
+Wu_Zhou_2021_P13|Wu_Zhou_2021_GSM4453588	lung	lung adenocarcinoma	118	84	85	1.096e-1	1000	0.4068	0.7143	-0.805	-0.669	48
+Wu_Zhou_2021_P24|Wu_Zhou_2021_GSM4453599	lung	lung adenocarcinoma	74	93	52	2.316e-1	1000	0.8378	0.8065	0.021	2.650	62
+Wu_Zhou_2021_P28|Wu_Zhou_2021_GSM4453603	lung	lung adenocarcinoma	389	142	98	4.672e-2	1000	0.1414	0.5141	-1.354	1.478	55
+Wu_Zhou_2021_P38|Wu_Zhou_2021_GSM4453613	lung	lung adenocarcinoma	134	149	16	1.689e-3	1000	0.0000	0.0134	-1.611	NaN	0
+Wu_Zhou_2021_P39|Wu_Zhou_2021_GSM4453614	lung	lung adenocarcinoma	269	186	180	4.587e-2	1000	0.4201	0.6989	0.007	0.457	113
+Wu_Zhou_2021_P42|Wu_Zhou_2021_GSM4453617	lung	non-small cell lung carcinoma	166	312	59	6.303e-2	1000	0.1506	0.4263	-1.329	-0.012	25
+Wu_Zhou_2021_P4|Wu_Zhou_2021_GSM4453579	lung	squamous cell lung carcinoma	604	272	313	4.254e-2	1000	0.3974	0.8382	-0.506	0.647	240
+Wu_Zhou_2021_P7|Wu_Zhou_2021_GSM4453582	lung	squamous cell lung carcinoma	80	828	589	1.634e-1	1000	0.5500	0.9614	-0.866	0.708	44
+Wu_Zhou_2021_P8|Wu_Zhou_2021_GSM4453583	lung	lung adenocarcinoma	174	131	73	4.238e-2	1000	0.0690	0.4656	-0.579	-0.366	12
+Zilionis_Klein_2019_patient_1|Zilionis_Klein_2019_p1t1	lung	squamous cell lung carcinoma	247	489	99	2.184e-2	1000	0.0283	0.0409	-0.344	1.069	7
+Zilionis_Klein_2019_patient_1|Zilionis_Klein_2019_p1t2	lung	squamous cell lung carcinoma	281	542	112	2.810e-2	1000	0.0854	0.0849	0.141	1.076	24
+Zilionis_Klein_2019_patient_1|Zilionis_Klein_2019_p1t3	lung	squamous cell lung carcinoma	153	358	42	1.937e-2	1000	0.0261	0.0419	0.226	NaN	4
+Zilionis_Klein_2019_patient_1|Zilionis_Klein_2019_p1t4	lung	squamous cell lung carcinoma	168	386	51	1.421e-2	1000	0.0357	0.0259	1.057	1.670	6
+Zilionis_Klein_2019_patient_3|Zilionis_Klein_2019_p3t1	lung	lung adenocarcinoma	94	704	79	2.677e-2	1000	0.0745	0.0668	-0.919	1.402	7
+Zilionis_Klein_2019_patient_3|Zilionis_Klein_2019_p3t2	lung	lung adenocarcinoma	105	796	69	1.975e-2	1000	0.1238	0.0980	0.175	1.049	13
+Zilionis_Klein_2019_patient_3|Zilionis_Klein_2019_p3t3	lung	lung adenocarcinoma	119	601	100	3.721e-2	1000	0.1008	0.0948	0.408	2.710	12
+Zilionis_Klein_2019_patient_5|Zilionis_Klein_2019_p5t1	lung	lung adenocarcinoma	118	89	86	2.312e-2	1000	0.0339	0.0899	-1.685	NaN	4
+Zilionis_Klein_2019_patient_5|Zilionis_Klein_2019_p5t2	lung	lung adenocarcinoma	124	513	104	4.207e-2	1000	0.0403	0.1189	-1.875	0.640	5
+Zilionis_Klein_2019_patient_7|Zilionis_Klein_2019_p7t1	lung	lung adenocarcinoma	219	278	104	2.701e-2	1000	0.0411	0.0360	0.676	1.391	9
+Zilionis_Klein_2019_patient_7|Zilionis_Klein_2019_p7t2	lung	lung adenocarcinoma	219	251	125	2.897e-2	1000	0.0274	0.0558	-0.639	1.142	6
+Chen_Zhang_2020_NSCLC-10|Chen_Zhang_2020_NSCLC-10	lung	non-small cell lung carcinoma	1439	10049	996	1.488e-1	3000	0.6338	0.7429	-0.410	0.290	912
+Chen_Zhang_2020_NSCLC-11|Chen_Zhang_2020_NSCLC-11	lung	non-small cell lung carcinoma	226	2853	4644	1.342e-1	3000	0.6239	0.4055	-0.028	0.273	141
+Chen_Zhang_2020_NSCLC-4|Chen_Zhang_2020_NSCLC-4	lung	non-small cell lung carcinoma	61	3344	242	5.771e-2	3000	0.8689	0.9495	-0.044	0.708	53
+Chen_Zhang_2020_NSCLC-5|Chen_Zhang_2020_NSCLC-5	lung	non-small cell lung carcinoma	180	5559	590	8.184e-2	3000	0.9889	0.9975	-0.021	0.777	178
+Chen_Zhang_2020_NSCLC-6|Chen_Zhang_2020_NSCLC-6	lung	non-small cell lung carcinoma	225	2735	482	7.144e-2	3000	0.4844	0.6720	-0.517	-0.703	109
+Chen_Zhang_2020_NSCLC-7|Chen_Zhang_2020_NSCLC-7	lung	non-small cell lung carcinoma	287	2736	37	7.070e-4	3000	0.0000	0.0011	1.992	NaN	0
+Chen_Zhang_2020_NSCLC-8|Chen_Zhang_2020_NSCLC-8	lung	non-small cell lung carcinoma	924	3032	24	1.124e-3	3000	0.0141	0.0043	0.388	3.233	13
+Goveia_Carmeliet_2020_patient_40|Goveia_Carmeliet_2020_patient_40_tumor_primary	lung	squamous cell lung carcinoma	82	335	31	5.123e-3	3000	0.0244	0.0119	0.996	NaN	2
+Goveia_Carmeliet_2020_patient_41|Goveia_Carmeliet_2020_patient_41_tumor_primary	lung	squamous cell lung carcinoma	1241	499	33	4.784e-3	3000	0.0282	0.0220	0.072	-0.101	35
+Goveia_Carmeliet_2020_patient_46|Goveia_Carmeliet_2020_patient_46_tumor_primary	lung	lung adenocarcinoma	86	59	278	1.239e-1	3000	0.6279	0.8983	-0.172	0.418	54
+He_Fan_2021_P1|He_Fan_2021_LUAD1	lung	lung adenocarcinoma	717	1837	100	1.082e-2	3000	0.0153	0.0713	0.149	-0.475	11
+He_Fan_2021_P2|He_Fan_2021_LUAD2	lung	lung adenocarcinoma	554	3864	147	2.119e-2	3000	0.0415	0.0826	0.584	1.110	23
+He_Fan_2021_P3|He_Fan_2021_LUAD3	lung	lung adenocarcinoma	2764	1395	19	8.674e-4	3000	0.0000	0.0014	-1.765	NaN	0
+He_Fan_2021_P4|He_Fan_2021_LUAD4	lung	lung adenocarcinoma	302	1238	26	2.655e-3	3000	0.0000	0.0073	-0.636	NaN	0
+He_Fan_2021_P5|He_Fan_2021_LUAD5	lung	lung adenocarcinoma	296	4673	553	1.094e-1	3000	1.0000	0.9991	-0.008	0.369	296
+Kim_Lee_2020_P0006|Kim_Lee_2020_LUNG_T06	lung	lung adenocarcinoma	50	1552	25	1.350e-2	3000	0.0000	0.0032	0.461	NaN	0
+Kim_Lee_2020_P0018|Kim_Lee_2020_LUNG_T18	lung	lung adenocarcinoma	791	1113	30	1.392e-2	3000	0.0025	0.0009	1.445	NaN	2
+Kim_Lee_2020_P0019|Kim_Lee_2020_LUNG_T19	lung	lung adenocarcinoma	72	1979	31	9.489e-3	3000	0.0000	0.0010	2.889	NaN	0
+Kim_Lee_2020_P0020|Kim_Lee_2020_LUNG_T20	lung	lung adenocarcinoma	293	2290	18	6.417e-6	3000	0.0000	0.0000	1.406	NaN	0
+Kim_Lee_2020_P0028|Kim_Lee_2020_LUNG_T28	lung	lung adenocarcinoma	682	1682	272	8.677e-2	3000	0.1452	0.2883	1.330	0.774	99
+Kim_Lee_2020_P0031|Kim_Lee_2020_LUNG_T31	lung	lung adenocarcinoma	96	3372	262	1.406e-1	3000	0.8438	0.9588	-0.180	0.695	81
+Kim_Lee_2020_P0034|Kim_Lee_2020_LUNG_T34	lung	lung adenocarcinoma	353	396	16	5.629e-3	3000	0.0000	0.0025	0.036	NaN	0
+Kim_Lee_2020_P1006|Kim_Lee_2020_EFFUSION_06	pleural effusion	lung adenocarcinoma	128	3137	111	1.736e-2	3000	0.0312	0.0070	2.753	NaN	4
+Kim_Lee_2020_P1010|Kim_Lee_2020_EBUS_10	lymph node	lung adenocarcinoma	206	1396	120	5.004e-2	3000	0.0340	0.0544	-0.793	0.190	7
+Kim_Lee_2020_P1011|Kim_Lee_2020_BRONCHO_11	lymph node	lung adenocarcinoma	138	755	15	3.742e-3	3000	0.0000	0.0000	0.890	NaN	0
+Kim_Lee_2020_P1011|Kim_Lee_2020_EFFUSION_11	pleural effusion	lung adenocarcinoma	52	1764	113	2.907e-4	3000	0.0000	0.0000	3.152	NaN	0
+Kim_Lee_2020_P1012|Kim_Lee_2020_EBUS_12	lymph node	lung adenocarcinoma	103	328	37	1.537e-2	3000	0.0000	0.0030	0.275	NaN	0
+Kim_Lee_2020_P1013|Kim_Lee_2020_EBUS_13	lymph node	lung adenocarcinoma	271	1093	40	6.524e-3	3000	0.0074	0.0009	1.408	NaN	2
+Kim_Lee_2020_P1019|Kim_Lee_2020_EBUS_19	lymph node	lung adenocarcinoma	123	1342	20	1.626e-2	3000	0.0000	0.0037	1.193	NaN	0
+Kim_Lee_2020_P1049|Kim_Lee_2020_EBUS_49	lung	lung adenocarcinoma	101	1085	15	1.277e-2	3000	0.0000	0.0009	1.748	NaN	0
+Kim_Lee_2020_P1058|Kim_Lee_2020_BRONCHO_58	lung	lung adenocarcinoma	289	1509	33	3.021e-2	3000	0.0277	0.0881	-0.882	-0.506	8
+Kim_Lee_2020_P3007|Kim_Lee_2020_NS_07	brain	lung adenocarcinoma	3883	156	40	5.834e-3	3000	0.0010	0.0064	-2.445	NaN	4
+Kim_Lee_2020_P3013|Kim_Lee_2020_NS_13	brain	lung adenocarcinoma	69	1801	238	1.561e-1	3000	0.7681	0.9156	-0.176	0.494	53
+Kim_Lee_2020_P3016|Kim_Lee_2020_NS_16	brain	lung adenocarcinoma	58	341	144	2.656e-1	3000	0.4483	0.4985	0.080	-0.646	26
+Kim_Lee_2020_P3017|Kim_Lee_2020_NS_17	brain	lung adenocarcinoma	603	390	14	9.610e-3	3000	0.0000	0.0051	-0.658	NaN	0
+Kim_Lee_2020_P3019|Kim_Lee_2020_NS_19	brain	lung adenocarcinoma	473	355	37	3.155e-2	3000	0.0951	0.0310	1.757	0.843	45
+Leader_Merad_2021_370|Leader_Merad_2021_311	lung	lung adenocarcinoma	118	855	21	8.145e-3	3000	0.0000	0.0012	0.772	NaN	0
+Leader_Merad_2021_371|Leader_Merad_2021_313	lung	lung adenocarcinoma	52	1446	215	9.296e-2	3000	0.0000	0.0111	0.865	NaN	0
+Leader_Merad_2021_378|Leader_Merad_2021_317	lung	lung adenocarcinoma	53	2386	23	6.281e-3	3000	0.0000	0.0029	0.710	NaN	0
+Leader_Merad_2021_403|Leader_Merad_2021_320	lung	lung adenocarcinoma	305	374	1018	2.630e-1	3000	0.9443	0.9599	0.046	0.428	288
+Leader_Merad_2021_406|Leader_Merad_2021_324	lung	lung adenocarcinoma	481	1120	64	2.662e-2	3000	0.0229	0.0107	1.645	0.809	11
+Leader_Merad_2021_408|Leader_Merad_2021_326	lung	lung adenocarcinoma	419	1281	1298	3.469e-1	3000	0.9618	0.9813	-0.018	-0.025	403
+Leader_Merad_2021_410|Leader_Merad_2021_328	lung	lung adenocarcinoma	71	1127	163	6.882e-2	3000	0.0000	0.0222	0.213	NaN	0
+Leader_Merad_2021_522|Leader_Merad_2021_340	lung	squamous cell lung carcinoma	174	1508	341	9.133e-2	3000	0.0115	0.0962	-1.460	NaN	2
+Leader_Merad_2021_522|Leader_Merad_2021_344	lung	squamous cell lung carcinoma	125	1425	282	1.277e-2	3000	0.0000	0.0014	1.235	NaN	0
+Leader_Merad_2021_564|Leader_Merad_2021_38	lung	lung adenocarcinoma	868	1655	263	3.022e-2	3000	0.0081	0.0314	-1.305	1.362	7
+Leader_Merad_2021_593|Leader_Merad_2021_56	lung	lung adenocarcinoma	55	4104	41	2.937e-3	3000	0.0000	0.0012	2.987	NaN	0
+Leader_Merad_2021_695|Leader_Merad_2021_103	lung	lung adenocarcinoma	86	1246	1117	3.094e-1	3000	1.0000	1.0000	-0.015	0.193	86
+Leader_Merad_2021_695|Leader_Merad_2021_107	lung	lung adenocarcinoma	80	1209	1017	3.100e-1	3000	1.0000	1.0000	-0.008	0.197	80
+Leader_Merad_2021_695|Leader_Merad_2021_111	lung	lung adenocarcinoma	74	1248	1038	3.027e-1	3000	1.0000	1.0000	-0.009	0.235	74
+Leader_Merad_2021_695|Leader_Merad_2021_99	lung	lung adenocarcinoma	78	1280	1118	2.998e-1	3000	1.0000	1.0000	-0.007	0.164	78
+Leader_Merad_2021_706|Leader_Merad_2021_448	lung	squamous cell lung carcinoma	140	1325	179	8.931e-2	3000	0.2857	0.6128	-1.711	0.847	40
+Leader_Merad_2021_706|Leader_Merad_2021_452	lung	squamous cell lung carcinoma	93	1341	127	6.175e-2	3000	0.2473	0.4661	-0.786	0.692	23
+Leader_Merad_2021_706|Leader_Merad_2021_456	lung	squamous cell lung carcinoma	112	1345	170	8.808e-2	3000	0.3393	0.5665	-0.924	0.622	38
+Leader_Merad_2021_706|Leader_Merad_2021_460	lung	squamous cell lung carcinoma	103	1346	144	6.952e-2	3000	0.2718	0.4160	-0.286	-0.517	28
+Leader_Merad_2021_706|Leader_Merad_2021_464	lung	squamous cell lung carcinoma	105	1307	141	7.009e-2	3000	0.4476	0.6427	-0.483	0.249	47
+Leader_Merad_2021_706|Leader_Merad_2021_468	lung	squamous cell lung carcinoma	89	1321	158	9.409e-2	3000	0.3596	0.5231	-0.571	0.701	32
+Leader_Merad_2021_706|Leader_Merad_2021_472	lung	squamous cell lung carcinoma	111	1353	143	6.556e-2	3000	0.2342	0.4279	-1.573	0.154	26
+Maynard_Bivona_2020_TH171|Maynard_Bivona_2020_LT_S63	lymph node	squamous cell lung carcinoma	639	127	146	8.514e-2	3000	0.0250	0.0079	0.497	1.110	16
+Maynard_Bivona_2020_TH179|Maynard_Bivona_2020_LT_S58	lung	lung adenocarcinoma	58	224	94	8.636e-2	3000	0.0000	0.0045	-0.328	NaN	0
+Maynard_Bivona_2020_TH179|Maynard_Bivona_2020_LT_S79	lung	lung adenocarcinoma	55	313	77	1.007e-1	3000	0.0000	0.0383	0.077	NaN	0
+Maynard_Bivona_2020_TH226|Maynard_Bivona_2020_LT_S57	lung	lung adenocarcinoma	171	210	27	2.135e-2	3000	0.0175	0.0619	-2.284	NaN	3
+Maynard_Bivona_2020_TH236|Maynard_Bivona_2020_LT_S71	lung	lung adenocarcinoma	86	219	109	1.490e-1	3000	0.0000	0.0228	-0.837	NaN	0
+Maynard_Bivona_2020_TH238|Maynard_Bivona_2020_LT_S66	lung	lung adenocarcinoma	246	422	46	4.012e-2	3000	0.0000	0.0024	-0.249	NaN	0
+Maynard_Bivona_2020_TH248|Maynard_Bivona_2020_LT_S69	lymph node	lung adenocarcinoma	241	114	13	2.791e-2	3000	0.0124	0.0088	0.204	NaN	3
+Maynard_Bivona_2020_TH248|Maynard_Bivona_2020_LT_S74	lung	lung adenocarcinoma	51	196	173	3.297e-1	3000	0.0000	0.0051	-0.604	NaN	0
+UKIM-V-2_P10|UKIM-V-2_P10_tumor_primary	lung	lung adenocarcinoma	214	3200	85	3.042e-4	3000	0.0000	0.0028	-0.714	NaN	0
+UKIM-V-2_P11|UKIM-V-2_P11_tumor_primary	lung	lung adenocarcinoma	727	2489	230	2.202e-2	3000	0.0138	0.0217	-0.592	0.537	10
+UKIM-V-2_P12|UKIM-V-2_P12_tumor_primary	lung	squamous cell lung carcinoma	463	4430	416	3.864e-2	3000	0.0281	0.0822	-1.299	6.208	13
+UKIM-V-2_P14|UKIM-V-2_P14_tumor_primary	lung	lung adenocarcinoma	577	2602	86	4.572e-3	3000	0.0017	0.0042	-1.074	NaN	1
+UKIM-V-2_P15|UKIM-V-2_P15_tumor_primary	lung	lung adenocarcinoma	404	1847	162	1.795e-2	3000	0.0000	0.0114	-0.941	NaN	0
+UKIM-V-2_P16|UKIM-V-2_P16_tumor_primary	lung	lung adenocarcinoma	143	1431	25	1.414e-3	3000	0.0000	0.0007	0.940	NaN	0
+UKIM-V-2_P4|UKIM-V-2_P4_tumor_primary	lung	lung adenocarcinoma	139	1018	65	1.377e-2	3000	0.0000	0.0128	-1.376	NaN	0
+UKIM-V-2_P6|UKIM-V-2_P6_tumor_primary	lung	squamous cell lung carcinoma	133	1147	38	1.139e-3	3000	0.0000	0.0000	1.321	NaN	0
+UKIM-V-2_P7|UKIM-V-2_P7_tumor_primary	lung	lung adenocarcinoma	143	1348	10	1.758e-4	3000	0.0000	0.0007	0.774	NaN	0
+UKIM-V-2_P9|UKIM-V-2_P9_normal_adjacent	lung	lung adenocarcinoma	111	1211	21	1.963e-3	3000	0.0090	0.0479	-2.385	NaN	1
+UKIM-V-2_P9|UKIM-V-2_P9_tumor_primary	lung	lung adenocarcinoma	452	3121	459	4.624e-2	3000	0.0111	0.0423	-1.263	1.418	5
+UKIM-V_P1|UKIM-V_P1_tumor_primary	lung	lung adenocarcinoma	113	326	32	6.413e-3	3000	0.0000	0.0000	1.375	NaN	0
+UKIM-V_P2|UKIM-V_P2_tumor_primary	lung	squamous cell lung carcinoma	2091	1089	190	2.328e-2	3000	0.0124	0.0266	-0.248	0.048	26
+UKIM-V_P3|UKIM-V_P3_tumor_primary	lung	lung adenocarcinoma	326	1726	43	6.678e-3	3000	0.0000	0.0046	-0.340	NaN	0
+Wu_Zhou_2021_P12|Wu_Zhou_2021_GSM4453587	lung	lung adenocarcinoma	61	80	63	3.945e-2	3000	0.0000	0.2500	-3.206	NaN	0
+Wu_Zhou_2021_P13|Wu_Zhou_2021_GSM4453588	lung	lung adenocarcinoma	118	84	85	1.096e-1	3000	0.0508	0.4405	-2.085	-1.415	6
+Wu_Zhou_2021_P24|Wu_Zhou_2021_GSM4453599	lung	lung adenocarcinoma	74	93	52	2.316e-1	3000	0.4459	0.4839	-0.346	2.299	33
+Wu_Zhou_2021_P28|Wu_Zhou_2021_GSM4453603	lung	lung adenocarcinoma	389	142	98	4.672e-2	3000	0.0129	0.1197	-2.576	-0.643	5
+Wu_Zhou_2021_P38|Wu_Zhou_2021_GSM4453613	lung	lung adenocarcinoma	134	149	16	1.689e-3	3000	0.0000	0.0000	-1.611	NaN	0
+Wu_Zhou_2021_P39|Wu_Zhou_2021_GSM4453614	lung	lung adenocarcinoma	269	186	180	4.587e-2	3000	0.0855	0.3011	-0.265	0.642	23
+Wu_Zhou_2021_P42|Wu_Zhou_2021_GSM4453617	lung	non-small cell lung carcinoma	166	312	59	6.303e-2	3000	0.0060	0.1218	-2.077	NaN	1
+Wu_Zhou_2021_P4|Wu_Zhou_2021_GSM4453579	lung	squamous cell lung carcinoma	604	272	313	4.254e-2	3000	0.1556	0.6066	-0.669	0.813	94
+Wu_Zhou_2021_P7|Wu_Zhou_2021_GSM4453582	lung	squamous cell lung carcinoma	80	828	589	1.634e-1	3000	0.1875	0.8213	-2.436	0.399	15
+Wu_Zhou_2021_P8|Wu_Zhou_2021_GSM4453583	lung	lung adenocarcinoma	174	131	73	4.238e-2	3000	0.0345	0.2672	-0.300	-0.858	6
+Zilionis_Klein_2019_patient_1|Zilionis_Klein_2019_p1t1	lung	squamous cell lung carcinoma	247	489	99	2.184e-2	3000	0.0081	0.0082	0.476	NaN	2
+Zilionis_Klein_2019_patient_1|Zilionis_Klein_2019_p1t2	lung	squamous cell lung carcinoma	281	542	112	2.810e-2	3000	0.0249	0.0111	0.654	0.678	7
+Zilionis_Klein_2019_patient_1|Zilionis_Klein_2019_p1t3	lung	squamous cell lung carcinoma	153	358	42	1.937e-2	3000	0.0000	0.0084	0.286	NaN	0
+Zilionis_Klein_2019_patient_1|Zilionis_Klein_2019_p1t4	lung	squamous cell lung carcinoma	168	386	51	1.421e-2	3000	0.0060	0.0000	1.452	NaN	1
+Zilionis_Klein_2019_patient_3|Zilionis_Klein_2019_p3t1	lung	lung adenocarcinoma	94	704	79	2.677e-2	3000	0.0213	0.0085	1.749	NaN	2
+Zilionis_Klein_2019_patient_3|Zilionis_Klein_2019_p3t2	lung	lung adenocarcinoma	105	796	69	1.975e-2	3000	0.0095	0.0113	0.994	NaN	1
+Zilionis_Klein_2019_patient_3|Zilionis_Klein_2019_p3t3	lung	lung adenocarcinoma	119	601	100	3.721e-2	3000	0.0168	0.0116	0.227	NaN	2
+Zilionis_Klein_2019_patient_5|Zilionis_Klein_2019_p5t1	lung	lung adenocarcinoma	118	89	86	2.312e-2	3000	0.0000	0.0337	-0.463	NaN	0
+Zilionis_Klein_2019_patient_5|Zilionis_Klein_2019_p5t2	lung	lung adenocarcinoma	124	513	104	4.207e-2	3000	0.0161	0.0175	-1.027	NaN	2
+Zilionis_Klein_2019_patient_7|Zilionis_Klein_2019_p7t1	lung	lung adenocarcinoma	219	278	104	2.701e-2	3000	0.0091	0.0036	0.997	NaN	2
+Zilionis_Klein_2019_patient_7|Zilionis_Klein_2019_p7t2	lung	lung adenocarcinoma	219	251	125	2.897e-2	3000	0.0091	0.0080	0.711	NaN	2

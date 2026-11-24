@@ -14,50 +14,6 @@ struct Sample {
     cls: BTreeMap<Class, Agg>,
 }
 
-fn median(mut v: Vec<f64>) -> f64 {
-    if v.is_empty() {
-        return f64::NAN;
-    }
-    v.sort_by(|a, b| a.partial_cmp(b).unwrap());
-    let n = v.len();
-    if n % 2 == 1 {
-        v[n / 2]
-    } else {
-        0.5 * (v[n / 2 - 1] + v[n / 2])
-    }
-}
-/// OLS slope of y on x with group fixed effects; returns (b, se, n, groups)
-fn fe_slope(pts: &[(String, f64, f64)]) -> (f64, f64, usize, usize) {
-    let mut g: HashMap<&str, (f64, f64, f64)> = HashMap::new();
-    for (k, x, y) in pts {
-        let e = g.entry(k.as_str()).or_default();
-        e.0 += x;
-        e.1 += y;
-        e.2 += 1.0;
-    }
-    let (mut sxy, mut sxx) = (0.0, 0.0);
-    let dm: Vec<(f64, f64)> = pts
-        .iter()
-        .map(|(k, x, y)| {
-            let e = g[k.as_str()];
-            (x - e.0 / e.2, y - e.1 / e.2)
-        })
-        .collect();
-    for (x, y) in &dm {
-        sxy += x * y;
-        sxx += x * x;
-    }
-    let b = sxy / sxx;
-    let rss: f64 = dm.iter().map(|(x, y)| (y - b * x).powi(2)).sum();
-    let df = pts.len() as f64 - g.len() as f64 - 1.0;
-    let se = if df > 0.0 {
-        (rss / df / sxx).sqrt()
-    } else {
-        f64::NAN
-    };
-    (b, se, pts.len(), g.len())
-}
-
 fn main() -> Result<()> {
     let a: Vec<String> = std::env::args().collect();
     let (xdir, dsfile, odir) = (&a[1], &a[2], &a[3]);
@@ -132,7 +88,7 @@ fn main() -> Result<()> {
         .as_deref()
         .map(|v| v.split(',').collect())
         .unwrap_or_else(|| PLASMA.to_vec());
-    let q = |a: &Agg| (a.sum(IGC) as f64 + 0.5) / (a.sum(&pm) as f64 + 0.5);
+    let q = |a: &Agg| cigg::marker_ratio(a.sum(IGC) as f64, a.sum(&pm) as f64);
     let mut w = std::fs::File::create(format!("{odir}/sample_class.tsv"))?;
     writeln!(
         w,
@@ -187,8 +143,8 @@ fn main() -> Result<()> {
     let mut tested = 0;
     let mut signal = Vec::new();
     for (c, (ls, pts)) in &per {
-        let ml = median(ls.clone());
-        let (b, se, n, g) = fe_slope(pts);
+        let ml = cigg::median(ls.clone());
+        let (b, se, n, g) = cigg::fe_slope(pts);
         let (lo, hi) = (b - 1.96 * se, b + 1.96 * se);
         let frac_in = ls.iter().filter(|x| x.abs() <= 1.0).count() as f64 / ls.len().max(1) as f64;
         writeln!(
@@ -211,7 +167,7 @@ fn main() -> Result<()> {
             sm,
             "plasma-free {c}\tn {}\tmedian CPM {:.1}",
             v.len(),
-            median(v.clone())
+            cigg::median(v.clone())
         )?;
     }
     let verdict = if !signal.is_empty() {
