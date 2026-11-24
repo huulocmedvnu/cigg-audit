@@ -31,6 +31,7 @@ xeno/pdx_summary.txt amendment10_xenograft.txt
 xeno/pdx_samples.tsv amendment10_xenograft_samples.tsv
 atac/atac_summary.txt amendment10_atac.txt
 atac/atac_groups.tsv amendment10_atac_groups.tsv
+atac/atac_track_genes.tsv amendment10_atac_track_genes.tsv
 amendment11/pdx_genes_GSE222791.txt amendment11_pdx_genes.txt
 amendment11/line_ig_genes.txt amendment11_line_ig_genes.txt
 amendment11/cite_soup_summary.txt amendment11_cite_soup.txt

@@ -1,4 +1,5 @@
 //! atacfit: Amendment 10 A, accessibility of the Ig J-C elements per cell group in tumour scATAC fragments.
+//! Also writes coverage tracks (atac_tracks.tsv) and the genes of each track region (atac_track_genes.tsv) for Figure 8.
 //! usage: atacfit <Ensembl GTF.gz> <labels.tsv[,labels2.tsv...]> <out_dir> <sample=fragments.tsv.gz>...
 //! Labels: columns Cell (sample#barcode), Sample, CellType (quotes allowed).
 use anyhow::{Context, Result};
@@ -20,6 +21,9 @@ const T_NK: &[&str] = &[
 const GROUPS: [&str; 3] = ["epithelial", "B_lineage", "T_NK"];
 const ELEMENTS: [&str; 3] = ["IGH-JCmu", "IGK-JC", "IGL-JC"];
 const N_RANDOM: usize = 1000;
+// display tracks: flank around each element and bin width (bp)
+const FLANK: u64 = 20_000;
+const BIN: u64 = 250;
 
 #[derive(Clone)]
 struct Win {
@@ -33,8 +37,11 @@ fn attr<'a>(a: &'a str, key: &str) -> Option<&'a str> {
     Some(&a[i..i + a[i..].find('"')?])
 }
 
-fn elements(gtf: &str) -> Result<(Vec<Win>, HashMap<String, u64>)> {
+type Gene = (String, String, u64, u64, char);
+
+fn elements(gtf: &str) -> Result<(Vec<Win>, HashMap<String, u64>, Vec<Gene>)> {
     let mut genes: HashMap<String, (String, u64, u64, char)> = HashMap::new();
+    let mut all: Vec<Gene> = vec![];
     let mut len: HashMap<String, u64> = HashMap::new();
     let gz = flate2::read::MultiGzDecoder::new(std::fs::File::open(gtf)?);
     for l in std::io::BufReader::new(gz).lines() {
@@ -51,6 +58,9 @@ fn elements(gtf: &str) -> Result<(Vec<Win>, HashMap<String, u64>)> {
         let m = len.entry(c.clone()).or_default();
         *m = (*m).max(e);
         if let Some(g) = attr(f[8], "gene_name") {
+            if ["chr2", "chr14", "chr22"].contains(&c.as_str()) {
+                all.push((g.to_string(), c.clone(), s, e, f[6].chars().next().unwrap()));
+            }
             if g.starts_with("IGKJ")
                 || g.starts_with("IGHJ")
                 || g.starts_with("IGLJ")
@@ -95,6 +105,7 @@ fn elements(gtf: &str) -> Result<(Vec<Win>, HashMap<String, u64>)> {
             span("IGLJ", "IGLC7", false)?,
         ],
         len,
+        all,
     ))
 }
 
@@ -136,7 +147,7 @@ fn main() -> Result<()> {
     let a: Vec<String> = std::env::args().collect();
     let (gtf, labs, odir) = (&a[1], &a[2], &a[3]);
     std::fs::create_dir_all(odir)?;
-    let (el, clen) = elements(gtf)?;
+    let (el, clen, genes) = elements(gtf)?;
     let rnd = random_windows(&el, &clen);
     let mut sm = std::fs::File::create(format!("{odir}/atac_summary.txt"))?;
     for (i, w) in el.iter().enumerate() {
@@ -150,6 +161,23 @@ fn main() -> Result<()> {
             w.e - w.s
         )?;
     }
+    // coverage tracks for display: element +/- FLANK in BIN bins, fragments overlapping each bin per group
+    let region: Vec<(u64, u64)> = el
+        .iter()
+        .map(|w| (w.s.saturating_sub(FLANK), w.e + FLANK))
+        .collect();
+    let mut gt = std::fs::File::create(format!("{odir}/atac_track_genes.tsv"))?;
+    writeln!(gt, "element\tgene\tstart\tend\tstrand")?;
+    for (k, w) in el.iter().enumerate() {
+        for g in genes
+            .iter()
+            .filter(|g| g.1 == w.chrom && g.2 < region[k].1 && g.3 > region[k].0)
+        {
+            writeln!(gt, "{}\t{}\t{}\t{}\t{}", ELEMENTS[k], g.0, g.2, g.3, g.4)?;
+        }
+    }
+    let mut tr = std::fs::File::create(format!("{odir}/atac_tracks.tsv"))?;
+    writeln!(tr, "sample\tgroup\telement\tbin_start\tfragments")?;
     // labels: sample -> barcode -> group
     let mut lab: HashMap<String, HashMap<String, usize>> = HashMap::new();
     for p in labs.split(',') {
@@ -196,6 +224,11 @@ fn main() -> Result<()> {
         let mut frags = [0f64; 3];
         let mut hit: [[HashSet<String>; 3]; 3] = Default::default();
         let mut ncell = [0usize; 3];
+        let nbins: Vec<usize> = region
+            .iter()
+            .map(|r| ((r.1 - r.0) / BIN + 1) as usize)
+            .collect();
+        let mut track: Vec<Vec<Vec<u32>>> = nbins.iter().map(|&n| vec![vec![0u32; n]; 3]).collect();
         for g in bl.values() {
             ncell[*g] += 1;
         }
@@ -231,6 +264,13 @@ fn main() -> Result<()> {
             for (k, w) in el.iter().enumerate() {
                 if c != w.chrom {
                     continue;
+                }
+                if s < region[k].1 && e > region[k].0 {
+                    let lo = (s.max(region[k].0) - region[k].0) / BIN;
+                    let hi = (e.min(region[k].1) - 1 - region[k].0) / BIN;
+                    for bi in lo..=hi {
+                        track[k][g][bi as usize] += 1;
+                    }
                 }
                 if s < w.e && e > w.s {
                     elem[k][g] += 1.0;
@@ -268,6 +308,19 @@ fn main() -> Result<()> {
                     e,
                     hit[k][g].len() as f64 / ncell[g].max(1) as f64
                 )?;
+            }
+        }
+        for (k, t) in track.iter().enumerate() {
+            for (g, v) in t.iter().enumerate() {
+                for (bi, n) in v.iter().enumerate() {
+                    writeln!(
+                        tr,
+                        "{sample}\t{}\t{}\t{}\t{n}",
+                        GROUPS[g],
+                        ELEMENTS[k],
+                        region[k].0 + bi as u64 * BIN
+                    )?;
+                }
             }
         }
         eprintln!("{sample} done: cells {:?} fragments {:?}", ncell, frags);

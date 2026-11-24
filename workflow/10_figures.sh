@@ -5,6 +5,7 @@ set -eo pipefail
 source "$(dirname "$0")/config.sh"
 R=$ROOT/results; F=$ROOT/figdata; O=$ROOT/figures; mkdir -p $F $O
 cp $R/primary/samples.tsv $F/primary_samples.tsv
+cp $R/primary/summary.txt $F/primary_summary.txt
 cp $R/widened/sample_class.tsv $F/widened_sample_class.tsv
 cp $R/luca_amendment2/luca_samples.tsv $F/luca_samples.tsv
 cp $R/luca_amendment2/luca_summary.txt $F/luca_summary.txt
@@ -22,6 +23,10 @@ cp $R/chromatin/chromatin_summary.txt $F/chromatin_summary.txt
 cp $R/xeno/pdx_samples.tsv $F/xeno_samples.tsv
 cp $R/xeno/pdx_summary.txt $F/pdx_summary.txt
 cp $R/atac/atac_groups.tsv $F/atac_groups.tsv
+cp $R/atac/atac_summary.txt $R/atac/atac_tracks.tsv $R/atac/atac_track_genes.tsv $F/
+cp $R/sclc/sclc_summary.txt $F/sclc_summary.txt
+cp $R/luca_amendment3/meta_summary.txt $F/meta_summary.txt
+cp $R/cell_lines/cellline_summary.txt $F/cellline_summary.txt
 FIGDATA=$F FIGOUT=$O python3 $REPO/figures/make_figures.py
 rsvg-convert -d 600 -p 600 $REPO/figures/fig1_design.svg -o $O/fig1_design.png
 rsvg-convert -f pdf $REPO/figures/fig1_design.svg -o $O/fig1_design.pdf

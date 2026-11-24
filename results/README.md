@@ -20,6 +20,7 @@ Summaries produced by the workflow for the study (inputs: Census 2025-11-08 data
 | `amendment7_rna_lines.tsv` | `workflow/07_celllines.sh` (cellfit) | Amendment 7 R1, all lines with RNA-seq |
 | `amendment10_xenograft.txt`, `amendment10_xenograft_samples.tsv` | `workflow/09_xeno_atac.sh` (pdxfit) | Amendment 10 X |
 | `amendment10_atac.txt`, `amendment10_atac_groups.tsv` | `workflow/09_xeno_atac.sh` (atacfit) | Amendment 10 A |
+| `amendment10_atac_tracks.tsv.gz`, `amendment10_atac_track_genes.tsv` | `workflow/09_xeno_atac.sh` (atacfit) | fragment coverage over the Ig J-C elements, Figure S3 |
 | `amendment11_pdx_genes.txt` | `workflow/11_review_checks.sh` (pdxgenes) | Amendment 11 E2 |
 | `amendment11_line_ig_genes.txt` | `workflow/11_review_checks.sh` (lineig) | Amendment 11 E3 |
 | `amendment11_cite_soup.txt`, `amendment11_cite_soup_lanes.tsv` | `workflow/11_review_checks.sh` (citesoup) | Amendment 11 E4 |

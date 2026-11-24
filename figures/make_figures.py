@@ -358,4 +358,142 @@ fig.add_annotation(x=rho_ig, y=1, xref="x", yref="y domain", xanchor="left", yan
 fig.update_yaxes(title_text="Genes", row=1, col=1)
 T.letters(fig, [("a", 1, 1), ("b", 1, 2)], dy_mm=4)
 T.save(fig, OUT, "figS1_procan")
+
+# ---------------- Figure 8: every test against the two predictions ----------------
+ws = text("widened_summary.txt")
+cls_L = {m.group(1): float(m.group(2)) for m in re.finditer(r"^(\w+)\tn \d+\tmedian_L ([-\d.]+)", ws, re.M)}
+cls_b = {m.group(1): [float(m.group(i)) for i in (2, 3, 4)] for m in re.finditer(r"^(\w+)\t.*slope ([-\d.]+) \[([-\d.]+), ([-\d.]+)\]", ws, re.M)}
+pall = re.search(r"^ALL\tn \d+\town_match \d+ \(([\d.]+)%\)\tchance ([\d.]+)%\tP \S+\tmedian_L ([-\d.]+)", text("primary_summary.txt"), re.M).groups()
+own_pct, chance_pct, epi_L = (float(x) for x in pall)
+nuc = {m.group(1): float(m.group(2)) for m in re.finditer(r"^N1 (\w+)\tnucleus.*?contrast ([-\d.]+)\t", txt, re.M)}
+shrink = float(re.search(r"^M1 LN_metastasis vs primary: .*\(shrink (\d+)%\)", text("meta_summary.txt"), re.M).group(1))
+c1 = re.search(r"^C1 lanes (\d+)\town-match \d+ \((\d+)%\)\tmedian log2 ratio ([-\d.]+)", text("cite_summary.txt"), re.M).groups()
+sclc_L = [float(x) for x in re.findall(r"^patient P\d\t.*L_tumour ([-\d.]+)", text("sclc_summary.txt"), re.M)]
+r1 = re.search(r"myeloma n \d+ median ([\d.]+);.*carcinoma n \d+ median ([\d.]+)", text("cellline_summary.txt")).groups()
+ig_pct = float(re.search(r"^CCLE_TMT: RNA-SD-matched genes .*Ig percentile ([\d.]+)", text("rna_protein_reference.txt"), re.M).group(1))
+h_med = float(re.search(r"median human Ig CPM in human tumour cells, all eligible ([\d.]+)", xsum).group(1))
+asum = text("atac_summary.txt")
+blocks = re.split(r"^== ", asum, flags=re.M)
+atac_lr = {b.split()[0]: [float(x) for x in re.findall(r"^CRC\S+: .*log2 epi/T ([-\d.]+)", b, re.M)] for b in blocks[1:]}
+INF = 1e9
+# (group, label, observed values, ambient interval, intrinsic interval or None, axis range, log axis, value text)
+SC = [
+    ("Droplet atlases", "<i>L</i>, epithelial cells", [epi_L], (-1, 1), (2, INF), (-3, 4), False, T.m(epi_L)),
+    ("", "<i>L</i>, five non-B classes", list(cls_L.values()), (-1, 1), (2, INF), (-3, 4), False, f"{T.m(min(cls_L.values()))} to {T.m(max(cls_L.values()))}"),
+    ("", "Load slope, five classes", [v[0] for v in cls_b.values()], (0.5, 1.5), None, (0, 1.6), False,
+     f"{min(v[0] for v in cls_b.values()):.2f} to {max(v[0] for v in cls_b.values()):.2f}"),
+    ("", "Repertoire own-match (%)", [own_pct], (70, 100), (0, 2 * chance_pct), (0, 100), False, f"{own_pct:.1f}"),
+    ("", "Nucleus minus cell, log<sub>2</sub>", list(nuc.values()), (1, INF), None, (-1, 3), False, f"{min(nuc.values()):.2f} to {max(nuc.values()):.2f}"),
+    ("LuCA", "Ig-high fraction vs load, <i>ρ</i>", [float(lsum[1])], (0.5, 1), None, (-0.2, 1), False, f"{float(lsum[1]):.2f}"),
+    ("", "Malignant vs T/NK Ig-high, log<sub>2</sub>", [float(lsum[3])], (-1, 1), None, (-3, 3), False, T.m(float(lsum[3]))),
+    ("", "Lymph node effect explained (%)", [shrink], (50, 100), None, (0, 100), False, f"{shrink:.0f}"),
+    ("Pooled runs and SCLC", "Blood vs tumour T/NK Ig, log<sub>2</sub>", [float(c1[2])], (-1, 1), None, (-3, 3), False, T.m(float(c1[2]))),
+    ("", "Blood T/NK repertoire own-match (%)", [float(c1[1])], (80, 100), None, (0, 100), False, f"{c1[1]}"),
+    ("", "<i>L</i>, SCLC tumour cells", sclc_L, (-1, 1), (2, INF), (-3, 4), False, f"{T.m(min(sclc_L))} to {T.m(max(sclc_L))}"),
+    ("Without plasma-cell RNA", "Carcinoma line Ig RNA (% of myeloma)", [100 * float(r1[1]) / float(r1[0])], (0, 1), None, (-3, 2.3), True,
+     f"{100 * float(r1[1]) / float(r1[0]):.3f}"),
+    ("", "Ig RNA-protein <i>ρ</i>, percentile", [ig_pct], (0, 5), None, (0, 100), False, f"{ig_pct:.0f}"),
+    ("", "Xenograft human Ig CPM", [h_med], (0, 29), (147, INF), (-2, 3.3), True, f"{h_med:.2f}"),
+    ("", "<i>IGH</i> J-Cμ, epithelial vs T/NK, log<sub>2</sub>", atac_lr["IGH-JCmu"], (-INF, 0.5), (1, INF), (-4, 4), False,
+     f"{T.m(min(atac_lr['IGH-JCmu']))} to {T.m(max(atac_lr['IGH-JCmu']))}"),
+    ("", "<i>IGK</i> J-C, epithelial vs T/NK, log<sub>2</sub>", atac_lr["IGK-JC"], (-INF, 0.5), (1, INF), (-4, 4), False,
+     f"{T.m(min(atac_lr['IGK-JC']))} to {T.m(max(atac_lr['IGK-JC']))}"),
+]
+nr = len(SC)
+fig = T.new(nr, 1, T.FULL_MM, 8 * nr + 24, margin=(62, 22, 14, 6), vertical_spacing=0.022)
+AMB, INT = T.rgba(COL["epi"], 0.3), T.rgba(COL["tnk"], 0.3)
+for i, (grp, lab, vals, amb, intr, rng, lg, vt) in enumerate(SC, start=1):
+    tf = (lambda v: math.log10(v)) if lg else (lambda v: v)
+    lo, hi = rng
+    for band, colr in ((amb, AMB), (intr, INT)):
+        if band:
+            x0 = lo if band[0] <= -INF / 2 or (lg and band[0] <= 0) else max(lo, tf(band[0]))
+            x1 = hi if band[1] >= INF / 2 else min(hi, tf(band[1]))
+            fig.add_shape(type="rect", x0=x0, x1=x1, y0=0, y1=1, xref="x" if i == 1 else f"x{i}", yref=("y" if i == 1 else f"y{i}") + " domain",
+                          fillcolor=colr, line_width=0, layer="below")
+    fig.add_trace(go.Scatter(x=[tf(v) for v in vals], y=[0.5] * len(vals), mode="markers",
+                             marker=dict(size=6, color=T.INK, line=dict(color="white", width=0.6)), showlegend=False), i, 1)
+    ticks = dict(tickvals=[-3, -2, -1, 0, 1, 2], ticktext=["0.001", "0.01", "0.1", "1", "10", "100"]) if lg else {}
+    fig.update_xaxes(range=[lo, hi], showline=True, ticklen=2, tickfont=dict(size=T.pt(5.5)), **ticks, row=i, col=1)
+    fig.update_yaxes(range=[0, 1], visible=False, row=i, col=1)
+    xd, yd = T.domain(fig, i, 1)
+    fig.add_annotation(text=lab, xref="paper", yref="paper", x=xd[0] - 0.01, y=(yd[0] + yd[1]) / 2, xanchor="right", yanchor="middle",
+                       showarrow=False, font=dict(size=T.SIZE_TICK))
+    fig.add_annotation(text=vt, xref="paper", yref="paper", x=xd[1] + 0.01, y=(yd[0] + yd[1]) / 2, xanchor="left", yanchor="middle",
+                       showarrow=False, font=dict(size=T.SIZE_TICK))
+    if grp:
+        W = fig.layout.width - fig.layout.margin.l - fig.layout.margin.r
+        fig.add_annotation(text=f"<b>{grp}</b>", xref="paper", yref="paper", x=-T.mm(60) / W, y=yd[1], xanchor="left", yanchor="bottom",
+                           yshift=1, showarrow=False, font=dict(size=T.SIZE_TICK))
+fig.add_annotation(text=f"<span style='color:{T.rgba(COL['epi'], 0.6)}'>■</span> range predicted by ambient plasma-cell RNA   "
+                        f"<span style='color:{T.rgba(COL['tnk'], 0.6)}'>■</span> range predicted by intrinsic Ig   ● observed",
+                   xref="paper", yref="paper", x=0.5, y=1, yshift=T.mm(6), xanchor="center", yanchor="bottom", showarrow=False, font=dict(size=T.SIZE_TICK))
+T.save(fig, OUT, "fig8_scorecard")
+
+# ---------------- Figure S2: Ig observed against Ig expected from plasma-marker transcripts ----------------
+fig = T.new(1, 5, T.FULL_MM, 50, margin=(14, 3, 8, 12), horizontal_spacing=0.035, shared_yaxes=True)
+for i, (k, lab) in enumerate(CLS, start=1):
+    sub = [r for r in w if r["class"] == k and num(r["L"]) is not None]
+    obs = [float(r["ig_umi"]) + 0.5 for r in sub]
+    exp_ = [o / 2 ** float(r["L"]) for o, r in zip(obs, sub)]
+    fig.add_trace(go.Scatter(x=[math.log10(v) for v in exp_], y=[math.log10(v) for v in obs], mode="markers",
+                             marker=dict(size=2.2, color=T.rgba(CLASS_COL[k], 0.35), line_width=0), showlegend=False), 1, i)
+    for d, dash in ((0, "solid"), (1, "dot"), (-1, "dot"), (2, "dash")):
+        fig.add_trace(go.Scatter(x=[-0.5, 6.5], y=[-0.5 + d * math.log10(2), 6.5 + d * math.log10(2)], mode="lines",
+                                 line=dict(color=COL["tnk"] if d == 2 else T.INK, width=T.LINE, dash=dash), showlegend=False), 1, i)
+    T.title(fig, 1, i, f"{lab} (<i>n</i> = {len(sub):,})")
+    fig.update_xaxes(range=[-0.5, 6.2], tickvals=[0, 2, 4, 6], ticktext=["1", "10<sup>2</sup>", "10<sup>4</sup>", "10<sup>6</sup>"], row=1, col=i)
+    fig.update_yaxes(range=[-0.5, 6.2], tickvals=[0, 2, 4, 6], ticktext=["1", "10<sup>2</sup>", "10<sup>4</sup>", "10<sup>6</sup>"], row=1, col=i)
+fig.update_yaxes(title_text="Ig UMIs observed", row=1, col=1)
+fig.add_annotation(text="Ig UMIs expected from plasma-marker UMIs at the plasma-cell ratio of the sample", xref="paper", yref="paper", x=0.5, y=0,
+                   yshift=-T.mm(8), xanchor="center", yanchor="top", showarrow=False, font=dict(size=T.SIZE_TITLE))
+T.note(fig, 1, 5, f"— <i>L</i> = 0<br>··· <i>L</i> = ±1<br><span style='color:{COL['tnk']}'>- -</span> <i>L</i> = 2", x=0.97, y=0.03, xanchor="right", yanchor="bottom")
+T.save(fig, OUT, "figS2_dilution")
+
+# ---------------- Figure S3: accessibility tracks over the Ig J-C elements ----------------
+tr = rows("atac_tracks.tsv")
+gn = rows("atac_track_genes.tsv")
+tot = {}
+for r in ag:
+    if r["element"] == "IGH-JCmu":
+        tot[r["group"]] = tot.get(r["group"], 0) + float(r["fragments"])
+EL = [("IGH-JCmu", "<i>IGH</i>"), ("IGK-JC", "<i>IGK</i>"), ("IGL-JC", "<i>IGL</i>")]
+GT = [("B_lineage", "B lineage", COL["plasma"]), ("T_NK", "T and NK", COL["tnk"]), ("epithelial", "Tumour epithelial", COL["epi"])]
+fig = T.new(4, 3, T.FULL_MM, 100, margin=(20, 3, 8, 12), horizontal_spacing=0.06, vertical_spacing=0.035, row_heights=[0.27, 0.27, 0.27, 0.19])
+el_win = {m.group(1): (int(m.group(3)), int(m.group(4))) for m in re.finditer(r"^element (\S+) (chr\w+):(\d+)-(\d+)", asum, re.M)}
+for c, (el, ename) in enumerate(EL, start=1):
+    cov = {}
+    for r in tr:
+        if r["element"] == el and r["sample"].startswith("CRC"):
+            k = (r["group"], int(r["bin_start"]))
+            cov[k] = cov.get(k, 0) + float(r["fragments"])
+    starts = sorted({b for _, b in cov})
+    ymax = 0
+    for j, (g, glab, colr) in enumerate(GT, start=1):
+        y = [1e6 * cov[(g, b)] / tot[g] for b in starts]
+        ymax = max(ymax, max(y))
+        fig.add_trace(go.Scatter(x=[b / 1e6 for b in starts], y=y, mode="lines", line=dict(color=colr, width=T.pt(0.6), shape="hvh"),
+                                 fill="tozeroy", fillcolor=T.rgba(colr, 0.45), showlegend=False), j, c)
+        if c == 1:
+            fig.update_yaxes(title_text=glab, title_font=dict(size=T.SIZE_TICK), row=j, col=c)
+    for j in range(1, 4):
+        fig.update_yaxes(range=[0, ymax * 1.08], nticks=3, row=j, col=c)
+        fig.update_xaxes(showticklabels=False, row=j, col=c)
+        fig.add_vrect(x0=el_win[el][0] / 1e6, x1=el_win[el][1] / 1e6, fillcolor=COL["band"], opacity=1, line_width=0, layer="below", row=j, col=c)
+    gs = [r for r in gn if r["element"] == el and (r["gene"].startswith("IG") or r["gene"] == "JCHAIN")]
+    for k, r in enumerate(gs):
+        a, b = int(r["start"]) / 1e6, int(r["end"]) / 1e6
+        fig.add_shape(type="rect", x0=a, x1=b, y0=0.35, y1=0.65, xref=f"x{9 + c}", yref=f"y{9 + c}", fillcolor=T.INK, line_width=0)
+    for r in [r for r in gs if r["gene"] in ("IGHM", "IGHD", "IGKC", "IGLC1", "IGLC7")]:
+        fig.add_annotation(x=(int(r["start"]) + int(r["end"])) / 2e6, y=0.7, xref=f"x{9 + c}", yref=f"y{9 + c}", text=f"<i>{r['gene']}</i>",
+                           showarrow=False, yanchor="bottom", font=dict(size=T.pt(5.5)))
+    fig.update_yaxes(range=[0, 1.6], visible=False, row=4, col=c)
+    lo_, hi_ = min(starts) / 1e6, max(starts) / 1e6
+    fig.update_xaxes(range=[lo_, hi_], nticks=4, tickformat=".2f", title_text=f"{ename} region, chr{asum.split(el)[1].split()[0].split(':')[0][3:]} (Mb)",
+                     row=4, col=c)
+    T.title(fig, 1, c, f"{ename} J-C{'μ' if el == 'IGH-JCmu' else ''} element")
+fig.add_annotation(text="Fragments per million fragments of the group, four colorectal cancers", xref="paper", yref="paper", x=0, y=0.5,
+                   xshift=-T.mm(16), textangle=-90, showarrow=False, font=dict(size=T.SIZE_TITLE))
+T.save(fig, OUT, "figS3_tracks")
+
 print("figures written")
