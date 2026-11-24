@@ -31,7 +31,9 @@ analysis; the git history records the order.
 | GSE154826 (Leader et al. 2021, Cancer Cell), 20 hashtag-pooled CITE-seq lanes | lane-shared ambient pool, protein tests | open (NCBI GEO) |
 | Cell Model Passports RNA-seq (2022-06-24), ProCan-DepMapSanger proteomics (Goncalves et al. 2022), CCLE proteomics (Nusinow et al. 2020) | cancer cell lines without plasma cells | open |
 | ENCODE DNase-seq of cell lines (207 experiments, `config/encode_dnase_peaks.tsv`) | Ig locus accessibility | open |
-| Ensembl 110 GTF | gene panel and query regions for the SCLC libraries | open |
+| GSE315628, GSE164715, GSE303201, GSE222791, GSE235216, GSE254890, GSE314386 (`config/pdx_samples.tsv`) | xenografts on a combined human and mouse reference | open (NCBI GEO) |
+| GSE201349 (Becker et al. 2022) scATAC fragments, published cell labels (scCRC_continuum) | Ig locus accessibility in colorectal cancer | open (NCBI GEO, Google Drive, md5 checked) |
+| Ensembl 110 GTF | gene panel and query regions for the SCLC libraries, Ig J-C elements | open |
 
 Datasets were selected by `scripts/select_datasets.py` (>= 50 primary plasma cells and >= 500 primary
 epithelial cells per dataset); the committed `config/datasets.tsv` is its output.
@@ -61,6 +63,8 @@ bash workflow/05_checks.sh       # Amendment 5: positive control, suspension typ
 bash workflow/06_cite.sh         # Amendment 6: GSE154826 CITE-seq lanes -> citefit (2.3 GB transferred)
 bash workflow/07_celllines.sh    # Amendments 7-8: cell-line RNA-seq and proteomics -> cellfit, cellref (1.2 GB transferred)
 bash workflow/08_chromatin.sh    # Amendment 9: ENCODE DNase-seq peaks at the Ig loci -> chromfit (0.4 GB transferred)
+bash workflow/09_xeno_atac.sh    # Amendment 10: xenografts (pdxfit) and colorectal cancer scATAC (atacfit) (about 17 GB transferred)
+bash workflow/10_figures.sh      # article figures from the result tables (python3 + plotly + kaleido, rsvg-convert)
 ```
 
 Optional: `python scripts/select_datasets.py config/datasets_rebuilt.tsv` rebuilds the dataset list from the
@@ -75,6 +79,12 @@ Census release.
 | 3 | `luca_amendment2/luca_summary.txt`, `luca_samples.tsv` | Amendment 2 |
 | 3 | `luca_amendment3/meta_summary.txt`, `meta_samples.tsv` | Amendment 3 |
 | 4 | `sclc/sclc_summary.txt`, `sclc/sclc_libraries.tsv` (per-barcode tables in `$ROOT/sclc/out`) | Amendment 4 |
+| 5 | `amendment5/amendment5_atlas.txt`, `p1_samples.tsv`, `n1_sample_class.tsv`, `doublet_summary.txt`, `doublet_samples.tsv`, `sclc_plasma_definition.txt`, `sclc_noDERL3/` | Amendment 5 |
+| 6 | `cite/cite_summary.txt`, `cite/cite_lanes.tsv` | Amendment 6 |
+| 7 | `cell_lines/cellline_summary.txt`, `cellline_lines.tsv`, `rna_protein_reference.txt`, `rna_protein_genes.tsv` | Amendments 7 and 8 |
+| 8 | `chromatin/chromatin_summary.txt`, `chromatin_lines.tsv`, `chromatin_experiments.tsv` | Amendment 9 |
+| 9 | `xeno/pdx_summary.txt`, `xeno/pdx_samples.tsv`, `atac/atac_summary.txt`, `atac/atac_groups.tsv` | Amendment 10 |
+| 10 | `$ROOT/figures/fig1_design` to `fig7_xeno_atac`, `figS1_procan` (PNG and PDF) | article figures |
 
 The summaries produced for the study are in `results/`.
 
@@ -96,6 +106,8 @@ The summaries produced for the study are in `results/`.
 | `cellfit` | Cell Model Passports RNA-seq, ProCan and CCLE TMT protein tables | Amendment 7: Ig constant RNA and protein in carcinoma vs myeloma lines |
 | `cellref` | same tables as `cellfit` | Amendment 8: genome-wide reference for the RNA-protein correlation |
 | `chromfit` | ENCODE DNase-seq narrowPeak files, Ensembl GTF | Amendment 9: accessibility of Ig J-C elements in B-cell vs carcinoma lines |
+| `pdxfit` | 10x matrices of xenografts (combined human and mouse reference) | Amendment 10 X: species of Ig in human tumour cells, mapping control in hosts without B cells |
+| `atacfit` | scATAC fragment files, published cell labels, Ensembl GTF | Amendment 10 A: enrichment of fragments in Ig J-C elements per cell group vs random windows |
 | `sclcfit` | `samig` outputs | Amendment 4: L, repertoire and soup fingerprints, fibroblast/endothelial Ig, ASCL1 contrast vs T/NK reference |
 
 Shared code: `src/fastcsr.rs` (parallel h5ad CSR reader), `src/lib.rs` (cell-class and tissue mapping, pooling).

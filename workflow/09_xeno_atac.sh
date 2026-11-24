@@ -1,8 +1,7 @@
 #!/bin/bash
 # Step 9: Amendment 10. X: xenograft scRNA-seq on a combined human and mouse reference (about 4 GB) -> pdxfit.
 # A: colorectal cancer scATAC fragments of Becker et al. 2022 (GSE201349, about 13 GB) with the published cell
-# labels (immune_celltypes_atac.tsv and epithelial_celltypes_atac.tsv of the scCRC_continuum repository, placed in
-# $ROOT/atac/) -> atacfit.
+# labels (immune and epithelial ATAC cell-type tables linked from github.com/winstonbecker/scCRC_continuum) -> atacfit.
 set -o pipefail
 source "$(dirname "$0")/config.sh"
 GTF=${GTF:-$ROOT/Homo_sapiens.GRCh38.110.gtf.gz}
@@ -23,6 +22,13 @@ done
 nice -n $NICE $BIN/pdxfit $REPO/config/pdx_samples.tsv $X $ROOT/results/xeno
 # A
 A=$ROOT/atac; mkdir -p $A/frag
+GD=https://drive.usercontent.google.com/download
+for x in immune_celltypes_atac.tsv:17a9JlMDXzfB0_uzQRWd316GuH-ED6lwq:c24b86ba794f0b95705337b272dd5277 \
+         epithelial_celltypes_atac.tsv:1Jc6K84-rQARHeZnjnCy1VzmlFVTUZQbV:80ebc08485c56f50d95108567f1da4ca; do
+  IFS=: read f id md <<< "$x"
+  [ "$(md5sum < $A/$f 2>/dev/null | cut -d' ' -f1)" = "$md" ] || curl -sfL -o $A/$f "$GD?id=$id&export=download&confirm=t"
+  [ "$(md5sum < $A/$f | cut -d' ' -f1)" = "$md" ] || { echo "label file $f does not match the published version"; exit 1; }
+done
 B=https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6058nnn
 ARGS=()
 for x in GSM6058842:CRC-1-8810-D:20200917 GSM6058843:CRC-2-15564-D:20200917 GSM6058844:CRC-3-11773-D:20200917 \

@@ -1,0 +1,22 @@
+#!/bin/bash
+# Step 10: figures of the article from the result tables of steps 2-9 (python3 with plotly and kaleido; rsvg-convert
+# for the schematic). Collects the tables into $ROOT/figdata and writes PNG and PDF files to $ROOT/figures.
+set -eo pipefail
+source "$(dirname "$0")/config.sh"
+R=$ROOT/results; F=$ROOT/figdata; O=$ROOT/figures; mkdir -p $F $O
+cp $R/primary/samples.tsv $F/primary_samples.tsv
+cp $R/widened/sample_class.tsv $F/widened_sample_class.tsv
+cp $R/luca_amendment2/luca_samples.tsv $F/luca_samples.tsv
+cp $R/widened/summary_widened.txt $F/widened_summary.txt
+cp $R/amendment5/amendment5_atlas.txt $R/amendment5/n1_sample_class.tsv $R/amendment5/doublet_samples.tsv $R/amendment5/p1_samples.tsv $F/
+cp $R/sclc/sclc_libraries.tsv $F/sclc_libraries.tsv
+cp $R/amendment5/sclc_noDERL3/sclc_libraries.tsv $F/sclc_noDERL3_libraries.tsv
+cp $R/cite/cite_lanes.tsv $F/amendment6_cite_lanes.tsv
+cp $R/cell_lines/cellline_lines.tsv $F/amendment7_cell_lines.tsv
+cp $R/cell_lines/rna_protein_genes.tsv $F/rna_protein_genes.tsv
+cp $R/chromatin/chromatin_summary.txt $F/chromatin_summary.txt
+cp $R/xeno/pdx_samples.tsv $F/xeno_samples.tsv
+cp $R/atac/atac_groups.tsv $F/atac_groups.tsv
+FIGDATA=$F FIGOUT=$O python3 $REPO/figures/make_figures.py
+rsvg-convert -z 3 $REPO/figures/fig1_design.svg -o $O/fig1_design.png
+rsvg-convert -f pdf $REPO/figures/fig1_design.svg -o $O/fig1_design.pdf
