@@ -1,0 +1,75 @@
+dataset_id	dataset_title	assays	suspension	samples	evaluable_samples	cells	cells_in_evaluable_samples	malignant	plasma	B	epithelial	T_NK	myeloid	fibroblast	endothelial	other
+fbdd8c17-b34a-4cbc-abc4-1aeaa294a538	Breast cancer 4 patients archival FFPE samples profiling with Chromium FLEX	10x gene expression flex	cell	6	3	10689	8405	4691	832	0	4691	1415	685	1512	582	972
+68b6114f-e990-4033-bfb3-c35536633aaa	Stromal cell diversity associated with immune evasion in human triple‐negative breast cancer	10x 3' v2	cell	5	4	24271	18976	0	1955	1245	5198	8753	4606	1409	610	495
+8e47ed12-c658-4252-b126-381df8d52a3d	Paediatric Human Gut (4-14y)	10x 3' v2	cell	15	14	22502	21359	0	2338	3969	6117	2742	903	2565	930	2938
+4dd00779-7f73-4f50-89bb-e2d3c6b71b18	Intra- and Inter-cellular Rewiring of the Human Colon during Ulcerative Colitis	10x 3' v1,10x 3' v2	cell	12	1	34772	761	0	80	200	16586	559	46	2	0	17299
+6ceeaa86-9ceb-4582-b390-6d4dd6ff0572	3-prime FGID data	10x 3' v2	cell	13	9	89849	70341	0	10627	26615	10374	9760	5252	3685	1782	21754
+d7dcfd8f-2ee7-4385-b9ac-e074c23ed190	Fetal kidney dataset: full	10x 3' v2	cell	6	2	27197	11616	0	88	385	3477	4022	4664	1110	1221	12230
+1e5bd3b8-6a0e-4959-8d69-cafed30fe814	immune cells	10x 3' v3	cell	6	6	35699	35699	0	1301	2128	680	19157	12433	0	0	0
+2672b679-8048-4f5e-9786-f1b196ccfd08	Lung Parenchyma	10x 3' v2	cell	19	6	57019	22844	0	333	1551	5906	26994	13500	4623	3031	1081
+644a578d-ffdc-446b-9679-e7ab4c919c13	Spleen	10x 3' v2	cell	19	7	94256	52298	0	6295	35236	1620	38611	6613	0	0	5881
+df1edb87-e512-43ae-b5f4-cb179cfc2bb4	scRNA-seq for GZMK+CD8+ T cells Target A Specific Acinar Cell Type in Sjögren’s Disease	10x 3' v2,10x 3' v3	cell	25	18	94227	81530	0	10891	1117	6926	8311	1695	11625	5750	47912
+d8da613f-e681-4c69-b463-e94f5e66847f	A molecular single-cell lung atlas of lethal COVID-19	10x 3' v3	nucleus	27	13	116313	65814	0	5391	3077	44601	18189	17996	16205	5386	5468
+1e4214ce-7347-4ec7-97b3-fcf7c1938e8b	Lung cancer 4 patients archival FFPE samples profiling with Chromium FLEX	10x gene expression flex	cell	4	4	35954	35954	2928	9115	0	3576	11837	6471	2445	654	1856
+8c42cfd0-0b0a-46d5-910c-fc833d83c45e	Krasnow Lab Human Lung Cell Atlas, 10X	10x 3' v2	cell	7	4	65662	50742	0	324	1656	22574	12529	6382	1986	16631	3580
+a77176ec-96c8-4448-a3e7-b56940bdfab6	Diffuse large B cell lymphoma (DLBCL) 6 patients archival FFPE samples profiling with Chromium FLEX	10x gene expression flex	cell	6	5	39713	38228	24760	1184	0	24881	4070	3366	2954	345	2913
+e3ed2ba4-edf5-40ac-8750-8a417ad1eefe	CRLM-NMP-ATLAS	BD Rhapsody Whole Transcriptome Analysis	cell	6	5	75104	69713	4051	600	1440	4784	37794	18018	321	1025	11122
+9fcb0b73-c734-40a5-be9c-ace7eea401c9	An Integrated Single Cell Meta-atlas of Human Periodontitis	10x 3' v2,10x 3' v3	cell	34	26	105918	96010	0	12940	3248	9699	24275	6153	17533	24778	7292
+881e0e6b-a185-45f1-9b56-81606e91e7ff	Single-cell atlas of 24 hormone therapy naive localised prostate cancers	10x 3' v3	cell	24	1	68322	9009	0	122	706	20978	19190	2679	2552	14177	7918
+99950e99-2758-41d2-b2c9-643edcdf6d82	Single cell RNA sequencing of follicular lymphoma	10x 5' v1	cell	23	7	137147	52926	89203	921	10049	89203	30088	1264	0	0	5622
+a37f857c-779f-464e-9310-3db43a1811e7	TI immune	10x 3' v2,10x 3' v3	cell	42	3	201072	43734	0	53314	14979	5663	85258	34849	0	0	7009
+9fddb063-056d-4202-8b8a-4b0ee531d3ce	A single-cell and spatially-resolved atlas of human breast cancers	10x 3' v2,10x 3' v3,10x 5' v1	cell	26	11	100064	51668	0	3524	3206	28844	35214	9675	6573	7605	5423
+8fbed309-d3d4-441b-b3ff-e2dcbcec2d35	Anomalous Epithelial Variations and Ectopic Inflammatory Response in Chronic Obstructive Pulmonary Disease	10x 3' v3	cell	16	8	57918	37940	0	388	1241	4648	26337	11043	3022	9584	1655
+3dc61ca1-ce40-46b6-8337-f27260fd9a03	All cells	10x 5' v1	cell	30	2	71752	4818	0	125	2805	9961	5117	6566	31089	3832	12257
+b6b5ea88-e092-46e4-b9c5-e93b52d5c195	Single cell RNA sequencing of oropharyngeal squamous cell carcinoma	10x 3' v3	cell	21	18	82844	75554	0	7376	14675	21297	25349	6901	3438	2015	1793
+e7c5ba7e-4be0-4696-af50-a07d0dc7aac5	BCC and Normal - scRNA-seq data	10x 3' v1,10x 3' v3	cell	28	13	138156	96885	0	2703	0	9102	62939	19919	18047	4835	20611
+e84f2780-51e8-4cfa-8aa0-13bbfef677c7	All cells from human liver dataset	10x 3' v2,10x 3' v3	cell,nucleus	38	1	167598	500	0	4970	2350	11653	100816	43313	1273	2834	389
+f0f0d7c4-3bec-428e-9539-c99d36548d96	Human healthy adult skin scRNA-seq data	10x 3' v2	cell	40	0	195739	0	0	71	0	53844	36336	29788	17456	30709	27535
+30c2a6fd-d547-460f-a5e7-44c62a2af7ad	Human PBMC Glaucoma Atlas	10x 5' v2	cell	8	2	207952	59314	0	1545	24437	653	132273	46937	0	0	2107
+02792605-4760-4023-82ad-40fc4458a5db	All cells types from scRNA-seq of human primary sclerosing cholangitis patients and healthy controls	10x 5' v2	cell	10	8	65396	63734	0	787	4157	4731	25591	13326	1205	4763	10836
+b61a921b-7fa3-4b42-b455-aaaf32447920	A Unique Cellular Organization of Human Distal Airways and Its Disarray in Chronic Obstructive Pulmonary Disease	10x 3' v2,10x 3' v3	cell	30	7	115788	36345	0	602	4601	13323	25938	17631	7794	14733	31166
+574e9f9e-f8b4-41ef-bf19-89a9964fd9c7	Single cell analysis of mouse and human prostate reveals novel fibroblasts with specialized distribution and microenvironment interactions - All Human Cells	10x 3' v2,10x 3' v3	cell	19	1	83451	5995	0	70	2699	38472	6524	7390	5380	11545	11371
+2adb1f8a-a6b1-4909-8ee8-484814e2d4bf	Construction of a human cell landscape at single-cell level	microwell-seq	cell	106	25	599926	149891	0	27737	7036	162972	29205	87513	91356	33863	160244
+576f193c-75d0-4a11-bd25-8676587e6dc2	Combined samples	10x 3' transcription profiling,10x 3' v2,10x 3' v3	cell	52	0	147137	0	0	666	5761	64302	53115	15264	4904	3078	47
+1873a18a-66fd-4a4d-8277-a872c93f5b59	All cells types from snRNA-seq of human primary sclerosing cholangitis patients and healthy controls	10x 3' v3	nucleus	9	4	79265	47196	0	338	0	56103	2457	1909	492	5086	12880
+6c87755e-a671-41a8-9c7e-4e43b850a57b	Fresh samples (single cell)	10x 3' v2,10x 3' v3	cell	30	5	157531	37608	85033	2945	1988	86628	29493	22088	7777	5617	995
+5af90777-6760-4003-9dba-8f945fec6fdf	Single-cell transcriptomic datasets of Renal cell carcinoma patients	10x 5' transcription profiling	cell	74	1	270855	4780	0	2310	7488	8571	175591	49674	3476	4397	19348
+0436a180-cb44-47ba-8ffa-807b7a468469	Fallopian tube samples from pre- and post-menopausal humans	10x 3' v3	cell	20	6	85107	33084	0	1164	0	10531	791	5622	33815	3905	29279
+84cfa5aa-a0d1-415e-ac47-eb66c9cf8170	Healthy and IFALD pediatric and adult human liver tissue	10x 3' v2,10x 3' v3,10x 5' v2	cell	15	11	72710	57084	0	1211	4060	6321	18761	7082	0	16887	18388
+dea717d4-7bc0-4e46-950f-fd7e1cc8df7d	Single-cell RNA-seq of the Adult Human Kidney (Version 1.5)	10x 3' v3	cell	81	21	225177	87031	0	1427	3261	119209	19928	10128	0	16906	54318
+1d89d081-f43d-401a-be76-bd6ef9259f4e	Liver	CEL-seq2	cell	9	4	10352	6496	0	189	6	3898	3197	1105	0	1940	17
+d68a8b48-abf0-4bd5-8834-155d34ec448a	Bronchopulmonary dysplasia	10x 3' v3	nucleus	39	17	255204	113784	0	1299	2030	175397	8157	14458	4190	3528	46145
+093d3bfe-6f0f-4ac0-a7a1-829f94d0a49f	All cells and nuclei	10x 3' v2,10x 3' v3,10x 5' transcription profiling	cell,nucleus	115	35	193108	103198	0	3262	4540	54509	40839	21503	9212	24740	34503
+29244e1d-02e6-4133-b411-516ef7474638	thymus scRNA-seq atlas	10x 3' v2,10x 3' v3,10x 5' v1,10x 5' v2	cell	14	2	280479	55829	0	196	1359	23166	185972	980	15126	26006	27674
+7b55fe5c-d5c8-48e0-a1a3-54c5b9074f3f	All annotated cells from infection 3	10x 3' v2,10x 3' v3	cell	2	2	125530	125530	0	300	458	36360	21374	30347	6976	17626	12089
+7bb64315-9e5a-41b9-9235-59acf9642a3e	UMAP of Cancer Data integration	10x 3' v2,10x 3' v3,10x 5' v1	cell	116	17	279586	34224	0	6020	873	41953	15600	2026	5754	3949	203411
+b617ee1b-f8c8-4de9-b82b-e803ab93550d	A multi-tissue single-cell tumor microenvironment atlas	10x 3' v1,10x 3' v2,10x 3' v3,10x 5' v2,Smart-seq2,inDrop	cell	118	10	279221	94161	44958	916	14757	87138	96962	414	34165	9960	34909
+cda2c8cd-be1c-42e5-b2cd-162caa1c4ce7	Figure 1 - A cell atlas of human thymic development defines T cell repertoire formation	10x 3' v2,10x 3' v3,10x 5' v1	cell	74	5	255901	33289	0	1527	4603	23941	198930	3753	11749	5753	5645
+7f7faf6b-f11d-4f07-bc1c-188a4472748d	All annotated cells from infection 2	10x 3' v3	cell	10	7	134076	85664	0	452	2766	2523	14306	66980	2653	21366	23030
+7c497c66-c2e2-4291-8b96-339e5e65f314	All annotated cells from infection 4	10x 3' v3	cell	11	11	76298	76298	0	435	2665	9798	30511	21877	1713	7786	1513
+5ed90bc0-12f3-4354-b314-0ce0dbb96458	scRNA-seq of human of the human retinal pigment epithelium and the choroid	10x 3' v2,10x 3' v3,10x 5' v2	cell	71	3	173736	15758	0	1742	3029	10289	20980	18561	43929	25444	49762
+0b75c598-0893-4216-afe8-5414cab7739d	Integrated Single-nucleus and Single-cell RNA-seq of the Adult Human Kidney	10x 3' v3	nucleus	7	3	27491	16693	0	174	83	19493	556	615	1010	1716	3844
+a12ccb9b-4fbe-457d-8590-ac78053259ef	Single-nucleus RNA-seq of the Adult Human Kidney (Version 1.5)	10x 3' v3	nucleus	88	21	304989	76513	0	1228	982	188269	4159	4135	21769	23878	60569
+1b9d8702-5af8-4142-85ed-020eb06ec4f6	Global	10x 3' v3,10x 5' v1,10x 5' v2	cell	12	5	329762	220939	0	8693	44808	17238	201171	30970	0	0	26882
+7b20c613-9add-43d1-87e9-defd3d9b9f8c	Integrated cancer cell-specific single-cell RNA-seq datasets of immune checkpoint blockade-treated patients	10x 3' v2,10x 3' v3,10x 5' transcription profiling,Smart-seq2	cell	118	12	343316	87711	87235	3381	17812	87235	131439	33594	36416	12324	21115
+edc8d3fe-153c-4e3d-8be0-2108d30f8d70	Airway	10x 5' v1,10x 5' v2	cell	97	6	236977	31818	0	1068	21859	106203	9997	15429	0	0	82421
+74cff64f-9da9-4b2a-9b3b-8a04a1598040	All donors all cell states (in vivo)	10x 3' v2,10x 3' v3,10x multiome	cell,nucleus	109	0	325665	0	0	255	774	16969	73000	29060	115407	10104	80096
+16023185-de21-4c0d-a9c8-73abdd52d142	All Cells	10x 3' v2,10x 3' v3	cell	62	54	370115	352184	0	40845	25660	46353	78616	37035	4985	7520	129101
+eb499fd8-7000-419f-8854-926b9b61b11f	Human CellCards Multi-Study CellRef 1.0 Atlas	10x 3' v2,10x 3' v3	cell	21	7	122445	36590	0	422	185	94761	1613	1348	564	7788	15764
+f14bc322-1322-4184-8d16-409557525ea5	Single-cell RNA-seq analysis of Interstitial Lung Disease (ILD) subtypes	10x 5' v2	cell	109	23	440854	156135	0	1686	2453	83135	31827	144780	5418	34411	137144
+34f5307e-7b4d-4a48-b68f-2ba844c6414b	Frozen samples (single nucleus)	10x 3' v2,10x 3' v3	nucleus	32	7	394534	105368	201003	1918	3109	267140	30159	28241	23573	28112	12282
+de5416ef-bbfa-41f3-99d4-01a3554173f5	Global Atlas	10x 3' v2,10x 3' v3	cell	67	32	402110	254101	176076	12244	12496	176076	92757	45218	24562	23223	15534
+80a2c5b6-02e7-4fc0-9f12-179f5247c1bc	Total - Cells of the human intestinal tract mapped across space and time	10x 3' v2,10x 5' v2	cell	110	15	275275	35190	0	16318	8335	45908	29670	4298	40320	9623	120803
+842c6f5d-4a94-4eef-8510-8c792d1124bc	scRNA-seq data - all cells	10x 3' v2,10x 3' v3	cell	167	76	714331	393008	0	6457	6201	240804	75564	29977	208390	92633	54305
+c7775e88-49bf-4ba2-a03b-93f00447c958	Single-cell multi-omics analysis of the immune response in COVID-19	10x 3' transcription profiling	cell	143	0	647366	0	2291	16122	62927	2291	378428	132870	0	0	54728
+1a9f3b38-b86d-416d-bbdc-9058ad3ff42d	snRNA-seq of human of the human retinal pigment epithelium and the choroid - fetal data included	10x 3' v3,10x 5' v2	nucleus	83	19	806868	235991	0	2349	7137	213981	33265	52175	241732	113753	142476
+350237e0-9f48-4cbd-9140-3b44495549f3	Fetal lung + Pan-fetal immune	10x 3' v2,10x 5' transcription profiling	cell	240	2	654947	15998	0	1188	6596	807	22651	16572	102	50	606981
+fd072bc3-2dfb-46f8-b4e3-467cb3223182	Full dataset of single-cell RNA-seq profiles from 9 developmental tissues across gestation (4-17 pcw)	10x 3' v2,10x 5' v1	cell	138	1	610392	4740	0	2018	30098	21442	65244	145199	136996	26758	182637
+56c4912d-2bae-4b64-98f2-af8a84389208	Extended GBmap	10x 3' v2,10x 3' v3,10x 5' v1,BD Rhapsody Whole Transcriptome Analysis,CEL-seq2,Drop-seq,STRT-seq,Smart-seq2,microwell-seq	cell	225	4	1092789	48786	390761	1540	2655	390761	105554	318570	0	5411	268298
+b252b015-b488-4d5c-b16e-968c13e48a2c	MSK SPECTRUM – All cells	10x 3' v3	cell	41	39	927205	887495	0	20944	18673	250281	251591	206031	161198	18483	4
+19053a82-9c89-4fb8-bd19-d7b1800b0b7b	Extended+ - 18485 genes	10x 3' v1,10x 3' v2,10x 3' v3,10x 5' transcription profiling,10x 5' v1,10x 5' v2	cell	137	0	594283	0	0	88743	101848	76225	154087	29724	20954	12456	110246
+9dbab10c-118d-496b-966a-67f1763a6b7d	Large-scale single-cell analysis reveals critical immune characteristics of COVID-19 patients	10x 3' v3,10x 5' v2	cell	195	0	1421129	0	0	12671	403481	3288	686934	301160	0	0	13595
+1e6a6ef9-7ec9-4c90-bbfb-2ad3c3165fd1	The single-cell lung cancer atlas (LuCA) -- extended atlas	10x 3' v1,10x 3' v2,10x 3' v3,10x 5' v1,BD Rhapsody Whole Transcriptome Analysis,GEXSCOPE technology,Smart-seq2,inDrop	cell	388	183	923130	644800	81590	36755	60110	208866	391571	180543	9802	31336	4147
+55003f67-c494-46f1-83fb-902745646379	Integrated HBCA	10x 3' transcription profiling,10x 3' v2,10x 3' v3	cell	101	0	551770	0	0	712	1792	284745	13308	4746	90607	87016	68844
+9f222629-9e39-47d0-b83f-e08d610c7479	An integrated cell atlas of the human lung in health and disease (full)	10x 3' v1,10x 3' v2,10x 3' v3,10x 5' transcription profiling,10x 5' v1,10x 5' v2,Drop-seq,Seq-Well	cell,nucleus	618	128	1926653	634232	0	34774	81135	634033	189991	194805	9618	87465	694832
+53d208b0-2cfd-4366-9866-c3c6114081bc	Tabula Sapiens - All Cells	10x 3' v3,10x 5' v2,Smart-seq2,Smart-seq3	cell	658	37	1136218	194884	0	27448	116242	171295	233705	193119	136491	73198	184720

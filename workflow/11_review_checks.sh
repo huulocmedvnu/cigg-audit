@@ -1,5 +1,5 @@
 #!/bin/bash
-# Step 11: Amendment 11 exploratory checks (no verdicts). Uses inputs of steps 1, 3, 6, 7 and 9 only (minutes).
+# Step 11: Amendment 11 exploratory checks (no verdicts) and the numbers of cells analysed (cellcount). Uses inputs of steps 1, 3, 6, 7 and 9 only (minutes).
 set -eo pipefail
 source "$(dirname "$0")/config.sh"
 O=$ROOT/results/amendment11; mkdir -p $O
@@ -15,3 +15,5 @@ for drop in JCHAIN MZB1 DERL3 TNFRSF17; do
   CIGG_PLASMA_GENES=$keep nice -n $NICE $BIN/igamb $ROOT/x $REPO/config/datasets.tsv $O/loo_$drop 2>/dev/null
   { echo "without $drop"; grep -E '^(Epi|Tnk|Fib|Endo|Mye)\s' $O/loo_$drop/summary_widened.txt; } >> $O/plasma_marker_leave_one_out.txt
 done
+nice -n $NICE $BIN/cellcount $ROOT/x $REPO/config/datasets.tsv $ROOT/results $ROOT/luca/luca.obs.tsv.gz \
+  $ROOT/results/cell_counts                                                                                       # cell numbers

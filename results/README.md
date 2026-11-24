@@ -24,6 +24,7 @@ Summaries produced by the workflow for the study (inputs: Census 2025-11-08 data
 | `amendment11_line_ig_genes.txt` | `workflow/11_review_checks.sh` (lineig) | Amendment 11 E3 |
 | `amendment11_cite_soup.txt`, `amendment11_cite_soup_lanes.tsv` | `workflow/11_review_checks.sh` (citesoup) | Amendment 11 E4 |
 | `amendment11_luca_umi.txt` | `workflow/11_review_checks.sh` (lucaumi) | Amendment 11 E5 |
+| `cell_counts_summary.txt`, `cell_counts_datasets.tsv` | `workflow/11_review_checks.sh` (cellcount) | numbers of cells analysed, Additional file 2: Table S3 |
 | `amendment11_marker_loo.txt` | `workflow/11_review_checks.sh` (igamb, one marker left out) | Amendment 11 E6 |
 
 `workflow/verify.sh` compares a new run with these files.

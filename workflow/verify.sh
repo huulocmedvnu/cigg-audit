@@ -37,5 +37,7 @@ amendment11/cite_soup_summary.txt amendment11_cite_soup.txt
 amendment11/cite_soup_lanes.tsv amendment11_cite_soup_lanes.tsv
 amendment11/luca_umi_summary.txt amendment11_luca_umi.txt
 amendment11/plasma_marker_leave_one_out.txt amendment11_marker_loo.txt
+cell_counts/cell_counts_summary.txt cell_counts_summary.txt
+cell_counts/cell_counts_datasets.tsv cell_counts_datasets.tsv
 LIST
 exit $bad

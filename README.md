@@ -84,7 +84,7 @@ the inputs of earlier steps exist. Every step is resumable.
 | 7 | `07_celllines.sh` | `cellfit`, `cellref` | 1.2 GB | 37 s after download | 9 GB |
 | 8 | `08_chromatin.sh` | `chromfit` | 0.4 GB | 22 s after download | 0.1 GB |
 | 9 | `09_xeno_atac.sh` | `pdxfit`, `atacfit` | about 17 GB | 11 min after download | 0.1 GB |
-| 11 | `11_review_checks.sh` | `pdxgenes`, `lineig`, `citesoup`, `lucaumi`, `igamb` | none | 36 s | 6.6 GB |
+| 11 | `11_review_checks.sh` | `pdxgenes`, `lineig`, `citesoup`, `lucaumi`, `igamb`, `cellcount` | none | 36 s | 6.6 GB |
 | 10 | `10_figures.sh` | `figures/make_figures.py` | none | 5 s | 0.1 GB (Python process) |
 
 \*Measured on the reference server with inputs already downloaded (steps 2 to 11) and `RAYON_NUM_THREADS=16`.
@@ -138,6 +138,7 @@ Code style is checked with `cargo fmt --check` and `cargo clippy --release --fea
 | `lineig` | same tables as `cellfit` | Amendment 11 E3: Ig-locus genes and proteins of the lines with the most Ig RNA |
 | `citesoup` | GSE154826 raw feature-barcode matrices | Amendment 11 E4: empty-droplet ambient profile per lane |
 | `lucaumi` | `igcell` outputs of LuCA | Amendment 11 E5: UMI dispersion of malignant and T/NK cells |
+| `cellcount` | step 1 and step 3 tables, result tables of steps 2 to 9 | numbers of samples and cells per atlas dataset and cell class, and per cohort |
 | `sclcfit` | `samig` outputs | Amendment 4: L, repertoire and soup fingerprints, fibroblast/endothelial Ig, ASCL1 contrast vs T/NK reference |
 
 Shared code: `src/fastcsr.rs` (parallel h5ad CSR reader), `src/lib.rs` (cell-class and tissue mapping, pooling).

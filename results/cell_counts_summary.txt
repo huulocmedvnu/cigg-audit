@@ -1,0 +1,12 @@
+atlas: datasets 74, samples 5497, cells 21904157 (malignant 1194580)
+atlas cells by class: plasma 534901, B 1271903, epithelial 5115270, T_NK 5099014, myeloid 2921562, fibroblast 1733005, endothelial 1114452, other 4114050
+atlas cells per dataset: median 162564, range 10352-1926653
+evaluable samples 1069 in 67 datasets, cells 6812793; cells per evaluable sample median 4574, range 131-88057
+evaluable cells by class: plasma 294533, B 304014, epithelial 1696381, T_NK 1672028, myeloid 946979, fibroblast 558430, endothelial 412359, other 928069
+LuCA: cells 1283972 (primary 923130); evaluable samples 101: malignant 33509, T/NK 139740, plasma 23960
+SCLC: libraries 10, classified cells 71228 (b 960, endothelial 904, epithelial 11205, fibroblast 891, myeloid 32043, plasma 2870, tnk 12723, tumour 9632)
+CITE-seq: lanes 20, classified cells 208525 (b 2978, endothelial 2547, epithelial 38624, fibroblast 1411, myeloid 120972, plasma 19815, tnk 22178)
+xenografts: eligible samples 46, human cells 151360, mouse cells 113711
+scATAC: samples 6, labelled cells 47632 (B_lineage 1658, T_NK 2520, epithelial 43454)
+scATAC colorectal tumours: labelled cells 23207 (B_lineage 779, T_NK 2019, epithelial 20409)
+cell lines (proteomic sets): CCLE_TMT 371, ProCan 948
