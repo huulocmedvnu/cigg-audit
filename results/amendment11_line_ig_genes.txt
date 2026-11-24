@@ -1,0 +1,41 @@
+carcinoma lines with RNA-seq 812; the 10 with the highest Ig constant TPM:
+== DMS-79 (SIDM00524, Small Cell Lung Carcinoma) Ig constant 492.9 TPM
+families (TPM): IGLL 0.5, constant 494.6, joining 83.2, variable 12.5
+genes >= 1 TPM: IGHG4 301.1, IGHG1 78.6, IGHM 77.0, IGHJ2P 31.7, IGHJ2 28.6, IGHG2 17.8, IGHG3 17.2, IGHJ3 11.8, IGHJ1P 6.0, IGHJ3P 5.0, IGLVIVOR22-1 3.8, IGHD 1.5
+protein (log2): ProCan IGHD -0.90
+== NCI-H1770 (SIDM00737, Non-Small Cell Lung Carcinoma) Ig constant 407.7 TPM
+families (TPM): IGLL 0.2, constant 443.9, joining 894.9, variable 3.9
+genes >= 1 TPM: IGHJ3 429.9, IGHJ2P 409.0, IGHM 313.4, IGHG1 72.6, IGHD 36.3, IGHJ3P 30.3, IGHJ1P 13.6, IGHG3 11.6, IGHJ2 9.3, IGHG4 7.6, IGHJ1 2.9, IGLV1-51 1.5
+protein (log2): ProCan IGHG1 2.41, ProCan IGHG3 3.80
+== NCI-H2106 (SIDM01668, Non-Small Cell Lung Carcinoma) Ig constant 135.6 TPM
+families (TPM): IGLL 0.7, constant 142.0, joining 178.6, variable 17.0
+genes >= 1 TPM: IGHJ3 65.8, IGHM 60.2, IGHJ2P 55.0, IGHG3 41.1, IGHJ2 35.4, IGHG1 25.1, IGHJ3P 15.4, IGHJ1P 7.0, IGHD 6.2, IGHG4 5.8, IGLV1-51 2.3, IGLV2-23 1.7
+protein: line not in either proteomics set
+== NCI-H660 (SIDM01123, Prostate Carcinoma) Ig constant 87.7 TPM
+families (TPM): IGLL 0.6, constant 89.6, joining 0.0, variable 49.3
+genes >= 1 TPM: IGHG4 71.3, IGKV1OR2-108 9.3, IGHG1 9.1, IGLV1-51 5.3, IGLV7-43 4.8, IGHVIII-38-1 4.0, IGLV7-46 2.6, IGHVII-40-1 2.5, IGLV1-47 2.5, IGHV3-41 2.2, IGHG2 2.1, IGHG3 1.9
+protein: measured, no Ig-locus protein quantified
+== MDA-MB-231 (SIDM00146, Breast Carcinoma) Ig constant 86.1 TPM
+families (TPM): IGLL 0.1, constant 87.0, joining 0.0, variable 232.9
+genes >= 1 TPM: IGLV3-10 150.5, IGLC2 57.5, IGHV3-15 39.4, IGLC3 21.4, IGHV1-14 17.6, IGHVIII-13-1 9.4, IGKC 3.2, IGLV1-44 3.1, IGKV1-5 2.4, IGHA1 2.3, IGKV2D-40 2.2, IGKV1OR-2 1.6
+protein (log2): ProCan IGHG1 2.85, ProCan IGKV4-1 -1.35, TMT IGLL5 -0.91, TMT IGHD -0.29, TMT IGHM -0.14, TMT IGKC -0.92
+== NCI-H1694 (SIDM00741, Small Cell Lung Carcinoma) Ig constant 60.7 TPM
+families (TPM): IGLL 0.5, constant 62.4, joining 70.5, variable 55.1
+genes >= 1 TPM: IGHM 43.6, IGHJ2P 25.3, IGLVIVOR22-1 15.8, IGHJ1P 13.8, IGHJ3P 10.6, IGHJ2 10.2, IGHG3 10.0, IGLV6-57 8.5, IGHJ3 7.7, IGHG1 6.7, IGLV5-52 5.6, IGKV2OR22-4 5.0
+protein: measured, no Ig-locus protein quantified
+== IST-SL2 (SIDM00230, Small Cell Lung Carcinoma) Ig constant 60.3 TPM
+families (TPM): IGLL 0.6, constant 60.3, joining 7.7, variable 84.1
+genes >= 1 TPM: IGKV4-1 42.9, IGHG4 33.3, IGKV5-2 14.7, IGHG1 12.8, IGKV3-11 12.7, IGKC 10.3, IGLVIVOR22-1 8.7, IGKJ5 7.7, IGHG3 3.4, IGHV5-78 2.1, IGLV1-51 1.2
+protein (log2): ProCan IGHG3 2.00
+== HA7-RCC (SIDM00188, Kidney Carcinoma) Ig constant 58.3 TPM
+families (TPM): IGLL 0.3, constant 58.5, joining 10.0, variable 65.0
+genes >= 1 TPM: IGHM 48.7, IGKV1-5 46.9, IGKC 9.1, IGKV2-29 5.9, IGHV3-7 5.2, IGLJCOR18 4.5, IGKJ5 4.1, IGLV1-51 2.0, IGHJ3P 1.4, IGKV1OR2-108 1.4
+protein (log2): ProCan IGKC 4.46, ProCan IGHG1 3.15
+== MDA-MB-468 (SIDM00628, Breast Carcinoma) Ig constant 43.8 TPM
+families (TPM): IGLL 0.7, constant 47.3, joining 3.1, variable 38.4
+genes >= 1 TPM: IGLC2 16.0, IGLV1-44 12.8, IGLC3 9.9, IGHA1 9.7, IGLV3-10 5.6, IGKC 4.3, IGLV2-14 3.7, IGKV2D-40 3.7, IGHD 3.5, IGHM 3.2, IGKV1OR2-108 2.6, IGKV1-5 2.4
+protein (log2): ProCan IGHM 3.34, TMT IGHM -0.28, TMT IGKC -1.16
+== UACC-893 (SIDM01186, Breast Carcinoma) Ig constant 37.6 TPM
+families (TPM): IGLL 0.6, constant 61.0, joining 1.4, variable 4.5
+genes >= 1 TPM: IGHE 22.7, IGHG4 11.6, IGHG3 10.3, IGHA1 8.0, IGHM 3.0, IGHG1 2.6, IGLV1-51 1.7, IGLJCOR18 1.4
+protein: measured, no Ig-locus protein quantified

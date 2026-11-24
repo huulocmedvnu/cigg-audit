@@ -5,11 +5,17 @@ use anyhow::Result;
 use std::io::{BufRead, Write};
 
 const HUMAN_IG: &[&str] = &[
-    "IGHG1", "IGHG2", "IGHG3", "IGHG4", "IGHA1", "IGHA2", "IGHM", "IGKC", "IGLC1", "IGLC2", "IGLC3", "IGLC7",
+    "IGHG1", "IGHG2", "IGHG3", "IGHG4", "IGHA1", "IGHA2", "IGHM", "IGKC", "IGLC1", "IGLC2",
+    "IGLC3", "IGLC7",
 ];
-const MOUSE_IG: &[&str] = &["Ighg1", "Ighg2b", "Ighg2c", "Ighg3", "Igha", "Ighm", "Igkc", "Iglc1", "Iglc2", "Iglc3"];
+const MOUSE_IG: &[&str] = &[
+    "Ighg1", "Ighg2b", "Ighg2c", "Ighg3", "Igha", "Ighm", "Igkc", "Iglc1", "Iglc2", "Iglc3",
+];
 const MOUSE_PM: &[&str] = &["Jchain", "Mzb1", "Derl3", "Tnfrsf17"];
-const PREFIXES: &[&str] = &["GRCh38_", "GRCh38-", "hg19_", "hg19-", "hg38_", "mm10___", "mm10_", "mm10-", "GRCm39_", "GRCm38_"];
+const PREFIXES: &[&str] = &[
+    "GRCh38_", "GRCh38-", "hg19_", "hg19-", "hg38_", "mm10___", "mm10_", "mm10-", "GRCm39_",
+    "GRCm38_",
+];
 
 fn symbol(name: &str) -> String {
     let mut s = name;
@@ -49,8 +55,14 @@ struct Cell {
     mpm: f64,
 }
 
-fn gz_lines(p: &str) -> Result<std::io::Lines<std::io::BufReader<flate2::read::MultiGzDecoder<std::fs::File>>>> {
-    Ok(std::io::BufReader::with_capacity(1 << 22, flate2::read::MultiGzDecoder::new(std::fs::File::open(p)?)).lines())
+fn gz_lines(
+    p: &str,
+) -> Result<std::io::Lines<std::io::BufReader<flate2::read::MultiGzDecoder<std::fs::File>>>> {
+    Ok(std::io::BufReader::with_capacity(
+        1 << 22,
+        flate2::read::MultiGzDecoder::new(std::fs::File::open(p)?),
+    )
+    .lines())
 }
 
 fn median(mut v: Vec<f64>) -> f64 {
@@ -60,7 +72,11 @@ fn median(mut v: Vec<f64>) -> f64 {
     }
     v.sort_by(|a, b| a.partial_cmp(b).unwrap());
     let n = v.len();
-    if n % 2 == 1 { v[n / 2] } else { (v[n / 2 - 1] + v[n / 2]) / 2.0 }
+    if n % 2 == 1 {
+        v[n / 2]
+    } else {
+        (v[n / 2 - 1] + v[n / 2]) / 2.0
+    }
 }
 
 fn spearman(a: &[f64], b: &[f64]) -> f64 {
@@ -143,7 +159,8 @@ fn run(dir: &str, series: &str, sample: &str, host: &str, seen: bool) -> Result<
         let id = f[0];
         let name = f.get(1).copied().unwrap_or(id);
         let is_m = id.contains("ENSMUSG") || name.starts_with("mm10") || name.starts_with("GRCm");
-        let is_h = !is_m && (id.contains("ENSG") || name.starts_with("GRCh") || name.starts_with("hg"));
+        let is_h =
+            !is_m && (id.contains("ENSG") || name.starts_with("GRCh") || name.starts_with("hg"));
         has_h |= is_h;
         has_m |= is_m;
         let s = symbol(name);
@@ -168,7 +185,20 @@ fn run(dir: &str, series: &str, sample: &str, host: &str, seen: bool) -> Result<
         role.push(ro);
     }
     if !(has_h && has_m && h_igkc && m_igkc) {
-        r.note = format!("reference lacks: {}", [(!has_h, "human"), (!has_m, "mouse"), (!h_igkc, "IGKC"), (!m_igkc, "Igkc")].iter().filter(|x| x.0).map(|x| x.1).collect::<Vec<_>>().join(","));
+        r.note = format!(
+            "reference lacks: {}",
+            [
+                (!has_h, "human"),
+                (!has_m, "mouse"),
+                (!h_igkc, "IGKC"),
+                (!m_igkc, "Igkc")
+            ]
+            .iter()
+            .filter(|x| x.0)
+            .map(|x| x.1)
+            .collect::<Vec<_>>()
+            .join(",")
+        );
         return Ok(r);
     }
     // matrix
@@ -186,7 +216,8 @@ fn run(dir: &str, series: &str, sample: &str, host: &str, seen: bool) -> Result<
             cells = vec![Cell::default(); b.parse()?];
             continue;
         }
-        let (g, k, v): (usize, usize, f64) = (a.parse::<usize>()? - 1, b.parse::<usize>()? - 1, c.parse()?);
+        let (g, k, v): (usize, usize, f64) =
+            (a.parse::<usize>()? - 1, b.parse::<usize>()? - 1, c.parse()?);
         let x = &mut cells[k];
         if mouse_feat[g] {
             x.mus += v;
@@ -240,13 +271,18 @@ fn run(dir: &str, series: &str, sample: &str, host: &str, seen: bool) -> Result<
     let hig: f64 = tum.iter().map(|x| x.hig).sum();
     r.m_cpm = 1e6 * mig / tot;
     r.h_cpm = 1e6 * hig / tot;
-    r.share = if mig + hig > 0.0 { mig / (mig + hig) } else { f64::NAN };
+    r.share = if mig + hig > 0.0 {
+        mig / (mig + hig)
+    } else {
+        f64::NAN
+    };
     let n = tum.len() as f64;
     r.f_mig = tum.iter().filter(|x| x.mig >= 1.0).count() as f64 / n;
     r.f_hig = tum.iter().filter(|x| x.hig >= 1.0).count() as f64 / n;
     if !mpc.is_empty() {
         let q_t = (mig + 0.5) / (tum.iter().map(|x| x.mpm).sum::<f64>() + 0.5);
-        let q_p = (mpc.iter().map(|x| x.mig).sum::<f64>() + 0.5) / (mpc.iter().map(|x| x.mpm).sum::<f64>() + 0.5);
+        let q_p = (mpc.iter().map(|x| x.mig).sum::<f64>() + 0.5)
+            / (mpc.iter().map(|x| x.mpm).sum::<f64>() + 0.5);
         r.l_mouse = (q_t / q_p).log2();
     }
     Ok(r)
@@ -260,7 +296,13 @@ fn main() -> Result<()> {
     let mut lines = text.lines();
     let head: Vec<&str> = lines.next().unwrap().split('\t').collect();
     let col = |n: &str| head.iter().position(|x| *x == n).unwrap();
-    let (c_se, c_sa, c_pr, c_ho, c_rd) = (col("series"), col("sample"), col("prefix"), col("host"), col("read_before_plan"));
+    let (c_se, c_sa, c_pr, c_ho, c_rd) = (
+        col("series"),
+        col("sample"),
+        col("prefix"),
+        col("host"),
+        col("read_before_plan"),
+    );
     let mut res: Vec<Res> = vec![];
     for l in lines {
         let f: Vec<&str> = l.split('\t').collect();
@@ -269,7 +311,10 @@ fn main() -> Result<()> {
             continue;
         }
         let x = run(&dir, f[c_se], f[c_sa], f[c_ho], f[c_rd] == "yes")?;
-        eprintln!("{} {} eligible {} {}", x.series, x.sample, x.eligible, x.note);
+        eprintln!(
+            "{} {} eligible {} {}",
+            x.series, x.sample, x.eligible, x.note
+        );
         res.push(x);
     }
     let mut w = std::fs::File::create(format!("{odir}/pdx_samples.tsv"))?;
@@ -278,27 +323,82 @@ fn main() -> Result<()> {
         writeln!(
             w,
             "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{:.2}\t{:.2}\t{:.3}\t{:.4}\t{:.4}\t{:.2}",
-            x.series, x.sample, x.host, x.seen, x.eligible, x.note, x.n_h, x.n_m, x.n_mixed, x.n_hpc, x.n_mpc, x.m_cpm, x.h_cpm, x.share, x.f_mig, x.f_hig, x.l_mouse
+            x.series,
+            x.sample,
+            x.host,
+            x.seen,
+            x.eligible,
+            x.note,
+            x.n_h,
+            x.n_m,
+            x.n_mixed,
+            x.n_hpc,
+            x.n_mpc,
+            x.m_cpm,
+            x.h_cpm,
+            x.share,
+            x.f_mig,
+            x.f_hig,
+            x.l_mouse
         )?;
     }
     let mut sm = std::fs::File::create(format!("{odir}/pdx_summary.txt"))?;
-    for (label, keep) in [("all eligible samples", None), ("confirmation subset (not read before the plan)", Some(false))] {
-        let el: Vec<&Res> = res.iter().filter(|x| x.eligible && keep.map_or(true, |k| x.seen == k)).collect();
+    for (label, keep) in [
+        ("all eligible samples", None),
+        (
+            "confirmation subset (not read before the plan)",
+            Some(false),
+        ),
+    ] {
+        let el: Vec<&Res> = res
+            .iter()
+            .filter(|x| x.eligible && keep.is_none_or(|k| x.seen == k))
+            .collect();
         let bdef: Vec<&Res> = el.iter().copied().filter(|x| x.host != "nude").collect();
-        let rich: Vec<&Res> = el.iter().copied().filter(|x| x.host == "nude" && x.n_mpc >= 20).collect();
+        let rich: Vec<&Res> = el
+            .iter()
+            .copied()
+            .filter(|x| x.host == "nude" && x.n_mpc >= 20)
+            .collect();
         let med_m_bdef = median(bdef.iter().map(|x| x.m_cpm).collect());
         let med_h = median(el.iter().map(|x| x.h_cpm).collect());
         let rich_s: Vec<f64> = rich.iter().map(|x| x.share).collect();
         let n_hi = rich_s.iter().filter(|s| **s >= 0.8).count();
         let n_lo = rich_s.iter().filter(|s| **s < 0.5).count();
         writeln!(sm, "== {label}")?;
-        writeln!(sm, "eligible samples {} (nude {}, B-cell-deficient {}), plasma-rich nude samples {}", el.len(), el.len() - bdef.len(), bdef.len(), rich.len())?;
+        writeln!(
+            sm,
+            "eligible samples {} (nude {}, B-cell-deficient {}), plasma-rich nude samples {}",
+            el.len(),
+            el.len() - bdef.len(),
+            bdef.len(),
+            rich.len()
+        )?;
         writeln!(sm, "mapping control: median mouse Ig CPM in human tumour cells of B-cell-deficient hosts {:.2}", med_m_bdef)?;
-        writeln!(sm, "plasma-rich nude samples with mouse share >= 0.8: {}/{}; < 0.5: {}/{}", n_hi, rich.len(), n_lo, rich.len())?;
-        writeln!(sm, "median human Ig CPM in human tumour cells, all eligible {:.2}", med_h)?;
-        writeln!(sm, "median mouse Ig CPM in human tumour cells, plasma-rich nude {:.2}", median(rich.iter().map(|x| x.m_cpm).collect()))?;
+        writeln!(
+            sm,
+            "plasma-rich nude samples with mouse share >= 0.8: {}/{}; < 0.5: {}/{}",
+            n_hi,
+            rich.len(),
+            n_lo,
+            rich.len()
+        )?;
+        writeln!(
+            sm,
+            "median human Ig CPM in human tumour cells, all eligible {:.2}",
+            med_h
+        )?;
+        writeln!(
+            sm,
+            "median mouse Ig CPM in human tumour cells, plasma-rich nude {:.2}",
+            median(rich.iter().map(|x| x.m_cpm).collect())
+        )?;
         writeln!(sm, "median L (mouse Ig vs mouse plasma markers) in human tumour cells, plasma-rich nude {:.2}", median(rich.iter().map(|x| x.l_mouse).collect()))?;
-        let nude: Vec<&Res> = el.iter().copied().filter(|x| x.host == "nude" && x.n_m > 0).collect();
+        let nude: Vec<&Res> = el
+            .iter()
+            .copied()
+            .filter(|x| x.host == "nude" && x.n_m > 0)
+            .collect();
         if nude.len() >= 4 {
             let mf: Vec<f64> = nude.iter().map(|x| x.n_mpc as f64 / x.n_m as f64).collect();
             let mc: Vec<f64> = nude.iter().map(|x| x.m_cpm).collect();
@@ -315,6 +415,9 @@ fn main() -> Result<()> {
         };
         writeln!(sm, "VERDICT {v}")?;
     }
-    eprint!("{}", std::fs::read_to_string(format!("{odir}/pdx_summary.txt"))?);
+    eprint!(
+        "{}",
+        std::fs::read_to_string(format!("{odir}/pdx_summary.txt"))?
+    );
     Ok(())
 }

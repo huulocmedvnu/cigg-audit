@@ -4,21 +4,22 @@
 //! writes <out>.groups.tsv, <out>.panel_genes.txt, <out>.pb.tsv (gid, gene, umi), <out>.cells.bin
 //!        (per primary cell u32: gid, N, Ig constant UMI, plasma marker UMI, epithelial marker UMI), <out>.info.txt
 use anyhow::{bail, Context, Result};
-use hdf5::types::{VarLenAscii, VarLenUnicode};
 use cigg::fastcsr::{prefetch_csr, row_ranges};
+use hdf5::types::{VarLenAscii, VarLenUnicode};
 use rayon::prelude::*;
 use std::collections::HashMap;
 use std::io::{BufWriter, Write};
 use std::sync::Arc;
 
 pub const IGC: &[&str] = &[
-    "IGHG1", "IGHG2", "IGHG3", "IGHG4", "IGHA1", "IGHA2", "IGHM", "IGHD", "IGHE", "IGKC", "IGLC1", "IGLC2",
-    "IGLC3", "IGLC7", "IGLL5",
+    "IGHG1", "IGHG2", "IGHG3", "IGHG4", "IGHA1", "IGHA2", "IGHM", "IGHD", "IGHE", "IGKC", "IGLC1",
+    "IGLC2", "IGLC3", "IGLC7", "IGLL5",
 ];
 pub const PLASMA: &[&str] = &["JCHAIN", "MZB1", "DERL3", "TNFRSF17"];
 pub const EPI: &[&str] = &["EPCAM", "KRT8", "KRT18", "KRT19", "CDH1"];
 const OTHER: &[&str] = &[
-    "FCRL5", "CD79A", "MS4A1", "PTPRC", "PIGR", "HBB", "HBA1", "HBA2", "LYZ", "CD3E", "COL1A1", "PECAM1", "MALAT1",
+    "FCRL5", "CD79A", "MS4A1", "PTPRC", "PIGR", "HBB", "HBA1", "HBA2", "LYZ", "CD3E", "COL1A1",
+    "PECAM1", "MALAT1",
 ];
 
 fn read_strings(ds: &hdf5::Dataset) -> Result<Vec<String>> {
@@ -41,7 +42,13 @@ fn read_labels(f: &hdf5::File, path: &str) -> Result<Vec<String>> {
         let codes: Vec<i64> = g.dataset("codes")?.read_raw::<i64>()?;
         return Ok(codes
             .iter()
-            .map(|&c| if c < 0 { "NA".into() } else { cats[c as usize].clone() })
+            .map(|&c| {
+                if c < 0 {
+                    "NA".into()
+                } else {
+                    cats[c as usize].clone()
+                }
+            })
             .collect());
     }
     let d = f.dataset(path)?;
@@ -74,8 +81,13 @@ fn main() -> Result<()> {
     let (path, out) = (&a[1], &a[2]);
     let chunk: usize = a.get(3).map(|x| x.parse().unwrap()).unwrap_or(50_000);
     let f = hdf5::File::open(path).with_context(|| path.clone())?;
-    let mpath = if f.group("raw/X").is_ok() { "raw/X" } else { "X" };
-    let syms = read_labels(&f, "raw/var/feature_name").or_else(|_| read_labels(&f, "var/feature_name"))?;
+    let mpath = if f.group("raw/X").is_ok() {
+        "raw/X"
+    } else {
+        "X"
+    };
+    let syms =
+        read_labels(&f, "raw/var/feature_name").or_else(|_| read_labels(&f, "var/feature_name"))?;
     let m = f.group(mpath)?;
     let data = m.dataset("data")?;
     let indptr: Vec<i64> = m.dataset("indptr")?.read_raw::<i64>()?;
@@ -84,7 +96,14 @@ fn main() -> Result<()> {
     if probe.iter().any(|x| (x - x.round()).abs() > 1e-3) {
         bail!("{path}: {mpath} is not raw integer counts");
     }
-    let fields = ["cell_type", "tissue", "disease", "donor_id", "assay", "suspension_type"];
+    let fields = [
+        "cell_type",
+        "tissue",
+        "disease",
+        "donor_id",
+        "assay",
+        "suspension_type",
+    ];
     let mut cols: Vec<Vec<String>> = fields
         .iter()
         .map(|k| read_labels(&f, &format!("obs/{k}")))
@@ -105,13 +124,21 @@ fn main() -> Result<()> {
         }
     }
     let primary: Vec<bool> = read_labels(&f, "obs/is_primary_data")
-        .map(|v| v.iter().map(|x| x == "true" || x == "True" || x == "1").collect())
+        .map(|v| {
+            v.iter()
+                .map(|x| x == "true" || x == "True" || x == "1")
+                .collect()
+        })
         .unwrap_or_else(|_| vec![true; nc]);
     let mut gid: HashMap<String, u32> = HashMap::new();
     let mut gkeys: Vec<String> = Vec::new();
     let cg: Vec<u32> = (0..nc)
         .map(|i| {
-            let k = cols.iter().map(|c| c[i].replace('\t', " ")).collect::<Vec<_>>().join("\t");
+            let k = cols
+                .iter()
+                .map(|c| c[i].replace('\t', " "))
+                .collect::<Vec<_>>()
+                .join("\t");
             let n = gid.len() as u32;
             *gid.entry(k.clone()).or_insert_with(|| {
                 gkeys.push(k);
@@ -198,7 +225,10 @@ fn main() -> Result<()> {
     wc.flush()?;
     std::fs::write(format!("{out}.panel_genes.txt"), pnames.join("\n") + "\n")?;
     let mut wg = BufWriter::new(std::fs::File::create(format!("{out}.groups.tsv"))?);
-    writeln!(wg, "gid\tcell_type\ttissue\tdisease\tdonor\tassay\tsuspension\tn_cells\tumi")?;
+    writeln!(
+        wg,
+        "gid\tcell_type\ttissue\tdisease\tdonor\tassay\tsuspension\tn_cells\tumi"
+    )?;
     for (i, k) in gkeys.iter().enumerate() {
         if gn[i][0] > 0 {
             writeln!(wg, "{i}\t{k}\t{}\t{}", gn[i][0], gn[i][1])?;

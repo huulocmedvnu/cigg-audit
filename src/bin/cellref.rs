@@ -7,9 +7,12 @@ use std::collections::{HashMap, HashSet};
 use std::io::{BufRead, Read, Write};
 
 const IGC: &[&str] = &[
-    "IGHG1", "IGHG2", "IGHG3", "IGHG4", "IGHA1", "IGHA2", "IGHM", "IGKC", "IGLC1", "IGLC2", "IGLC3", "IGLC7",
+    "IGHG1", "IGHG2", "IGHG3", "IGHG4", "IGHA1", "IGHA2", "IGHM", "IGKC", "IGLC1", "IGLC2",
+    "IGLC3", "IGLC7",
 ];
-const NAMED: &[&str] = &["VIM", "CDH1", "EPCAM", "KRT7", "KRT20", "CEACAM5", "LCN2", "S100P", "AGR2", "TFF1"];
+const NAMED: &[&str] = &[
+    "VIM", "CDH1", "EPCAM", "KRT7", "KRT20", "CEACAM5", "LCN2", "S100P", "AGR2", "TFF1",
+];
 const IG: &str = "Ig constant (sum)";
 
 fn csv_split(l: &str) -> Vec<String> {
@@ -78,7 +81,10 @@ fn add_ig(p: &mut Prot) {
             }
         }
     }
-    p.insert(IG.into(), ig.into_iter().map(|(k, v)| (k, v.log2())).collect());
+    p.insert(
+        IG.into(),
+        ig.into_iter().map(|(k, v)| (k, v.log2())).collect(),
+    );
 }
 
 fn main() -> Result<()> {
@@ -133,9 +139,15 @@ fn main() -> Result<()> {
                     e.1 = 1.0;
                 }
             }
-            rna.insert(x[1].clone(), acc.into_iter().map(|(m, (v, n))| (m, v / n)).collect());
+            rna.insert(
+                x[1].clone(),
+                acc.into_iter().map(|(m, (v, n))| (m, v / n)).collect(),
+            );
         }
-        rna.insert(IG.into(), ig.into_iter().map(|(m, (v, _))| (m, v)).collect());
+        rna.insert(
+            IG.into(),
+            ig.into_iter().map(|(m, (v, _))| (m, v)).collect(),
+        );
     }
     // ProCan
     let mut procan_p: Prot = HashMap::new();
@@ -143,7 +155,12 @@ fn main() -> Result<()> {
         let f = std::io::BufReader::with_capacity(1 << 22, std::fs::File::open(procan)?);
         let mut it = f.lines();
         it.next();
-        let sym: Vec<String> = it.next().context("procan")??.split('\t').map(String::from).collect();
+        let sym: Vec<String> = it
+            .next()
+            .context("procan")??
+            .split('\t')
+            .map(String::from)
+            .collect();
         it.next();
         for l in it {
             let l = l?;
@@ -154,7 +171,10 @@ fn main() -> Result<()> {
             for k in 2..x.len().min(sym.len()) {
                 if let Ok(v) = x[k].parse::<f64>() {
                     if v.is_finite() {
-                        procan_p.entry(sym[k].clone()).or_default().insert(x[1].to_string(), v);
+                        procan_p
+                            .entry(sym[k].clone())
+                            .or_default()
+                            .insert(x[1].to_string(), v);
                     }
                 }
             }
@@ -165,7 +185,12 @@ fn main() -> Result<()> {
     let mut tmt_p: Prot = HashMap::new();
     {
         let mut wb = open_workbook_auto(tmt)?;
-        let name = wb.sheet_names().iter().find(|n| n.to_lowercase().contains("normalized")).cloned().unwrap();
+        let name = wb
+            .sheet_names()
+            .iter()
+            .find(|n| n.to_lowercase().contains("normalized"))
+            .cloned()
+            .unwrap();
         let r = wb.worksheet_range(&name)?;
         let mut rows = r.rows();
         let head: Vec<String> = rows.next().unwrap().iter().map(|c| c.to_string()).collect();
@@ -175,7 +200,9 @@ fn main() -> Result<()> {
             .enumerate()
             .filter_map(|(i, h)| {
                 let k = h.find("_TenPx")?;
-                ccle.get(&h[..k]).filter(|m| carc.contains(*m)).map(|m| (i, m.clone()))
+                ccle.get(&h[..k])
+                    .filter(|m| carc.contains(*m))
+                    .map(|m| (i, m.clone()))
             })
             .collect();
         for row in rows {
@@ -204,27 +231,56 @@ fn main() -> Result<()> {
         let mut res: Vec<(String, usize, f64, f64)> = Vec::new();
         for (g, pm) in p {
             let Some(rm) = rna.get(g) else { continue };
-            let pairs: Vec<(f64, f64)> = pm.iter().filter_map(|(m, v)| rm.get(m).map(|r| (*v, (r + 0.01).log2()))).collect();
+            let pairs: Vec<(f64, f64)> = pm
+                .iter()
+                .filter_map(|(m, v)| rm.get(m).map(|r| (*v, (r + 0.01).log2())))
+                .collect();
             if pairs.len() < 100 && g != IG {
                 continue;
             }
             let x: Vec<f64> = pairs.iter().map(|x| x.0).collect();
             let y: Vec<f64> = pairs.iter().map(|x| x.1).collect();
             let s = sd(&y);
-            let rho = if s > 0.0 && sd(&x) > 0.0 { pearson(&ranks(&x), &ranks(&y)) } else { f64::NAN };
+            let rho = if s > 0.0 && sd(&x) > 0.0 {
+                pearson(&ranks(&x), &ranks(&y))
+            } else {
+                f64::NAN
+            };
             writeln!(wg, "{set}\t{g}\t{}\t{rho:.4}\t{s:.3}", pairs.len())?;
             res.push((g.clone(), pairs.len(), rho, s));
         }
         let ig = res.iter().find(|x| x.0 == IG).cloned().context("Ig row")?;
         let all: Vec<f64> = res.iter().filter(|x| x.0 != IG).map(|x| x.2).collect();
-        let matched: Vec<f64> = res.iter().filter(|x| x.0 != IG && x.3 >= 0.75 * ig.3 && x.3 <= 1.33 * ig.3).map(|x| x.2).collect();
-        let below = |v: &[f64]| v.iter().filter(|&&r| r.is_finite() && r < ig.2).count() as f64 / v.iter().filter(|r| r.is_finite()).count().max(1) as f64;
-        writeln!(sm, "{set}: Ig constant rho {:.3} over {} carcinoma lines, RNA SD {:.2}", ig.2, ig.1, ig.3)?;
-        writeln!(sm, "{set}: all genes n {}\tmedian rho {:.3}\t5th pct {:.3}\tIg percentile {:.1}", all.len(), quantile(&all, 0.5), quantile(&all, 0.05), 100.0 * below(&all))?;
+        let matched: Vec<f64> = res
+            .iter()
+            .filter(|x| x.0 != IG && x.3 >= 0.75 * ig.3 && x.3 <= 1.33 * ig.3)
+            .map(|x| x.2)
+            .collect();
+        let below = |v: &[f64]| {
+            v.iter().filter(|&&r| r.is_finite() && r < ig.2).count() as f64
+                / v.iter().filter(|r| r.is_finite()).count().max(1) as f64
+        };
+        writeln!(
+            sm,
+            "{set}: Ig constant rho {:.3} over {} carcinoma lines, RNA SD {:.2}",
+            ig.2, ig.1, ig.3
+        )?;
+        writeln!(
+            sm,
+            "{set}: all genes n {}\tmedian rho {:.3}\t5th pct {:.3}\tIg percentile {:.1}",
+            all.len(),
+            quantile(&all, 0.5),
+            quantile(&all, 0.05),
+            100.0 * below(&all)
+        )?;
         writeln!(sm, "{set}: RNA-SD-matched genes n {}\tmedian rho {:.3}\t5th pct {:.3}\tIg percentile {:.1}", matched.len(), quantile(&matched, 0.5), quantile(&matched, 0.05), 100.0 * below(&matched))?;
         let named: Vec<String> = NAMED
             .iter()
-            .filter_map(|g| res.iter().find(|x| x.0 == *g).map(|x| format!("{g} {:.2} (n {})", x.2, x.1)))
+            .filter_map(|g| {
+                res.iter()
+                    .find(|x| x.0 == *g)
+                    .map(|x| format!("{g} {:.2} (n {})", x.2, x.1))
+            })
             .collect();
         writeln!(sm, "{set}: named reference {}", named.join(", "))?;
         let v = if ig.2 < quantile(&matched, 0.05) {
@@ -236,6 +292,9 @@ fn main() -> Result<()> {
         };
         writeln!(sm, "VERDICT {set} {v}")?;
     }
-    eprint!("{}", std::fs::read_to_string(format!("{odir}/rna_protein_reference.txt"))?);
+    eprint!(
+        "{}",
+        std::fs::read_to_string(format!("{odir}/rna_protein_reference.txt"))?
+    );
     Ok(())
 }

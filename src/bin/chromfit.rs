@@ -5,7 +5,8 @@ use std::collections::{BTreeMap, HashMap};
 use std::io::{BufRead, Read, Write};
 
 const IGC: &[&str] = &[
-    "IGHG1", "IGHG2", "IGHG3", "IGHG4", "IGHA1", "IGHA2", "IGHM", "IGKC", "IGLC1", "IGLC2", "IGLC3", "IGLC7",
+    "IGHG1", "IGHG2", "IGHG3", "IGHG4", "IGHA1", "IGHA2", "IGHM", "IGKC", "IGLC1", "IGLC2",
+    "IGLC3", "IGLC7",
 ];
 
 fn attr<'a>(a: &'a str, key: &str) -> Option<&'a str> {
@@ -26,7 +27,10 @@ fn csv_split(l: &str) -> Vec<String> {
     out
 }
 fn norm(s: &str) -> String {
-    s.chars().filter(|c| c.is_ascii_alphanumeric()).collect::<String>().to_uppercase()
+    s.chars()
+        .filter(|c| c.is_ascii_alphanumeric())
+        .collect::<String>()
+        .to_uppercase()
 }
 fn median(mut v: Vec<f64>) -> f64 {
     v.retain(|x| x.is_finite());
@@ -35,14 +39,20 @@ fn median(mut v: Vec<f64>) -> f64 {
     }
     v.sort_by(|a, b| a.partial_cmp(b).unwrap());
     let n = v.len();
-    if n % 2 == 1 { v[n / 2] } else { 0.5 * (v[n / 2 - 1] + v[n / 2]) }
+    if n % 2 == 1 {
+        v[n / 2]
+    } else {
+        0.5 * (v[n / 2 - 1] + v[n / 2])
+    }
 }
 /// P(X >= k), X ~ Binomial(n, p)
 fn binom_upper(n: usize, k: usize, p: f64) -> f64 {
     let mut lp = vec![0.0f64; n + 1];
     let ln_fact = |m: usize| (1..=m).map(|i| (i as f64).ln()).sum::<f64>();
     for i in 0..=n {
-        lp[i] = ln_fact(n) - ln_fact(i) - ln_fact(n - i) + i as f64 * p.ln() + (n - i) as f64 * (1.0 - p).ln();
+        lp[i] = ln_fact(n) - ln_fact(i) - ln_fact(n - i)
+            + i as f64 * p.ln()
+            + (n - i) as f64 * (1.0 - p).ln();
     }
     lp[k..].iter().map(|x| x.exp()).sum::<f64>().min(1.0)
 }
@@ -60,7 +70,9 @@ struct Peaks {
 }
 impl Peaks {
     fn read(path: &str) -> Result<Peaks> {
-        let gz = flate2::read::GzDecoder::new(std::fs::File::open(path).with_context(|| path.to_string())?);
+        let gz = flate2::read::GzDecoder::new(
+            std::fs::File::open(path).with_context(|| path.to_string())?,
+        );
         let mut by: HashMap<String, Vec<(u64, u64, f64)>> = HashMap::new();
         let mut sig = vec![];
         for l in std::io::BufReader::new(gz).lines() {
@@ -71,19 +83,31 @@ impl Peaks {
             }
             let v: f64 = x[6].parse().unwrap_or(f64::NAN);
             sig.push(v);
-            by.entry(x[0].to_string()).or_default().push((x[1].parse()?, x[2].parse()?, v));
+            by.entry(x[0].to_string())
+                .or_default()
+                .push((x[1].parse()?, x[2].parse()?, v));
         }
         for v in by.values_mut() {
             v.sort_by(|a, b| a.0.cmp(&b.0));
         }
-        Ok(Peaks { by, med: median(sig) })
+        Ok(Peaks {
+            by,
+            med: median(sig),
+        })
     }
     /// max signal of peaks overlapping the window
     fn max_in(&self, w: Win) -> f64 {
-        let Some(v) = self.by.get(w.chrom) else { return f64::NAN };
+        let Some(v) = self.by.get(w.chrom) else {
+            return f64::NAN;
+        };
         // peaks are short; start search a little before the window
         let i0 = v.partition_point(|p| p.0 + 100_000 < w.s);
-        v[i0..].iter().take_while(|p| p.0 < w.e).filter(|p| p.1 > w.s).map(|p| p.2).fold(f64::NAN, f64::max)
+        v[i0..]
+            .iter()
+            .take_while(|p| p.0 < w.e)
+            .filter(|p| p.1 > w.s)
+            .map(|p| p.2)
+            .fold(f64::NAN, f64::max)
     }
     fn active(&self, w: Win) -> bool {
         self.max_in(w) >= self.med
@@ -112,9 +136,18 @@ fn main() -> Result<()> {
         let m = chrom_len.entry(c.clone()).or_default();
         *m = (*m).max(e);
         if let Some(g) = attr(f[8], "gene_name") {
-            if g.starts_with("IGKJ") || g.starts_with("IGHJ") || g.starts_with("IGLJ") || ["IGKC", "IGHM", "IGLC7", "GAPDH", "CD79A"].contains(&g) {
+            if g.starts_with("IGKJ")
+                || g.starts_with("IGHJ")
+                || g.starts_with("IGLJ")
+                || ["IGKC", "IGHM", "IGLC7", "GAPDH", "CD79A"].contains(&g)
+            {
                 // canonical loci only (orphon copies elsewhere are ignored)
-                let canon = match &g[..3] { "IGK" => c == "chr2", "IGH" => c == "chr14", "IGL" => c == "chr22", _ => true };
+                let canon = match &g[..3] {
+                    "IGK" => c == "chr2",
+                    "IGH" => c == "chr14",
+                    "IGL" => c == "chr22",
+                    _ => true,
+                };
                 if canon {
                     genes.insert(g.to_string(), (c, s, e, f[6].chars().next().unwrap()));
                 }
@@ -125,10 +158,16 @@ fn main() -> Result<()> {
         // J genes fully, plus extra genes (whole gene, or only the 5' end when flag is true)
         let mut lo = u64::MAX;
         let mut hi = 0;
-        let anchor = extra.first().and_then(|(g, _)| genes.get(*g)).map(|v| (v.0.clone(), v.1));
+        let anchor = extra
+            .first()
+            .and_then(|(g, _)| genes.get(*g))
+            .map(|v| (v.0.clone(), v.1));
         for (g, v) in &genes {
             // J genes on the chromosome of the C gene and within 500 kb of it (excludes orphons)
-            let near = anchor.as_ref().map(|(c, p)| v.0 == *c && v.1.abs_diff(*p) < 500_000).unwrap_or(true);
+            let near = anchor
+                .as_ref()
+                .map(|(c, p)| v.0 == *c && v.1.abs_diff(*p) < 500_000)
+                .unwrap_or(true);
             if g.starts_with(pre) && near {
                 lo = lo.min(v.1);
                 hi = hi.max(v.2);
@@ -136,12 +175,30 @@ fn main() -> Result<()> {
         }
         for (g, five) in extra {
             let v = genes.get(*g).context("gene")?;
-            let (s, e) = if *five { let p = if v.3 == '+' { v.1 } else { v.2 }; (p, p) } else { (v.1, v.2) };
+            let (s, e) = if *five {
+                let p = if v.3 == '+' { v.1 } else { v.2 };
+                (p, p)
+            } else {
+                (v.1, v.2)
+            };
             lo = lo.min(s);
             hi = hi.max(e);
         }
-        let c: &'static str = Box::leak(genes.iter().find(|(g, _)| g.starts_with(pre)).unwrap().1 .0.clone().into_boxed_str());
-        Ok(Win { chrom: c, s: lo, e: hi })
+        let c: &'static str = Box::leak(
+            genes
+                .iter()
+                .find(|(g, _)| g.starts_with(pre))
+                .unwrap()
+                .1
+                 .0
+                .clone()
+                .into_boxed_str(),
+        );
+        Ok(Win {
+            chrom: c,
+            s: lo,
+            e: hi,
+        })
     };
     let igk = span("IGKJ", &[("IGKC", false)])?;
     let igh = span("IGHJ", &[("IGHM", true)])?;
@@ -149,7 +206,11 @@ fn main() -> Result<()> {
     let tss = |g: &str| -> Result<Win> {
         let v = genes.get(g).context("gene")?;
         let p = if v.3 == '+' { v.1 } else { v.2 };
-        Ok(Win { chrom: Box::leak(v.0.clone().into_boxed_str()), s: p.saturating_sub(1000), e: p + 1000 })
+        Ok(Win {
+            chrom: Box::leak(v.0.clone().into_boxed_str()),
+            s: p.saturating_sub(1000),
+            e: p + 1000,
+        })
     };
     let (gapdh, cd79a) = (tss("GAPDH")?, tss("CD79A")?);
     // model list: normalised name -> (model_id, cancer_type)
@@ -159,7 +220,12 @@ fn main() -> Result<()> {
     let mut ml = recs.into_iter();
     let head = ml.next().unwrap();
     let col = |n: &str| head.iter().position(|x| x == n).unwrap();
-    let (c_id, c_name, c_syn, c_ct) = (col("model_id"), col("model_name"), col("synonyms"), col("cancer_type"));
+    let (c_id, c_name, c_syn, c_ct) = (
+        col("model_id"),
+        col("model_name"),
+        col("synonyms"),
+        col("cancer_type"),
+    );
     let mut cmp: HashMap<String, (String, String)> = HashMap::new();
     for x in ml {
         if x.len() <= c_ct {
@@ -168,7 +234,8 @@ fn main() -> Result<()> {
         cmp.insert(norm(&x[c_name]), (x[c_id].clone(), x[c_ct].clone()));
         for syn in x[c_syn].split(';') {
             if !syn.trim().is_empty() {
-                cmp.entry(norm(syn)).or_insert((x[c_id].clone(), x[c_ct].clone()));
+                cmp.entry(norm(syn))
+                    .or_insert((x[c_id].clone(), x[c_ct].clone()));
             }
         }
     }
@@ -221,12 +288,25 @@ fn main() -> Result<()> {
         let (line, exp, file, slims) = (x[0], x[1], x[2], x.get(5).copied().unwrap_or(""));
         let p = Peaks::read(&format!("{pdir}/{file}.bed.gz"))?;
         let key = norm(line);
-        let key2 = norm(line.trim_end_matches("-S3").split(" clone").next().unwrap_or(line));
+        let key2 = norm(
+            line.trim_end_matches("-S3")
+                .split(" clone")
+                .next()
+                .unwrap_or(line),
+        );
         let hit = cmp.get(&key).or_else(|| cmp.get(&key2)).cloned();
         let group = if slims.contains("B cell") {
             "B_positive_control".to_string()
-        } else if hit.as_ref().map(|h| h.1.contains("Carcinoma")).unwrap_or(false) {
-            if hit.as_ref().unwrap().1.starts_with("Small Cell Lung") { "SCLC".into() } else { "carcinoma".into() }
+        } else if hit
+            .as_ref()
+            .map(|h| h.1.contains("Carcinoma"))
+            .unwrap_or(false)
+        {
+            if hit.as_ref().unwrap().1.starts_with("Small Cell Lung") {
+                "SCLC".into()
+            } else {
+                "carcinoma".into()
+            }
         } else {
             "other".into()
         };
@@ -234,34 +314,78 @@ fn main() -> Result<()> {
         for _ in 0..1000 {
             let s1 = next() % (ck - lk);
             let s2 = next() % (ch - lh);
-            if p.active(Win { chrom: igk.chrom, s: s1, e: s1 + lk }) && p.active(Win { chrom: igh.chrom, s: s2, e: s2 + lh }) {
+            if p.active(Win {
+                chrom: igk.chrom,
+                s: s1,
+                e: s1 + lk,
+            }) && p.active(Win {
+                chrom: igh.chrom,
+                s: s2,
+                e: s2 + lh,
+            }) {
                 both += 1;
             }
         }
         let chance = both as f64 / 1000.0;
         let (ak, ah) = (p.active(igk), p.active(igh));
-        expl.entry(line.to_string()).or_default().push((ah, ah && (ak || p.active(igl))));
-        writeln!(we, "{line}\t{group}\t{exp}\t{:.2}\t{:.2}\t{:.2}\t{:.2}\t{:.2}\t{chance:.3}", p.med, p.max_in(igk), p.max_in(igh), p.max_in(gapdh), p.max_in(cd79a))?;
-        let e = lines.entry(line.to_string()).or_insert((group, hit.map(|h| h.0), vec![]));
+        expl.entry(line.to_string())
+            .or_default()
+            .push((ah, ah && (ak || p.active(igl))));
+        writeln!(
+            we,
+            "{line}\t{group}\t{exp}\t{:.2}\t{:.2}\t{:.2}\t{:.2}\t{:.2}\t{chance:.3}",
+            p.med,
+            p.max_in(igk),
+            p.max_in(igh),
+            p.max_in(gapdh),
+            p.max_in(cd79a)
+        )?;
+        let e = lines
+            .entry(line.to_string())
+            .or_insert((group, hit.map(|h| h.0), vec![]));
         e.2.push((ak && ah, chance));
     }
     let mut sm = std::fs::File::create(format!("{odir}/chromatin_summary.txt"))?;
-    writeln!(sm, "elements: IGK-JC {}:{}-{} ({} bp), IGH-JCmu {}:{}-{} ({} bp)", igk.chrom, igk.s, igk.e, lk, igh.chrom, igh.s, igh.e, lh)?;
+    writeln!(
+        sm,
+        "elements: IGK-JC {}:{}-{} ({} bp), IGH-JCmu {}:{}-{} ({} bp)",
+        igk.chrom, igk.s, igk.e, lk, igh.chrom, igh.s, igh.e, lh
+    )?;
     let mut wl = std::fs::File::create(format!("{odir}/chromatin_lines.tsv"))?;
-    writeln!(wl, "cell_line\tgroup\tmodel_id\texperiments\tactive_ig_loci\tchance\tig_rna_tpm")?;
+    writeln!(
+        wl,
+        "cell_line\tgroup\tmodel_id\texperiments\tactive_ig_loci\tchance\tig_rna_tpm"
+    )?;
     let mut grp: BTreeMap<String, Vec<(bool, f64, f64, String)>> = BTreeMap::new();
     for (l, (g, m, v)) in &lines {
         let act = v.iter().filter(|x| x.0).count() * 2 >= v.len();
         let ch = v.iter().map(|x| x.1).sum::<f64>() / v.len() as f64;
-        let r = m.as_ref().and_then(|m| rna.get(m)).copied().unwrap_or(f64::NAN);
-        writeln!(wl, "{l}\t{g}\t{}\t{}\t{act}\t{ch:.3}\t{r:.2}", m.clone().unwrap_or_default(), v.len())?;
-        grp.entry(g.clone()).or_default().push((act, ch, r, l.clone()));
+        let r = m
+            .as_ref()
+            .and_then(|m| rna.get(m))
+            .copied()
+            .unwrap_or(f64::NAN);
+        writeln!(
+            wl,
+            "{l}\t{g}\t{}\t{}\t{act}\t{ch:.3}\t{r:.2}",
+            m.clone().unwrap_or_default(),
+            v.len()
+        )?;
+        grp.entry(g.clone())
+            .or_default()
+            .push((act, ch, r, l.clone()));
     }
     for (g, v) in &grp {
         let k = v.iter().filter(|x| x.0).count();
         let act: Vec<&String> = v.iter().filter(|x| x.0).map(|x| &x.3).collect();
-        writeln!(sm, "{g}\tlines {}\tactive Ig loci {k} ({:.0}%)\tmean chance {:.3}\tactive: {:?}", v.len(), 100.0 * k as f64 / v.len() as f64,
-            v.iter().map(|x| x.1).sum::<f64>() / v.len() as f64, act)?;
+        writeln!(
+            sm,
+            "{g}\tlines {}\tactive Ig loci {k} ({:.0}%)\tmean chance {:.3}\tactive: {:?}",
+            v.len(),
+            100.0 * k as f64 / v.len() as f64,
+            v.iter().map(|x| x.1).sum::<f64>() / v.len() as f64,
+            act
+        )?;
     }
     let pos = grp.get("B_positive_control").cloned().unwrap_or_default();
     let mut carc = grp.get("carcinoma").cloned().unwrap_or_default();
@@ -276,13 +400,24 @@ fn main() -> Result<()> {
     let rn: Vec<f64> = carc.iter().filter(|x| !x.0).map(|x| x.2).collect();
     writeln!(sm, "exploratory: carcinoma Ig constant RNA median TPM, active loci {:.2} (n {}), inactive {:.2} (n {})", median(ra.clone()), ra.iter().filter(|x| x.is_finite()).count(), median(rn.clone()), rn.iter().filter(|x| x.is_finite()).count())?;
     // exploratory (defined after the pre-specified result): heavy-chain element alone; heavy plus kappa or lambda
-    writeln!(sm, "exploratory: IGL-JC {}:{}-{} ({} bp)", igl.chrom, igl.s, igl.e, igl.e - igl.s)?;
+    writeln!(
+        sm,
+        "exploratory: IGL-JC {}:{}-{} ({} bp)",
+        igl.chrom,
+        igl.s,
+        igl.e,
+        igl.e - igl.s
+    )?;
     for (g, v) in &grp {
         let (mut h, mut hl) = (0, 0);
         for x in v {
             let e = &expl[&x.3];
-            if e.iter().filter(|y| y.0).count() * 2 >= e.len() { h += 1; }
-            if e.iter().filter(|y| y.1).count() * 2 >= e.len() { hl += 1; }
+            if e.iter().filter(|y| y.0).count() * 2 >= e.len() {
+                h += 1;
+            }
+            if e.iter().filter(|y| y.1).count() * 2 >= e.len() {
+                hl += 1;
+            }
         }
         writeln!(sm, "exploratory {g}	lines {}	IGH-JCmu active {h}	IGH-JCmu and (IGK-JC or IGL-JC) active {hl}", v.len())?;
     }
@@ -294,6 +429,9 @@ fn main() -> Result<()> {
         "INCONCLUSIVE"
     };
     writeln!(sm, "VERDICT {v}")?;
-    eprint!("{}", std::fs::read_to_string(format!("{odir}/chromatin_summary.txt"))?);
+    eprint!(
+        "{}",
+        std::fs::read_to_string(format!("{odir}/chromatin_summary.txt"))?
+    );
     Ok(())
 }

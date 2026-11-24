@@ -6,7 +6,8 @@ use std::collections::{BTreeMap, HashMap};
 use std::io::{BufRead, Read, Write};
 
 const IGC: &[&str] = &[
-    "IGHG1", "IGHG2", "IGHG3", "IGHG4", "IGHA1", "IGHA2", "IGHM", "IGKC", "IGLC1", "IGLC2", "IGLC3", "IGLC7",
+    "IGHG1", "IGHG2", "IGHG3", "IGHG4", "IGHA1", "IGHA2", "IGHM", "IGKC", "IGLC1", "IGLC2",
+    "IGLC3", "IGLC7",
 ];
 const SERUM: &[&str] = &["ALB", "AHSG", "APOA1"];
 
@@ -37,7 +38,11 @@ fn median(mut v: Vec<f64>) -> f64 {
     }
     v.sort_by(|a, b| a.partial_cmp(b).unwrap());
     let n = v.len();
-    if n % 2 == 1 { v[n / 2] } else { 0.5 * (v[n / 2 - 1] + v[n / 2]) }
+    if n % 2 == 1 {
+        v[n / 2]
+    } else {
+        0.5 * (v[n / 2 - 1] + v[n / 2])
+    }
 }
 fn ranks(v: &[f64]) -> Vec<f64> {
     let mut ix: Vec<usize> = (0..v.len()).collect();
@@ -58,14 +63,21 @@ fn ranks(v: &[f64]) -> Vec<f64> {
 }
 /// Spearman rho and two-sided P (t approximation)
 fn spearman(pairs: &[(f64, f64)]) -> (f64, f64, usize) {
-    let p: Vec<(f64, f64)> = pairs.iter().copied().filter(|(a, b)| a.is_finite() && b.is_finite()).collect();
+    let p: Vec<(f64, f64)> = pairs
+        .iter()
+        .copied()
+        .filter(|(a, b)| a.is_finite() && b.is_finite())
+        .collect();
     let n = p.len();
     if n < 5 {
         return (f64::NAN, f64::NAN, n);
     }
     let a = ranks(&p.iter().map(|x| x.0).collect::<Vec<_>>());
     let b = ranks(&p.iter().map(|x| x.1).collect::<Vec<_>>());
-    let (ma, mb) = (a.iter().sum::<f64>() / n as f64, b.iter().sum::<f64>() / n as f64);
+    let (ma, mb) = (
+        a.iter().sum::<f64>() / n as f64,
+        b.iter().sum::<f64>() / n as f64,
+    );
     let (mut sab, mut saa, mut sbb) = (0.0, 0.0, 0.0);
     for i in 0..n {
         sab += (a[i] - ma) * (b[i] - mb);
@@ -82,7 +94,14 @@ fn student_p(t: f64, df: f64) -> f64 {
     inc_beta(df / 2.0, 0.5, x)
 }
 fn ln_gamma(x: f64) -> f64 {
-    let c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+    let c = [
+        76.18009172947146,
+        -86.50532032941677,
+        24.01409824083091,
+        -1.231739572450155,
+        0.1208650973866179e-2,
+        -0.5395239384953e-5,
+    ];
     let mut y = x;
     let tmp = x + 5.5 - (x + 0.5) * (x + 5.5).ln();
     let mut ser = 1.000000000190015;
@@ -127,7 +146,11 @@ fn inc_beta(a: f64, b: f64, x: f64) -> f64 {
         }
         h
     };
-    if x < (a + 1.0) / (a + b + 2.0) { bt * cf(a, b, x) / a } else { 1.0 - bt * cf(b, a, 1.0 - x) / b }
+    if x < (a + 1.0) / (a + b + 2.0) {
+        bt * cf(a, b, x) / a
+    } else {
+        1.0 - bt * cf(b, a, 1.0 - x) / b
+    }
 }
 
 struct Model {
@@ -154,7 +177,12 @@ fn read_procan(path: &str) -> Result<Prot> {
     let f = std::io::BufReader::with_capacity(1 << 22, std::fs::File::open(path)?);
     let mut lines = f.lines();
     let _uni = lines.next().context("procan")??;
-    let sym: Vec<String> = lines.next().context("procan")??.split('\t').map(String::from).collect();
+    let sym: Vec<String> = lines
+        .next()
+        .context("procan")??
+        .split('\t')
+        .map(String::from)
+        .collect();
     let _hdr = lines.next();
     let mut out: Prot = HashMap::new();
     for l in lines {
@@ -174,11 +202,24 @@ fn read_procan(path: &str) -> Result<Prot> {
 
 fn read_ccle_tmt(path: &str, ccle_to_model: &HashMap<String, String>) -> Result<Prot> {
     let mut wb = open_workbook_auto(path)?;
-    let name = wb.sheet_names().iter().find(|n| n.to_lowercase().contains("normalized")).cloned().unwrap_or_else(|| wb.sheet_names()[1].clone());
+    let name = wb
+        .sheet_names()
+        .iter()
+        .find(|n| n.to_lowercase().contains("normalized"))
+        .cloned()
+        .unwrap_or_else(|| wb.sheet_names()[1].clone());
     let r = wb.worksheet_range(&name)?;
     let mut rows = r.rows();
-    let head: Vec<String> = rows.next().context("tmt header")?.iter().map(|c| c.to_string()).collect();
-    let gcol = head.iter().position(|h| h == "Gene_Symbol").context("Gene_Symbol column")?;
+    let head: Vec<String> = rows
+        .next()
+        .context("tmt header")?
+        .iter()
+        .map(|c| c.to_string())
+        .collect();
+    let gcol = head
+        .iter()
+        .position(|h| h == "Gene_Symbol")
+        .context("Gene_Symbol column")?;
     // sample columns: CCLE name followed by _TenPx<nn>
     let cols: Vec<(usize, String)> = head
         .iter()
@@ -188,7 +229,11 @@ fn read_ccle_tmt(path: &str, ccle_to_model: &HashMap<String, String>) -> Result<
             ccle_to_model.get(&h[..k]).map(|m| (i, m.clone()))
         })
         .collect();
-    eprintln!("CCLE TMT sheet '{name}': {} sample columns mapped of {}", cols.len(), head.iter().filter(|h| h.contains("_TenPx")).count());
+    eprintln!(
+        "CCLE TMT sheet '{name}': {} sample columns mapped of {}",
+        cols.len(),
+        head.iter().filter(|h| h.contains("_TenPx")).count()
+    );
     let mut out: Prot = HashMap::new();
     for row in rows {
         let g = row[gcol].to_string();
@@ -220,12 +265,24 @@ fn read_ccle_tmt(path: &str, ccle_to_model: &HashMap<String, String>) -> Result<
 
 /// Ig constant protein of a line: log2 of summed linear intensities of quantified Ig constant genes
 fn ig_prot(p: &HashMap<String, f64>) -> f64 {
-    let s: f64 = IGC.iter().filter_map(|g| p.get(*g)).map(|v| 2f64.powf(*v)).sum();
-    if s > 0.0 { s.log2() } else { f64::NAN }
+    let s: f64 = IGC
+        .iter()
+        .filter_map(|g| p.get(*g))
+        .map(|v| 2f64.powf(*v))
+        .sum();
+    if s > 0.0 {
+        s.log2()
+    } else {
+        f64::NAN
+    }
 }
 fn serum(p: &HashMap<String, f64>) -> f64 {
     let v: Vec<f64> = SERUM.iter().filter_map(|g| p.get(*g)).copied().collect();
-    if v.is_empty() { f64::NAN } else { v.iter().sum::<f64>() / v.len() as f64 }
+    if v.is_empty() {
+        f64::NAN
+    } else {
+        v.iter().sum::<f64>() / v.len() as f64
+    }
 }
 
 fn main() -> Result<()> {
@@ -238,7 +295,12 @@ fn main() -> Result<()> {
     let mut lines = recs.into_iter();
     let head = lines.next().unwrap();
     let col = |n: &str| head.iter().position(|x| x == n).unwrap();
-    let (c_id, c_ct, c_tis, c_ccle) = (col("model_id"), col("cancer_type"), col("tissue"), col("CCLE_ID"));
+    let (c_id, c_ct, c_tis, c_ccle) = (
+        col("model_id"),
+        col("cancer_type"),
+        col("tissue"),
+        col("CCLE_ID"),
+    );
     let mut models: HashMap<String, Model> = HashMap::new();
     let mut ccle: HashMap<String, String> = HashMap::new();
     for x in lines {
@@ -248,7 +310,11 @@ fn main() -> Result<()> {
         let ct = x[c_ct].clone();
         models.insert(
             x[c_id].clone(),
-            Model { grp: group_of(&ct), hepatic: ct == "Hepatocellular Carcinoma" || x[c_tis] == "Liver", ctype: ct },
+            Model {
+                grp: group_of(&ct),
+                hepatic: ct == "Hepatocellular Carcinoma" || x[c_tis] == "Liver",
+                ctype: ct,
+            },
         );
         if !x[c_ccle].is_empty() {
             ccle.insert(x[c_ccle].clone(), x[c_id].clone());
@@ -288,15 +354,35 @@ fn main() -> Result<()> {
     let mut wl = std::fs::File::create(format!("{odir}/cellline_lines.tsv"))?;
     writeln!(wl, "set\tmodel_id\tcancer_type\tgroup\tig_rna_tpm\tig_protein_log2\tig_genes_quantified\tserum_log2")?;
     // R1
-    let by = |g: Grp| -> Vec<f64> { rna.iter().filter(|(m, _)| models.get(*m).map(|x| x.grp == g).unwrap_or(false)).map(|(_, v)| *v).collect() };
+    let by = |g: Grp| -> Vec<f64> {
+        rna.iter()
+            .filter(|(m, _)| models.get(*m).map(|x| x.grp == g).unwrap_or(false))
+            .map(|(_, v)| *v)
+            .collect()
+    };
     let (rmy, rbl, rca) = (by(Grp::Myeloma), by(Grp::BLymphoma), by(Grp::Carcinoma));
     let ca10 = rca.iter().filter(|&&v| v >= 10.0).count() as f64 / rca.len().max(1) as f64;
     let (mmy, mca) = (median(rmy.clone()), median(rca.clone()));
     writeln!(sm, "R1 RNA Ig constant TPM: myeloma n {} median {:.0}; B lymphoma n {} median {:.0}; carcinoma n {} median {:.2}, fraction >= 10 TPM {:.3}, >= 100 TPM {:.3}",
         rmy.len(), mmy, rbl.len(), median(rbl), rca.len(), mca, ca10, rca.iter().filter(|&&v| v >= 100.0).count() as f64 / rca.len().max(1) as f64)?;
     let rna_ok = mca < 0.01 * mmy && ca10 < 0.1;
+    // every line with RNA-seq (figure input, Amendment 11 E1)
+    {
+        let mut wr = std::fs::File::create(format!("{odir}/rna_lines.tsv"))?;
+        writeln!(wr, "model_id\tcancer_type\tgroup\tig_rna_tpm")?;
+        let mut v: Vec<(&String, &f64)> = rna.iter().collect();
+        v.sort_by(|a, b| a.0.cmp(b.0));
+        for (m, t) in v {
+            if let Some(x) = models.get(m) {
+                writeln!(wr, "{m}\t{}\t{:?}\t{t:.3}", x.ctype, x.grp)?;
+            }
+        }
+    }
     let mut verdicts = vec![];
-    for (set, prot) in [("ProCan", read_procan(procan)?), ("CCLE_TMT", read_ccle_tmt(tmt, &ccle)?)] {
+    for (set, prot) in [
+        ("ProCan", read_procan(procan)?),
+        ("CCLE_TMT", read_ccle_tmt(tmt, &ccle)?),
+    ] {
         let mut per: BTreeMap<Grp, Vec<(f64, f64, f64, usize)>> = BTreeMap::new();
         for (m, p) in &prot {
             let Some(md) = models.get(m) else { continue };
@@ -304,7 +390,11 @@ fn main() -> Result<()> {
             let nq = IGC.iter().filter(|g| p.contains_key(**g)).count();
             let rv = rna.get(m).copied().unwrap_or(f64::NAN);
             let se = if md.hepatic { f64::NAN } else { serum(p) };
-            writeln!(wl, "{set}\t{m}\t{}\t{:?}\t{rv:.2}\t{ip:.3}\t{nq}\t{se:.3}", md.ctype, md.grp)?;
+            writeln!(
+                wl,
+                "{set}\t{m}\t{}\t{:?}\t{rv:.2}\t{ip:.3}\t{nq}\t{se:.3}",
+                md.ctype, md.grp
+            )?;
             per.entry(md.grp).or_default().push((ip, rv, se, nq));
         }
         for (g, v) in &per {
@@ -314,10 +404,18 @@ fn main() -> Result<()> {
         }
         let ca = per.get(&Grp::Carcinoma).cloned().unwrap_or_default();
         let my = per.get(&Grp::Myeloma).cloned().unwrap_or_default();
-        let gap = median(my.iter().map(|x| x.0).collect()) - median(ca.iter().map(|x| x.0).collect());
-        let (r_rna, p_rna, n_rna) = spearman(&ca.iter().map(|x| (x.0, (x.1 + 0.01).log2())).collect::<Vec<_>>());
+        let gap =
+            median(my.iter().map(|x| x.0).collect()) - median(ca.iter().map(|x| x.0).collect());
+        let (r_rna, p_rna, n_rna) = spearman(
+            &ca.iter()
+                .map(|x| (x.0, (x.1 + 0.01).log2()))
+                .collect::<Vec<_>>(),
+        );
         let (r_se, p_se, n_se) = spearman(&ca.iter().map(|x| (x.0, x.2)).collect::<Vec<_>>());
-        writeln!(sm, "P1 {set} myeloma - carcinoma median Ig protein (detected lines) {gap:.2} log2")?;
+        writeln!(
+            sm,
+            "P1 {set} myeloma - carcinoma median Ig protein (detected lines) {gap:.2} log2"
+        )?;
         writeln!(sm, "P2 {set} carcinoma: Spearman Ig protein vs Ig RNA {r_rna:.3} (P {p_rna:.2e}, n {n_rna}); vs serum index {r_se:.3} (P {p_se:.2e}, n {n_se})")?;
         let prot_ok = gap >= 6.6 || !(r_rna >= 0.2);
         let v = if rna_ok && prot_ok {
@@ -330,6 +428,9 @@ fn main() -> Result<()> {
         writeln!(sm, "VERDICT {set} {v}")?;
         verdicts.push(v);
     }
-    eprint!("{}", std::fs::read_to_string(format!("{odir}/cellline_summary.txt"))?);
+    eprint!(
+        "{}",
+        std::fs::read_to_string(format!("{odir}/cellline_summary.txt"))?
+    );
     Ok(())
 }

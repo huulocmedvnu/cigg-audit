@@ -1,0 +1,1364 @@
+model_id	cancer_type	group	ig_rna_tpm
+SIDM00001	Other Blood Cancers	Other	4811.430
+SIDM00002	Neuroblastoma	Other	11.700
+SIDM00003	Melanoma	Other	0.000
+SIDM00005	Breast Carcinoma	Carcinoma	12.880
+SIDM00006	Other Solid Cancers	Other	0.040
+SIDM00007	Other Solid Cancers	Other	0.450
+SIDM00008	Ovarian Carcinoma	Carcinoma	7.970
+SIDM00009	Acute Myeloid Leukemia	Other	8219.970
+SIDM00011	Melanoma	Other	10.330
+SIDM00014	Colorectal Carcinoma	Carcinoma	0.630
+SIDM00015	Esophageal Squamous Cell Carcinoma	Carcinoma	15.720
+SIDM00016	Neuroblastoma	Other	9.190
+SIDM00017	Squamous Cell Lung Carcinoma	Carcinoma	0.080
+SIDM00018	Acute Myeloid Leukemia	Other	0.650
+SIDM00023	Esophageal Squamous Cell Carcinoma	Carcinoma	0.200
+SIDM00025	Head and Neck Carcinoma	Carcinoma	0.380
+SIDM00026	Other Solid Cancers	Other	8.110
+SIDM00027	Kidney Carcinoma	Carcinoma	0.710
+SIDM00029	Small Cell Lung Carcinoma	Carcinoma	7.880
+SIDM00032	Bladder Carcinoma	Carcinoma	0.700
+SIDM00036	Colorectal Carcinoma	Carcinoma	1.940
+SIDM00040	Gastric Carcinoma	Carcinoma	0.030
+SIDM00041	Gastric Carcinoma	Carcinoma	0.120
+SIDM00042	Pancreatic Carcinoma	Carcinoma	0.030
+SIDM00043	Head and Neck Carcinoma	Carcinoma	0.330
+SIDM00044	Head and Neck Carcinoma	Carcinoma	0.150
+SIDM00045	Gastric Carcinoma	Carcinoma	0.030
+SIDM00046	Non-Small Cell Lung Carcinoma	Carcinoma	1.290
+SIDM00047	Non-Small Cell Lung Carcinoma	Carcinoma	0.090
+SIDM00048	Non-Small Cell Lung Carcinoma	Carcinoma	0.040
+SIDM00049	Colorectal Carcinoma	Carcinoma	0.590
+SIDM00050	Chondrosarcoma	Other	0.000
+SIDM00051	Chondrosarcoma	Other	0.020
+SIDM00052	Esophageal Squamous Cell Carcinoma	Carcinoma	0.170
+SIDM00053	Pancreatic Carcinoma	Carcinoma	0.080
+SIDM00054	Pancreatic Carcinoma	Carcinoma	0.090
+SIDM00056	Thyroid Gland Carcinoma	Carcinoma	0.320
+SIDM00057	Neuroblastoma	Other	0.150
+SIDM00062	Hepatocellular Carcinoma	Carcinoma	0.380
+SIDM00063	Melanoma	Other	3.520
+SIDM00064	Hepatocellular Carcinoma	Carcinoma	0.040
+SIDM00065	Hepatocellular Carcinoma	Carcinoma	3.090
+SIDM00068	Colorectal Carcinoma	Carcinoma	0.300
+SIDM00070	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	456.990
+SIDM00071	Colorectal Carcinoma	Carcinoma	3.100
+SIDM00074	Burkitt's Lymphoma	BLymphoma	6327.960
+SIDM00077	Oral Cavity Carcinoma	Carcinoma	0.330
+SIDM00078	Oral Cavity Carcinoma	Carcinoma	1.270
+SIDM00079	Ovarian Carcinoma	Carcinoma	3.630
+SIDM00080	Melanoma	Other	0.380
+SIDM00081	Melanoma	Other	5.980
+SIDM00082	Melanoma	Other	0.090
+SIDM00083	Glioblastoma	Other	1.370
+SIDM00084	Glioblastoma	Other	1.770
+SIDM00085	Glioma	Other	1.160
+SIDM00086	Kidney Carcinoma	Carcinoma	0.000
+SIDM00087	Plasma Cell Myeloma	Myeloma	45656.980
+SIDM00088	Prostate Carcinoma	Carcinoma	2.490
+SIDM00090	Ovarian Carcinoma	Carcinoma	3.860
+SIDM00091	Ovarian Carcinoma	Carcinoma	0.230
+SIDM00092	Ovarian Carcinoma	Carcinoma	3.630
+SIDM00093	Ovarian Carcinoma	Carcinoma	1.110
+SIDM00094	Kidney Carcinoma	Carcinoma	0.000
+SIDM00095	Glioblastoma	Other	1.400
+SIDM00096	T-Cell Non-Hodgkin's Lymphoma	Other	0.730
+SIDM00097	Breast Carcinoma	Carcinoma	0.870
+SIDM00098	Mesothelioma	Other	0.340
+SIDM00099	Mesothelioma	Other	0.040
+SIDM00100	Mesothelioma	Other	1.680
+SIDM00101	Mesothelioma	Other	0.040
+SIDM00102	Mesothelioma	Other	1.940
+SIDM00103	Mesothelioma	Other	0.070
+SIDM00104	Mesothelioma	Other	0.000
+SIDM00105	Ovarian Carcinoma	Carcinoma	4.360
+SIDM00107	Melanoma	Other	49.440
+SIDM00108	Melanoma	Other	4.180
+SIDM00111	Glioma	Other	0.240
+SIDM00112	Kidney Carcinoma	Carcinoma	0.080
+SIDM00113	Kidney Carcinoma	Carcinoma	0.790
+SIDM00114	Non-Small Cell Lung Carcinoma	Carcinoma	0.040
+SIDM00115	Head and Neck Carcinoma	Carcinoma	0.230
+SIDM00116	Non-Small Cell Lung Carcinoma	Carcinoma	0.200
+SIDM00117	Non-Small Cell Lung Carcinoma	Carcinoma	2.330
+SIDM00118	Colorectal Carcinoma	Carcinoma	0.000
+SIDM00119	Non-Small Cell Lung Carcinoma	Carcinoma	2.820
+SIDM00120	Prostate Carcinoma	Carcinoma	0.110
+SIDM00121	T-Lymphoblastic Leukemia	Other	2.230
+SIDM00122	Breast Carcinoma	Carcinoma	2.020
+SIDM00123	Kidney Carcinoma	Carcinoma	3.570
+SIDM00124	Kidney Carcinoma	Carcinoma	2.940
+SIDM00125	Kidney Carcinoma	Carcinoma	0.590
+SIDM00126	Melanoma	Other	0.310
+SIDM00127	Oral Cavity Carcinoma	Carcinoma	0.040
+SIDM00128	Head and Neck Carcinoma	Carcinoma	0.000
+SIDM00129	Melanoma	Other	0.080
+SIDM00130	Pancreatic Carcinoma	Carcinoma	2.770
+SIDM00131	Glioma	Other	3.390
+SIDM00132	Pancreatic Carcinoma	Carcinoma	4.590
+SIDM00133	Non-Small Cell Lung Carcinoma	Carcinoma	3.030
+SIDM00134	Non-Small Cell Lung Carcinoma	Carcinoma	0.510
+SIDM00135	Breast Carcinoma	Carcinoma	0.570
+SIDM00136	Colorectal Carcinoma	Carcinoma	0.080
+SIDM00137	Non-Small Cell Lung Carcinoma	Carcinoma	0.320
+SIDM00138	Non-Small Cell Lung Carcinoma	Carcinoma	2.470
+SIDM00139	Mesothelioma	Other	0.480
+SIDM00140	Melanoma	Other	1.920
+SIDM00142	Endometrial Carcinoma	Carcinoma	1.530
+SIDM00143	Small Cell Lung Carcinoma	Carcinoma	14.510
+SIDM00144	Non-Small Cell Lung Carcinoma	Carcinoma	0.280
+SIDM00145	T-Lymphoblastic Leukemia	Other	0.270
+SIDM00146	Breast Carcinoma	Carcinoma	86.150
+SIDM00147	Breast Carcinoma	Carcinoma	13.250
+SIDM00148	Breast Carcinoma	Carcinoma	2.980
+SIDM00149	Melanoma	Other	0.570
+SIDM00150	Colorectal Carcinoma	Carcinoma	3.580
+SIDM00151	Ovarian Carcinoma	Carcinoma	4.380
+SIDM00153	T-Lymphoblastic Leukemia	Other	0.970
+SIDM00154	Mesothelioma	Other	0.000
+SIDM00155	Head and Neck Carcinoma	Carcinoma	0.230
+SIDM00156	Neuroblastoma	Other	0.490
+SIDM00157	Neuroblastoma	Other	0.120
+SIDM00158	Glioblastoma	Other	4.440
+SIDM00159	Biliary Tract Carcinoma	Carcinoma	1.260
+SIDM00160	Biliary Tract Carcinoma	Carcinoma	1.090
+SIDM00161	Biliary Tract Carcinoma	Carcinoma	1.170
+SIDM00162	Biliary Tract Carcinoma	Carcinoma	1.570
+SIDM00163	Biliary Tract Carcinoma	Carcinoma	1.450
+SIDM00164	Biliary Tract Carcinoma	Carcinoma	2.750
+SIDM00165	Other Solid Cancers	Other	1.160
+SIDM00166	Other Solid Cancers	Other	6.160
+SIDM00167	Head and Neck Carcinoma	Carcinoma	1.250
+SIDM00168	Head and Neck Carcinoma	Carcinoma	2.220
+SIDM00169	Head and Neck Carcinoma	Carcinoma	5.590
+SIDM00170	Head and Neck Carcinoma	Carcinoma	3.190
+SIDM00171	Colorectal Carcinoma	Carcinoma	0.930
+SIDM00172	Head and Neck Carcinoma	Carcinoma	4.490
+SIDM00173	Head and Neck Carcinoma	Carcinoma	4.030
+SIDM00174	Head and Neck Carcinoma	Carcinoma	0.040
+SIDM00175	Melanoma	Other	0.000
+SIDM00176	Chondrosarcoma	Other	0.040
+SIDM00179	Melanoma	Other	0.740
+SIDM00180	Kidney Carcinoma	Carcinoma	0.040
+SIDM00181	Bladder Carcinoma	Carcinoma	0.160
+SIDM00182	Head and Neck Carcinoma	Carcinoma	0.110
+SIDM00183	Small Cell Lung Carcinoma	Carcinoma	0.720
+SIDM00184	Melanoma	Other	0.180
+SIDM00185	Melanoma	Other	0.030
+SIDM00186	Kidney Carcinoma	Carcinoma	0.000
+SIDM00187	Kidney Carcinoma	Carcinoma	1.380
+SIDM00188	Kidney Carcinoma	Carcinoma	58.280
+SIDM00189	Melanoma	Other	14.110
+SIDM00190	Melanoma	Other	0.030
+SIDM00191	Kidney Carcinoma	Carcinoma	0.070
+SIDM00192	Colorectal Carcinoma	Carcinoma	0.640
+SIDM00193	Colorectal Carcinoma	Carcinoma	0.090
+SIDM00194	Colorectal Carcinoma	Carcinoma	0.980
+SIDM00195	Ewing's Sarcoma	Other	1.500
+SIDM00196	Ewing's Sarcoma	Other	0.150
+SIDM00197	Ewing's Sarcoma	Other	6.530
+SIDM00198	Ewing's Sarcoma	Other	0.590
+SIDM00199	Chondrosarcoma	Other	0.100
+SIDM00200	Ewing's Sarcoma	Other	0.130
+SIDM00201	Ewing's Sarcoma	Other	0.000
+SIDM00202	Ewing's Sarcoma	Other	5.700
+SIDM00203	Ewing's Sarcoma	Other	4.470
+SIDM00206	Glioblastoma	Other	0.200
+SIDM00207	Glioblastoma	Other	0.410
+SIDM00208	Glioblastoma	Other	0.000
+SIDM00209	Glioblastoma	Other	0.570
+SIDM00210	Ovarian Carcinoma	Carcinoma	0.440
+SIDM00211	B-Lymphoblastic Leukemia	Other	121.920
+SIDM00212	Glioblastoma	Other	2.290
+SIDM00213	Thyroid Gland Carcinoma	Carcinoma	4.590
+SIDM00214	Colorectal Carcinoma	Carcinoma	0.000
+SIDM00215	Colorectal Carcinoma	Carcinoma	0.060
+SIDM00216	Colorectal Carcinoma	Carcinoma	0.000
+SIDM00217	Colorectal Carcinoma	Carcinoma	2.880
+SIDM00218	Thyroid Gland Carcinoma	Carcinoma	3.400
+SIDM00220	Ovarian Carcinoma	Carcinoma	0.910
+SIDM00222	Mesothelioma	Other	0.960
+SIDM00223	Small Cell Lung Carcinoma	Carcinoma	0.280
+SIDM00224	Mesothelioma	Other	0.160
+SIDM00225	Melanoma	Other	0.040
+SIDM00226	Neuroblastoma	Other	1.750
+SIDM00227	Neuroblastoma	Other	0.500
+SIDM00228	Thyroid Gland Carcinoma	Carcinoma	7.610
+SIDM00230	Small Cell Lung Carcinoma	Carcinoma	60.300
+SIDM00231	Kidney Carcinoma	Carcinoma	0.590
+SIDM00232	Kidney Carcinoma	Carcinoma	0.110
+SIDM00233	T-Lymphoblastic Leukemia	Other	186.140
+SIDM00234	Other Solid Cancers	Other	0.220
+SIDM00235	Kidney Carcinoma	Carcinoma	1.410
+SIDM00237	Non-Small Cell Lung Carcinoma	Carcinoma	2.530
+SIDM00238	Ovarian Carcinoma	Carcinoma	1.960
+SIDM00239	Kidney Carcinoma	Carcinoma	2.010
+SIDM00240	Cervical Carcinoma	Carcinoma	1.830
+SIDM00241	Breast Carcinoma	Carcinoma	0.000
+SIDM00242	Osteosarcoma	Other	0.400
+SIDM00243	Other Solid Cancers	Other	0.030
+SIDM00244	Neuroblastoma	Other	0.030
+SIDM00245	Small Cell Lung Carcinoma	Carcinoma	11.780
+SIDM00247	Gastric Carcinoma	Carcinoma	0.810
+SIDM00248	Gastric Carcinoma	Carcinoma	0.440
+SIDM00249	Esophageal Squamous Cell Carcinoma	Carcinoma	4.690
+SIDM00250	Esophageal Squamous Cell Carcinoma	Carcinoma	3.710
+SIDM00251	Gastric Carcinoma	Carcinoma	0.800
+SIDM00252	Biliary Tract Carcinoma	Carcinoma	0.340
+SIDM00253	Neuroblastoma	Other	1.080
+SIDM00254	Neuroblastoma	Other	0.040
+SIDM00255	Neuroblastoma	Other	0.040
+SIDM00256	Neuroblastoma	Other	3.270
+SIDM00257	Neuroblastoma	Other	0.040
+SIDM00258	Neuroblastoma	Other	0.040
+SIDM00259	Neuroblastoma	Other	0.740
+SIDM00260	Gastric Carcinoma	Carcinoma	0.120
+SIDM00261	Ewing's Sarcoma	Other	3.720
+SIDM00262	Ewing's Sarcoma	Other	0.000
+SIDM00263	Ewing's Sarcoma	Other	1.960
+SIDM00264	Ewing's Sarcoma	Other	1.880
+SIDM00265	Ewing's Sarcoma	Other	0.000
+SIDM00266	Ewing's Sarcoma	Other	8.920
+SIDM00267	Biliary Tract Carcinoma	Carcinoma	0.200
+SIDM00269	Ewing's Sarcoma	Other	0.120
+SIDM00270	Head and Neck Carcinoma	Carcinoma	5.670
+SIDM00271	Gastric Carcinoma	Carcinoma	6.430
+SIDM00272	Breast Carcinoma	Carcinoma	0.570
+SIDM00273	Glioblastoma	Other	1.760
+SIDM00274	Gastric Carcinoma	Carcinoma	0.150
+SIDM00276	Biliary Tract Carcinoma	Carcinoma	0.000
+SIDM00277	Acute Myeloid Leukemia	Other	69.340
+SIDM00278	Esophageal Squamous Cell Carcinoma	Carcinoma	2.440
+SIDM00279	Gastric Carcinoma	Carcinoma	2.560
+SIDM00280	Gastric Carcinoma	Carcinoma	2.320
+SIDM00281	Other Solid Cancers	Other	0.180
+SIDM00282	Colorectal Carcinoma	Carcinoma	2.060
+SIDM00283	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	2427.400
+SIDM00284	Melanoma	Other	1.320
+SIDM00285	Neuroblastoma	Other	0.800
+SIDM00286	Neuroblastoma	Other	1.300
+SIDM00287	B-Lymphoblastic Leukemia	Other	15774.680
+SIDM00289	B-Lymphoblastic Leukemia	Other	579.330
+SIDM00290	Gastric Carcinoma	Carcinoma	0.390
+SIDM00291	Melanoma	Other	0.060
+SIDM00292	Small Cell Lung Carcinoma	Carcinoma	2.400
+SIDM00293	Small Cell Lung Carcinoma	Carcinoma	0.040
+SIDM00294	Small Cell Lung Carcinoma	Carcinoma	15.950
+SIDM00296	Small Cell Lung Carcinoma	Carcinoma	10.990
+SIDM00297	Non-Small Cell Lung Carcinoma	Carcinoma	0.700
+SIDM00298	Squamous Cell Lung Carcinoma	Carcinoma	12.600
+SIDM00299	Other Sarcomas	Other	0.110
+SIDM00300	Squamous Cell Lung Carcinoma	Carcinoma	1.000
+SIDM00301	Pancreatic Carcinoma	Carcinoma	3.850
+SIDM00302	Other Solid Cancers	Other	0.480
+SIDM00303	Ovarian Carcinoma	Carcinoma	5.460
+SIDM00304	Ovarian Carcinoma	Carcinoma	1.550
+SIDM00305	Ovarian Carcinoma	Carcinoma	0.320
+SIDM00306	Non-Small Cell Lung Carcinoma	Carcinoma	0.590
+SIDM00307	Squamous Cell Lung Carcinoma	Carcinoma	4.190
+SIDM00308	Chronic Myelogenous Leukemia	Other	0.300
+SIDM00309	Mesothelioma	Other	0.040
+SIDM00310	Mesothelioma	Other	0.260
+SIDM00311	Mesothelioma	Other	0.040
+SIDM00312	Plasma Cell Myeloma	Myeloma	60703.250
+SIDM00313	Hodgkin's Lymphoma	Other	92.840
+SIDM00314	Breast Carcinoma	Carcinoma	7.980
+SIDM00315	Glioblastoma	Other	0.470
+SIDM00316	Glioblastoma	Other	0.850
+SIDM00317	Kidney Carcinoma	Carcinoma	0.240
+SIDM00318	Kidney Carcinoma	Carcinoma	5.320
+SIDM00319	Melanoma	Other	0.160
+SIDM00320	Non-Small Cell Lung Carcinoma	Carcinoma	0.140
+SIDM00321	Ovarian Carcinoma	Carcinoma	3.550
+SIDM00322	Esophageal Squamous Cell Carcinoma	Carcinoma	0.120
+SIDM00323	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	4083.200
+SIDM00324	Neuroblastoma	Other	1.060
+SIDM00325	Esophageal Squamous Cell Carcinoma	Carcinoma	5.470
+SIDM00326	Esophageal Squamous Cell Carcinoma	Carcinoma	0.330
+SIDM00327	Hodgkin's Lymphoma	Other	222.070
+SIDM00328	Esophageal Squamous Cell Carcinoma	Carcinoma	0.250
+SIDM00329	Hodgkin's Lymphoma	Other	26.050
+SIDM00330	Neuroblastoma	Other	34.110
+SIDM00331	B-Lymphoblastic Leukemia	Other	1166.160
+SIDM00332	Breast Carcinoma	Carcinoma	0.980
+SIDM00333	Endometrial Carcinoma	Carcinoma	9.530
+SIDM00334	Endometrial Carcinoma	Carcinoma	0.130
+SIDM00335	Endometrial Carcinoma	Carcinoma	11.330
+SIDM00336	Melanoma	Other	10.700
+SIDM00337	Melanoma	Other	7.950
+SIDM00338	Acute Myeloid Leukemia	Other	11.960
+SIDM00339	Non-Small Cell Lung Carcinoma	Carcinoma	9.330
+SIDM00340	Plasma Cell Myeloma	Myeloma	9985.500
+SIDM00341	Squamous Cell Lung Carcinoma	Carcinoma	9.210
+SIDM00342	T-Lymphoblastic Leukemia	Other	216.860
+SIDM00343	Glioblastoma	Other	0.400
+SIDM00344	Non-Small Cell Lung Carcinoma	Carcinoma	17.470
+SIDM00345	Non-Small Cell Lung Carcinoma	Carcinoma	13.850
+SIDM00346	Chronic Myelogenous Leukemia	Other	0.350
+SIDM00347	Esophageal Squamous Cell Carcinoma	Carcinoma	2.470
+SIDM00348	Esophageal Squamous Cell Carcinoma	Carcinoma	2.710
+SIDM00349	Esophageal Squamous Cell Carcinoma	Carcinoma	0.660
+SIDM00350	Head and Neck Carcinoma	Carcinoma	0.030
+SIDM00351	Oral Cavity Carcinoma	Carcinoma	0.160
+SIDM00352	Ovarian Carcinoma	Carcinoma	2.440
+SIDM00353	Other Sarcomas	Other	4.200
+SIDM00354	Squamous Cell Lung Carcinoma	Carcinoma	2.640
+SIDM00355	Non-Small Cell Lung Carcinoma	Carcinoma	4.600
+SIDM00356	Non-Small Cell Lung Carcinoma	Carcinoma	0.870
+SIDM00358	Gastric Carcinoma	Carcinoma	3.720
+SIDM00359	Colorectal Carcinoma	Carcinoma	2.060
+SIDM00360	Other Solid Cancers	Other	0.360
+SIDM00362	Burkitt's Lymphoma	BLymphoma	5473.140
+SIDM00363	Acute Myeloid Leukemia	Other	1.520
+SIDM00364	B-Lymphoblastic Leukemia	Other	4935.380
+SIDM00365	Small Cell Lung Carcinoma	Carcinoma	0.690
+SIDM00367	Small Cell Lung Carcinoma	Carcinoma	0.400
+SIDM00368	Small Cell Lung Carcinoma	Carcinoma	4.300
+SIDM00369	Esophageal Squamous Cell Carcinoma	Carcinoma	1.750
+SIDM00370	T-Lymphoblastic Leukemia	Other	5.220
+SIDM00371	Pancreatic Carcinoma	Carcinoma	0.070
+SIDM00373	Endometrial Carcinoma	Carcinoma	5.660
+SIDM00374	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	1448.870
+SIDM00375	Head and Neck Carcinoma	Carcinoma	0.000
+SIDM00376	B-Lymphoblastic Leukemia	Other	1191.010
+SIDM00377	Other Sarcomas	Other	0.120
+SIDM00379	Glioma	Other	0.120
+SIDM00380	Acute Myeloid Leukemia	Other	1.150
+SIDM00381	Cervical Carcinoma	Carcinoma	0.060
+SIDM00382	Glioblastoma	Other	3.430
+SIDM00383	Gastric Carcinoma	Carcinoma	1.360
+SIDM00384	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	0.290
+SIDM00386	Ewing's Sarcoma	Other	4.180
+SIDM00387	Neuroblastoma	Other	2.400
+SIDM00388	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	12806.800
+SIDM00389	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	5661.290
+SIDM00390	T-Cell Non-Hodgkin's Lymphoma	Other	2.080
+SIDM00391	Plasma Cell Myeloma	Myeloma	15479.180
+SIDM00392	Melanoma	Other	5.870
+SIDM00393	Gastric Carcinoma	Carcinoma	0.040
+SIDM00394	Cervical Carcinoma	Carcinoma	0.000
+SIDM00395	Neuroblastoma	Other	2.550
+SIDM00396	Acute Myeloid Leukemia	Other	1.140
+SIDM00397	Acute Myeloid Leukemia	Other	3.430
+SIDM00399	Head and Neck Carcinoma	Carcinoma	0.000
+SIDM00400	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	6150.800
+SIDM00401	Melanoma	Other	0.000
+SIDM00402	Bladder Carcinoma	Carcinoma	3.460
+SIDM00403	T-Lymphoblastic Leukemia	Other	1.600
+SIDM00404	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	2053.910
+SIDM00405	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	4261.860
+SIDM00406	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	5219.850
+SIDM00407	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	6514.140
+SIDM00410	Other Blood Cancers	Other	693.640
+SIDM00411	Pancreatic Carcinoma	Carcinoma	5.000
+SIDM00412	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	10750.270
+SIDM00413	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	7205.810
+SIDM00414	Bladder Carcinoma	Carcinoma	19.280
+SIDM00415	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	6837.710
+SIDM00416	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	4979.800
+SIDM00417	Plasma Cell Myeloma	Myeloma	76309.050
+SIDM00418	Thyroid Gland Carcinoma	Carcinoma	0.040
+SIDM00419	Ewing's Sarcoma	Other	4.310
+SIDM00420	Bladder Carcinoma	Carcinoma	4.640
+SIDM00421	T-Cell Non-Hodgkin's Lymphoma	Other	1.780
+SIDM00422	Hodgkin's Lymphoma	Other	237.670
+SIDM00423	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	8873.860
+SIDM00424	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	11094.560
+SIDM00425	Ovarian Carcinoma	Carcinoma	0.550
+SIDM00426	Rhabdomyosarcoma	Other	63.620
+SIDM00427	Ewing's Sarcoma	Other	0.190
+SIDM00428	Acute Myeloid Leukemia	Other	9.670
+SIDM00429	B-Lymphoblastic Leukemia	Other	7305.120
+SIDM00431	T-Lymphoblastic Leukemia	Other	2.290
+SIDM00433	T-Lymphoblastic Leukemia	Other	2.810
+SIDM00434	Plasma Cell Myeloma	Myeloma	75.340
+SIDM00435	Acute Myeloid Leukemia	Other	1.630
+SIDM00437	Acute Myeloid Leukemia	Other	14.280
+SIDM00438	B-Lymphoblastic Leukemia	Other	11751.040
+SIDM00441	Acute Myeloid Leukemia	Other	0.040
+SIDM00442	Thyroid Gland Carcinoma	Carcinoma	1.300
+SIDM00443	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	9157.110
+SIDM00444	Esophageal Carcinoma	Carcinoma	0.070
+SIDM00445	Esophageal Carcinoma	Carcinoma	0.090
+SIDM00446	Acute Myeloid Leukemia	Other	4.780
+SIDM00447	B-Lymphoblastic Leukemia	Other	488.350
+SIDM00448	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	2938.320
+SIDM00449	B-Lymphoblastic Leukemia	Other	3767.950
+SIDM00450	Acute Myeloid Leukemia	Other	1.070
+SIDM00451	T-Lymphoblastic Leukemia	Other	1.490
+SIDM00452	Pancreatic Carcinoma	Carcinoma	1.030
+SIDM00453	Pancreatic Carcinoma	Carcinoma	0.570
+SIDM00454	Rhabdomyosarcoma	Other	3.070
+SIDM00455	Pancreatic Carcinoma	Carcinoma	0.250
+SIDM00457	Plasma Cell Myeloma	Myeloma	23150.970
+SIDM00458	Acute Myeloid Leukemia	Other	0.310
+SIDM00459	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	15355.350
+SIDM00460	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	2858.200
+SIDM00461	Acute Myeloid Leukemia	Other	5.210
+SIDM00462	Acute Myeloid Leukemia	Other	5.260
+SIDM00463	T-Lymphoblastic Leukemia	Other	1.970
+SIDM00465	Ovarian Carcinoma	Carcinoma	0.000
+SIDM00466	Ovarian Carcinoma	Carcinoma	0.100
+SIDM00467	Acute Myeloid Leukemia	Other	1667.340
+SIDM00469	Pancreatic Carcinoma	Carcinoma	1.100
+SIDM00472	Ovarian Carcinoma	Carcinoma	0.040
+SIDM00473	Oral Cavity Carcinoma	Carcinoma	1.390
+SIDM00474	Ovarian Carcinoma	Carcinoma	4.670
+SIDM00475	Ovarian Carcinoma	Carcinoma	1.240
+SIDM00476	Ovarian Carcinoma	Carcinoma	0.000
+SIDM00477	Esophageal Carcinoma	Carcinoma	3.740
+SIDM00478	Esophageal Squamous Cell Carcinoma	Carcinoma	0.580
+SIDM00479	Esophageal Carcinoma	Carcinoma	1.210
+SIDM00480	Ovarian Carcinoma	Carcinoma	3.150
+SIDM00481	Ovarian Carcinoma	Carcinoma	0.770
+SIDM00482	Chronic Myelogenous Leukemia	Other	2018.380
+SIDM00483	Esophageal Carcinoma	Carcinoma	0.000
+SIDM00484	Thyroid Gland Carcinoma	Carcinoma	5.800
+SIDM00485	Oral Cavity Carcinoma	Carcinoma	1.160
+SIDM00486	Squamous Cell Lung Carcinoma	Carcinoma	2.100
+SIDM00487	Colorectal Carcinoma	Carcinoma	0.000
+SIDM00488	Colorectal Carcinoma	Carcinoma	0.040
+SIDM00489	Head and Neck Carcinoma	Carcinoma	0.540
+SIDM00490	Glioma	Other	0.500
+SIDM00491	Thyroid Gland Carcinoma	Carcinoma	0.030
+SIDM00492	Glioblastoma	Other	3.590
+SIDM00493	Other Solid Cancers	Other	1.370
+SIDM00494	Non-Small Cell Lung Carcinoma	Carcinoma	0.830
+SIDM00495	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	1373.310
+SIDM00496	Thyroid Gland Carcinoma	Carcinoma	0.000
+SIDM00497	Colorectal Carcinoma	Carcinoma	1.380
+SIDM00498	Colorectal Carcinoma	Carcinoma	0.860
+SIDM00499	Prostate Carcinoma	Carcinoma	0.550
+SIDM00500	Colorectal Carcinoma	Carcinoma	2.340
+SIDM00501	Oral Cavity Carcinoma	Carcinoma	0.420
+SIDM00502	B-Lymphoblastic Leukemia	Other	12560.030
+SIDM00503	Gastric Carcinoma	Carcinoma	0.790
+SIDM00504	Glioma	Other	0.370
+SIDM00505	Pancreatic Carcinoma	Carcinoma	3.710
+SIDM00506	Small Cell Lung Carcinoma	Carcinoma	0.500
+SIDM00507	Other Solid Cancers	Other	0.340
+SIDM00508	Squamous Cell Lung Carcinoma	Carcinoma	17.460
+SIDM00509	Small Cell Lung Carcinoma	Carcinoma	0.640
+SIDM00510	Small Cell Lung Carcinoma	Carcinoma	7.910
+SIDM00511	Small Cell Lung Carcinoma	Carcinoma	7.410
+SIDM00512	Non-Small Cell Lung Carcinoma	Carcinoma	1.060
+SIDM00513	Non-Small Cell Lung Carcinoma	Carcinoma	2.030
+SIDM00515	Melanoma	Other	1.710
+SIDM00516	Melanoma	Other	0.000
+SIDM00517	Head and Neck Carcinoma	Carcinoma	1.380
+SIDM00518	Mesothelioma	Other	35.940
+SIDM00519	Mesothelioma	Other	1.810
+SIDM00520	Mesothelioma	Other	0.220
+SIDM00521	Small Cell Lung Carcinoma	Carcinoma	6.300
+SIDM00522	Small Cell Lung Carcinoma	Carcinoma	3.740
+SIDM00523	Small Cell Lung Carcinoma	Carcinoma	0.320
+SIDM00524	Small Cell Lung Carcinoma	Carcinoma	492.890
+SIDM00525	Osteosarcoma	Other	10.270
+SIDM00526	Chronic Myelogenous Leukemia	Other	2.900
+SIDM00527	Colorectal Carcinoma	Carcinoma	0.220
+SIDM00528	Breast Carcinoma	Carcinoma	0.030
+SIDM00529	Breast Carcinoma	Carcinoma	10.600
+SIDM00530	Esophageal Carcinoma	Carcinoma	0.210
+SIDM00531	Pancreatic Carcinoma	Carcinoma	0.380
+SIDM00532	Glioma	Other	0.040
+SIDM00533	Pancreatic Carcinoma	Carcinoma	0.430
+SIDM00534	Colorectal Carcinoma	Carcinoma	0.210
+SIDM00535	Chondrosarcoma	Other	0.280
+SIDM00536	Colorectal Carcinoma	Carcinoma	6.560
+SIDM00537	Colorectal Carcinoma	Carcinoma	1.960
+SIDM00538	Esophageal Carcinoma	Carcinoma	0.530
+SIDM00539	Esophageal Carcinoma	Carcinoma	0.530
+SIDM00540	Oral Cavity Carcinoma	Carcinoma	0.070
+SIDM00541	Colorectal Carcinoma	Carcinoma	9.430
+SIDM00542	Glioblastoma	Other	0.000
+SIDM00543	Melanoma	Other	0.940
+SIDM00544	Neuroblastoma	Other	0.180
+SIDM00545	Melanoma	Other	10.480
+SIDM00546	Non-Small Cell Lung Carcinoma	Carcinoma	11.910
+SIDM00547	Non-Small Cell Lung Carcinoma	Carcinoma	10.160
+SIDM00548	Squamous Cell Lung Carcinoma	Carcinoma	4.150
+SIDM00549	B-Lymphoblastic Leukemia	Other	841.620
+SIDM00550	Esophageal Squamous Cell Carcinoma	Carcinoma	0.240
+SIDM00551	Esophageal Squamous Cell Carcinoma	Carcinoma	0.380
+SIDM00552	Rhabdomyosarcoma	Other	10.030
+SIDM00553	Acute Myeloid Leukemia	Other	0.150
+SIDM00554	Ovarian Carcinoma	Carcinoma	7.280
+SIDM00555	Glioblastoma	Other	16.770
+SIDM00556	Neuroblastoma	Other	25.280
+SIDM00557	Neuroblastoma	Other	16.710
+SIDM00560	Gastric Carcinoma	Carcinoma	0.180
+SIDM00561	Other Blood Cancers	Other	15198.930
+SIDM00562	Breast Carcinoma	Carcinoma	0.090
+SIDM00564	Ovarian Carcinoma	Carcinoma	1.950
+SIDM00565	Oral Cavity Carcinoma	Carcinoma	0.820
+SIDM00566	Oral Cavity Carcinoma	Carcinoma	0.160
+SIDM00567	Other Solid Cancers	Other	5.790
+SIDM00568	Gastric Carcinoma	Carcinoma	3.110
+SIDM00569	Osteosarcoma	Other	0.100
+SIDM00570	Gastric Carcinoma	Carcinoma	0.440
+SIDM00571	Pancreatic Carcinoma	Carcinoma	9.190
+SIDM00572	Gastric Carcinoma	Carcinoma	2.950
+SIDM00573	Glioblastoma	Other	0.040
+SIDM00574	Glioblastoma	Other	0.330
+SIDM00575	Glioma	Other	0.240
+SIDM00576	Acute Myeloid Leukemia	Other	244.650
+SIDM00577	Neuroblastoma	Other	0.830
+SIDM00578	Neuroblastoma	Other	0.580
+SIDM00579	Neuroblastoma	Other	32.360
+SIDM00580	Acute Myeloid Leukemia	Other	3.120
+SIDM00581	Glioblastoma	Other	6.110
+SIDM00582	Pancreatic Carcinoma	Carcinoma	2.520
+SIDM00583	Pancreatic Carcinoma	Carcinoma	0.420
+SIDM00584	Osteosarcoma	Other	0.000
+SIDM00585	Hepatocellular Carcinoma	Carcinoma	0.290
+SIDM00586	Hepatocellular Carcinoma	Carcinoma	1.180
+SIDM00587	Biliary Tract Carcinoma	Carcinoma	0.370
+SIDM00588	Oral Cavity Carcinoma	Carcinoma	0.810
+SIDM00589	Oral Cavity Carcinoma	Carcinoma	1.240
+SIDM00590	Oral Cavity Carcinoma	Carcinoma	0.310
+SIDM00591	Oral Cavity Carcinoma	Carcinoma	0.200
+SIDM00592	Oral Cavity Carcinoma	Carcinoma	0.040
+SIDM00593	Acute Myeloid Leukemia	Other	0.280
+SIDM00594	Acute Myeloid Leukemia	Other	0.850
+SIDM00595	Endometrial Carcinoma	Carcinoma	2.220
+SIDM00596	Endometrial Carcinoma	Carcinoma	0.030
+SIDM00598	Squamous Cell Lung Carcinoma	Carcinoma	1.470
+SIDM00599	Osteosarcoma	Other	0.400
+SIDM00600	Thyroid Gland Carcinoma	Carcinoma	0.080
+SIDM00602	Gastric Carcinoma	Carcinoma	0.180
+SIDM00603	Head and Neck Carcinoma	Carcinoma	0.050
+SIDM00604	Oral Cavity Carcinoma	Carcinoma	0.810
+SIDM00605	Glioblastoma	Other	8.180
+SIDM00606	Squamous Cell Lung Carcinoma	Carcinoma	0.030
+SIDM00607	Glioblastoma	Other	7.760
+SIDM00608	Plasma Cell Myeloma	Myeloma	6357.490
+SIDM00609	Kidney Carcinoma	Carcinoma	16.080
+SIDM00610	Pancreatic Carcinoma	Carcinoma	1.320
+SIDM00611	Kidney Carcinoma	Carcinoma	10.470
+SIDM00612	Glioma	Other	0.040
+SIDM00613	Glioblastoma	Other	6.740
+SIDM00614	Hepatocellular Carcinoma	Carcinoma	9.440
+SIDM00615	Hepatocellular Carcinoma	Carcinoma	0.570
+SIDM00616	Hepatocellular Carcinoma	Carcinoma	0.480
+SIDM00617	Hepatocellular Carcinoma	Carcinoma	0.920
+SIDM00618	Hepatocellular Carcinoma	Carcinoma	0.390
+SIDM00619	Thyroid Gland Carcinoma	Carcinoma	0.090
+SIDM00620	Glioblastoma	Other	0.640
+SIDM00621	Ewing's Sarcoma	Other	0.200
+SIDM00622	Glioblastoma	Other	0.000
+SIDM00623	Other Blood Cancers	Other	602.820
+SIDM00625	Other Sarcomas	Other	13.390
+SIDM00627	Cervical Carcinoma	Carcinoma	0.540
+SIDM00628	Breast Carcinoma	Carcinoma	43.840
+SIDM00629	Breast Carcinoma	Carcinoma	10.890
+SIDM00630	Breast Carcinoma	Carcinoma	11.400
+SIDM00631	Breast Carcinoma	Carcinoma	1.430
+SIDM00632	Non-Cancerous	Other	661.870
+SIDM00633	Breast Carcinoma	Carcinoma	10.350
+SIDM00634	Ewing's Sarcoma	Other	1.620
+SIDM00636	Non-Cancerous	Other	7893.240
+SIDM00637	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	14515.710
+SIDM00638	Cervical Carcinoma	Carcinoma	0.000
+SIDM00639	Glioblastoma	Other	9.560
+SIDM00640	Mesothelioma	Other	0.230
+SIDM00641	Burkitt's Lymphoma	BLymphoma	12300.840
+SIDM00644	Non-Small Cell Lung Carcinoma	Carcinoma	1.460
+SIDM00645	Non-Small Cell Lung Carcinoma	Carcinoma	1.170
+SIDM00646	Small Cell Lung Carcinoma	Carcinoma	0.570
+SIDM00648	Small Cell Lung Carcinoma	Carcinoma	0.570
+SIDM00649	Non-Small Cell Lung Carcinoma	Carcinoma	0.030
+SIDM00650	Small Cell Lung Carcinoma	Carcinoma	0.200
+SIDM00651	Non-Small Cell Lung Carcinoma	Carcinoma	23.280
+SIDM00652	Small Cell Lung Carcinoma	Carcinoma	0.470
+SIDM00653	Small Cell Lung Carcinoma	Carcinoma	4.950
+SIDM00654	Small Cell Lung Carcinoma	Carcinoma	0.110
+SIDM00655	Other Solid Cancers	Other	0.410
+SIDM00657	Acute Myeloid Leukemia	Other	3.990
+SIDM00658	Non-Small Cell Lung Carcinoma	Carcinoma	0.240
+SIDM00659	Glioblastoma	Other	0.680
+SIDM00660	Colorectal Carcinoma	Carcinoma	36.720
+SIDM00661	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	2130.010
+SIDM00662	Melanoma	Other	0.490
+SIDM00663	Melanoma	Other	0.880
+SIDM00664	Pancreatic Carcinoma	Carcinoma	3.120
+SIDM00665	Gastric Carcinoma	Carcinoma	0.470
+SIDM00666	Glioma	Other	9.440
+SIDM00667	Other Sarcomas	Other	0.160
+SIDM00668	Non-Cancerous	Other	2281.130
+SIDM00669	Pancreatic Carcinoma	Carcinoma	3.650
+SIDM00670	Pancreatic Carcinoma	Carcinoma	3.130
+SIDM00671	T-Cell Non-Hodgkin's Lymphoma	Other	191.870
+SIDM00672	Hepatocellular Carcinoma	Carcinoma	0.310
+SIDM00673	Breast Carcinoma	Carcinoma	3.030
+SIDM00675	Breast Carcinoma	Carcinoma	0.520
+SIDM00676	Bladder Carcinoma	Carcinoma	4.890
+SIDM00677	Colorectal Carcinoma	Carcinoma	0.120
+SIDM00678	Bladder Carcinoma	Carcinoma	1.440
+SIDM00679	Cervical Carcinoma	Carcinoma	0.080
+SIDM00680	Colorectal Carcinoma	Carcinoma	0.000
+SIDM00681	Colorectal Carcinoma	Carcinoma	14.450
+SIDM00683	Prostate Carcinoma	Carcinoma	12.140
+SIDM00684	Glioblastoma	Other	5.100
+SIDM00685	Glioblastoma	Other	16.280
+SIDM00686	Endometrial Carcinoma	Carcinoma	29.720
+SIDM00687	Gastric Carcinoma	Carcinoma	0.510
+SIDM00688	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	370.840
+SIDM00689	B-Lymphoblastic Leukemia	Other	2983.080
+SIDM00690	Head and Neck Carcinoma	Carcinoma	0.200
+SIDM00693	Bladder Carcinoma	Carcinoma	0.710
+SIDM00694	Other Solid Cancers	Other	0.650
+SIDM00695	Melanoma	Other	0.730
+SIDM00697	Small Cell Lung Carcinoma	Carcinoma	0.320
+SIDM00698	Small Cell Lung Carcinoma	Carcinoma	0.840
+SIDM00699	Small Cell Lung Carcinoma	Carcinoma	1.280
+SIDM00700	Non-Small Cell Lung Carcinoma	Carcinoma	0.190
+SIDM00702	Non-Small Cell Lung Carcinoma	Carcinoma	0.300
+SIDM00703	Non-Small Cell Lung Carcinoma	Carcinoma	1.530
+SIDM00704	Small Cell Lung Carcinoma	Carcinoma	0.160
+SIDM00706	Small Cell Lung Carcinoma	Carcinoma	0.160
+SIDM00708	Non-Small Cell Lung Carcinoma	Carcinoma	1.370
+SIDM00709	Non-Small Cell Lung Carcinoma	Carcinoma	1.020
+SIDM00710	Small Cell Lung Carcinoma	Carcinoma	0.710
+SIDM00711	Squamous Cell Lung Carcinoma	Carcinoma	0.720
+SIDM00713	Mesothelioma	Other	0.770
+SIDM00715	Non-Small Cell Lung Carcinoma	Carcinoma	1.280
+SIDM00716	Squamous Cell Lung Carcinoma	Carcinoma	0.450
+SIDM00718	Non-Small Cell Lung Carcinoma	Carcinoma	1.600
+SIDM00719	Small Cell Lung Carcinoma	Carcinoma	0.000
+SIDM00720	Mesothelioma	Other	1.520
+SIDM00721	Small Cell Lung Carcinoma	Carcinoma	0.200
+SIDM00722	Mesothelioma	Other	3.300
+SIDM00723	Non-Small Cell Lung Carcinoma	Carcinoma	1.290
+SIDM00724	Non-Small Cell Lung Carcinoma	Carcinoma	2.050
+SIDM00726	Non-Small Cell Lung Carcinoma	Carcinoma	1.500
+SIDM00727	Non-Small Cell Lung Carcinoma	Carcinoma	0.570
+SIDM00728	Non-Small Cell Lung Carcinoma	Carcinoma	5.730
+SIDM00729	Non-Small Cell Lung Carcinoma	Carcinoma	1.400
+SIDM00730	Small Cell Lung Carcinoma	Carcinoma	0.420
+SIDM00731	Small Cell Lung Carcinoma	Carcinoma	0.130
+SIDM00732	Glioblastoma	Other	0.080
+SIDM00733	Small Cell Lung Carcinoma	Carcinoma	9.620
+SIDM00734	Non-Small Cell Lung Carcinoma	Carcinoma	0.250
+SIDM00735	Small Cell Lung Carcinoma	Carcinoma	0.150
+SIDM00737	Non-Small Cell Lung Carcinoma	Carcinoma	407.680
+SIDM00738	Non-Small Cell Lung Carcinoma	Carcinoma	1.250
+SIDM00739	Non-Small Cell Lung Carcinoma	Carcinoma	1.310
+SIDM00740	Squamous Cell Lung Carcinoma	Carcinoma	1.030
+SIDM00741	Small Cell Lung Carcinoma	Carcinoma	60.670
+SIDM00742	Non-Small Cell Lung Carcinoma	Carcinoma	1.210
+SIDM00743	Non-Small Cell Lung Carcinoma	Carcinoma	0.360
+SIDM00744	Non-Small Cell Lung Carcinoma	Carcinoma	0.160
+SIDM00745	Non-Small Cell Lung Carcinoma	Carcinoma	0.540
+SIDM00746	Non-Small Cell Lung Carcinoma	Carcinoma	1.530
+SIDM00747	Non-Small Cell Lung Carcinoma	Carcinoma	1.520
+SIDM00748	Non-Small Cell Lung Carcinoma	Carcinoma	0.450
+SIDM00749	Non-Small Cell Lung Carcinoma	Carcinoma	2.150
+SIDM00750	Non-Small Cell Lung Carcinoma	Carcinoma	0.520
+SIDM00751	Non-Small Cell Lung Carcinoma	Carcinoma	0.890
+SIDM00753	Squamous Cell Lung Carcinoma	Carcinoma	0.850
+SIDM00754	Non-Small Cell Lung Carcinoma	Carcinoma	2.500
+SIDM00755	Non-Small Cell Lung Carcinoma	Carcinoma	1.490
+SIDM00756	Non-Small Cell Lung Carcinoma	Carcinoma	0.690
+SIDM00757	Non-Small Cell Lung Carcinoma	Carcinoma	0.590
+SIDM00758	Non-Small Cell Lung Carcinoma	Carcinoma	0.060
+SIDM00759	Non-Small Cell Lung Carcinoma	Carcinoma	2.290
+SIDM00760	Small Cell Lung Carcinoma	Carcinoma	0.600
+SIDM00761	Small Cell Lung Carcinoma	Carcinoma	0.080
+SIDM00762	Non-Small Cell Lung Carcinoma	Carcinoma	1.240
+SIDM00763	Non-Small Cell Lung Carcinoma	Carcinoma	2.370
+SIDM00766	Small Cell Lung Carcinoma	Carcinoma	0.200
+SIDM00767	Small Cell Lung Carcinoma	Carcinoma	0.040
+SIDM00768	Non-Small Cell Lung Carcinoma	Carcinoma	1.080
+SIDM00769	Non-Small Cell Lung Carcinoma	Carcinoma	2.140
+SIDM00770	Small Cell Lung Carcinoma	Carcinoma	0.150
+SIDM00771	Non-Small Cell Lung Carcinoma	Carcinoma	2.870
+SIDM00772	Breast Carcinoma	Carcinoma	0.150
+SIDM00774	Breast Carcinoma	Carcinoma	0.540
+SIDM00775	Non-Small Cell Lung Carcinoma	Carcinoma	2.140
+SIDM00776	Colorectal Carcinoma	Carcinoma	10.790
+SIDM00777	Colorectal Carcinoma	Carcinoma	3.310
+SIDM00778	Colorectal Carcinoma	Carcinoma	0.390
+SIDM00779	Colorectal Carcinoma	Carcinoma	4.900
+SIDM00780	Colorectal Carcinoma	Carcinoma	6.340
+SIDM00781	Colorectal Carcinoma	Carcinoma	0.230
+SIDM00782	Colorectal Carcinoma	Carcinoma	0.980
+SIDM00783	Colorectal Carcinoma	Carcinoma	0.950
+SIDM00784	Glioma	Other	1.600
+SIDM00785	Acute Myeloid Leukemia	Other	491.870
+SIDM00789	Colorectal Carcinoma	Carcinoma	0.000
+SIDM00791	Chronic Myelogenous Leukemia	Other	1.910
+SIDM00792	Small Cell Lung Carcinoma	Carcinoma	18.900
+SIDM00793	Burkitt's Lymphoma	BLymphoma	10738.250
+SIDM00794	Other Solid Cancers	Other	9.840
+SIDM00795	Melanoma	Other	0.490
+SIDM00796	Head and Neck Carcinoma	Carcinoma	3.830
+SIDM00797	Melanoma	Other	3.690
+SIDM00798	Rhabdomyosarcoma	Other	20.990
+SIDM00799	Glioblastoma	Other	2.960
+SIDM00800	Melanoma	Other	0.530
+SIDM00801	Melanoma	Other	5.610
+SIDM00803	Kidney Carcinoma	Carcinoma	4.700
+SIDM00806	Osteosarcoma	Other	0.510
+SIDM00807	Bladder Carcinoma	Carcinoma	0.120
+SIDM00808	Burkitt's Lymphoma	BLymphoma	2823.240
+SIDM00810	Non-Small Cell Lung Carcinoma	Carcinoma	0.530
+SIDM00812	Colorectal Carcinoma	Carcinoma	18.180
+SIDM00813	Non-Cancerous	Other	4726.170
+SIDM00814	Other Solid Cancers	Other	0.190
+SIDM00815	Ovarian Carcinoma	Carcinoma	0.030
+SIDM00816	Kidney Carcinoma	Carcinoma	4.540
+SIDM00817	Kidney Carcinoma	Carcinoma	1.530
+SIDM00818	Kidney Carcinoma	Carcinoma	0.100
+SIDM00819	Kidney Carcinoma	Carcinoma	0.370
+SIDM00820	Kidney Carcinoma	Carcinoma	0.000
+SIDM00821	Kidney Carcinoma	Carcinoma	0.160
+SIDM00823	Colorectal Carcinoma	Carcinoma	2.220
+SIDM00826	Colorectal Carcinoma	Carcinoma	0.070
+SIDM00828	Other Sarcomas	Other	0.670
+SIDM00829	Acute Myeloid Leukemia	Other	3.240
+SIDM00831	Head and Neck Carcinoma	Carcinoma	1.180
+SIDM00832	Colorectal Carcinoma	Carcinoma	0.370
+SIDM00833	Colorectal Carcinoma	Carcinoma	0.740
+SIDM00834	Colorectal Carcinoma	Carcinoma	0.980
+SIDM00835	Colorectal Carcinoma	Carcinoma	0.710
+SIDM00836	Colorectal Carcinoma	Carcinoma	2.080
+SIDM00837	Colorectal Carcinoma	Carcinoma	0.500
+SIDM00839	Colorectal Carcinoma	Carcinoma	4.110
+SIDM00840	Colorectal Carcinoma	Carcinoma	1.950
+SIDM00841	Colorectal Carcinoma	Carcinoma	0.000
+SIDM00842	Colorectal Carcinoma	Carcinoma	0.070
+SIDM00844	Burkitt's Lymphoma	BLymphoma	7503.160
+SIDM00845	Burkitt's Lymphoma	BLymphoma	8091.420
+SIDM00846	Cervical Carcinoma	Carcinoma	0.000
+SIDM00847	Rhabdomyosarcoma	Other	17.750
+SIDM00848	Ewing's Sarcoma	Other	74.370
+SIDM00849	Kidney Carcinoma	Carcinoma	10.430
+SIDM00850	Gastric Carcinoma	Carcinoma	0.270
+SIDM00851	T-Cell Non-Hodgkin's Lymphoma	Other	106.940
+SIDM00852	Glioma	Other	3.820
+SIDM00853	Other Sarcomas	Other	9.300
+SIDM00854	Burkitt's Lymphoma	BLymphoma	4030.860
+SIDM00855	Other Sarcomas	Other	1.670
+SIDM00856	Other Solid Cancers	Other	0.380
+SIDM00857	Melanoma	Other	0.350
+SIDM00858	Osteosarcoma	Other	2.100
+SIDM00859	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	889.530
+SIDM00860	Head and Neck Carcinoma	Carcinoma	0.630
+SIDM00861	Ovarian Carcinoma	Carcinoma	1.720
+SIDM00862	Burkitt's Lymphoma	BLymphoma	9501.020
+SIDM00863	Burkitt's Lymphoma	BLymphoma	1531.490
+SIDM00864	Cervical Carcinoma	Carcinoma	0.130
+SIDM00865	Small Cell Lung Carcinoma	Carcinoma	0.360
+SIDM00866	Breast Carcinoma	Carcinoma	0.570
+SIDM00867	Glioblastoma	Other	9.040
+SIDM00870	Breast Carcinoma	Carcinoma	0.640
+SIDM00872	Breast Carcinoma	Carcinoma	1.420
+SIDM00874	Breast Carcinoma	Carcinoma	0.720
+SIDM00875	Breast Carcinoma	Carcinoma	0.160
+SIDM00877	Breast Carcinoma	Carcinoma	1.740
+SIDM00878	Breast Carcinoma	Carcinoma	1.190
+SIDM00879	Breast Carcinoma	Carcinoma	3.230
+SIDM00881	Breast Carcinoma	Carcinoma	2.590
+SIDM00882	Breast Carcinoma	Carcinoma	0.490
+SIDM00884	Breast Carcinoma	Carcinoma	5.940
+SIDM00885	Breast Carcinoma	Carcinoma	0.100
+SIDM00886	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	3607.930
+SIDM00887	Other Solid Cancers	Other	0.640
+SIDM00888	Other Solid Cancers	Other	9.060
+SIDM00889	Cervical Carcinoma	Carcinoma	0.230
+SIDM00890	Melanoma	Other	3.400
+SIDM00892	Breast Carcinoma	Carcinoma	23.260
+SIDM00893	Breast Carcinoma	Carcinoma	3.480
+SIDM00894	Neuroblastoma	Other	1.160
+SIDM00895	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	1567.580
+SIDM00896	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	964.640
+SIDM00897	Breast Carcinoma	Carcinoma	1.360
+SIDM00898	Breast Carcinoma	Carcinoma	5.260
+SIDM00899	Pancreatic Carcinoma	Carcinoma	2.320
+SIDM00900	Non-Cancerous	Other	2217.180
+SIDM00901	Endometrial Carcinoma	Carcinoma	4.200
+SIDM00903	Non-Small Cell Lung Carcinoma	Carcinoma	0.260
+SIDM00904	Hepatocellular Carcinoma	Carcinoma	0.150
+SIDM00905	Cervical Carcinoma	Carcinoma	0.040
+SIDM00907	Burkitt's Lymphoma	BLymphoma	5583.400
+SIDM00909	Melanoma	Other	4.140
+SIDM00910	Neuroblastoma	Other	1.680
+SIDM00914	Melanoma	Other	0.420
+SIDM00915	Small Cell Lung Carcinoma	Carcinoma	4.000
+SIDM00917	Acute Myeloid Leukemia	Other	3162.460
+SIDM00918	Ovarian Carcinoma	Carcinoma	3.300
+SIDM00919	Ovarian Carcinoma	Carcinoma	5.990
+SIDM00920	Breast Carcinoma	Carcinoma	1.640
+SIDM00921	Non-Small Cell Lung Carcinoma	Carcinoma	1.180
+SIDM00922	Non-Small Cell Lung Carcinoma	Carcinoma	0.970
+SIDM00923	Cervical Carcinoma	Carcinoma	0.000
+SIDM00924	Other Solid Cancers	Other	2.260
+SIDM00925	Non-Small Cell Lung Carcinoma	Carcinoma	1.760
+SIDM00926	Non-Small Cell Lung Carcinoma	Carcinoma	1.860
+SIDM00927	Small Cell Lung Carcinoma	Carcinoma	0.000
+SIDM00928	Breast Carcinoma	Carcinoma	0.870
+SIDM00929	Chondrosarcoma	Other	3.670
+SIDM00930	Osteosarcoma	Other	0.040
+SIDM00931	Thyroid Gland Carcinoma	Carcinoma	0.820
+SIDM00932	Kidney Carcinoma	Carcinoma	1.520
+SIDM00933	Breast Carcinoma	Carcinoma	21.860
+SIDM00934	Pancreatic Carcinoma	Carcinoma	21.390
+SIDM00935	Other Solid Cancers	Other	0.120
+SIDM00936	Bladder Carcinoma	Carcinoma	1.440
+SIDM00937	Oral Cavity Carcinoma	Carcinoma	0.830
+SIDM00938	Breast Carcinoma	Carcinoma	1.890
+SIDM00939	Non-Small Cell Lung Carcinoma	Carcinoma	1.570
+SIDM00940	Breast Carcinoma	Carcinoma	3.430
+SIDM00941	Kidney Carcinoma	Carcinoma	0.520
+SIDM00942	Oral Cavity Carcinoma	Carcinoma	2.590
+SIDM00943	Pancreatic Carcinoma	Carcinoma	2.290
+SIDM00944	Colorectal Carcinoma	Carcinoma	1.360
+SIDM00945	Colorectal Carcinoma	Carcinoma	1.690
+SIDM00946	T-Lymphoblastic Leukemia	Other	15.030
+SIDM00947	Glioblastoma	Other	6.950
+SIDM00948	Burkitt's Lymphoma	BLymphoma	10386.680
+SIDM00949	T-Cell Non-Hodgkin's Lymphoma	Other	6.110
+SIDM00950	Pancreatic Carcinoma	Carcinoma	0.860
+SIDM00951	T-Lymphoblastic Leukemia	Other	0.490
+SIDM00952	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	657.610
+SIDM00953	Small Cell Lung Carcinoma	Carcinoma	0.230
+SIDM00954	Breast Carcinoma	Carcinoma	0.150
+SIDM00955	Melanoma	Other	3.760
+SIDM00956	Esophageal Squamous Cell Carcinoma	Carcinoma	3.030
+SIDM00957	Colorectal Carcinoma	Carcinoma	4.470
+SIDM00958	Chronic Myelogenous Leukemia	Other	0.440
+SIDM00959	Acute Myeloid Leukemia	Other	2.740
+SIDM00960	Colorectal Carcinoma	Carcinoma	0.420
+SIDM00961	Ewing's Sarcoma	Other	30.600
+SIDM00962	Chronic Myelogenous Leukemia	Other	322.330
+SIDM00963	Breast Carcinoma	Carcinoma	2.490
+SIDM00964	Non-Cancerous	Other	0.160
+SIDM00965	Small Cell Lung Carcinoma	Carcinoma	0.370
+SIDM00966	Ovarian Carcinoma	Carcinoma	0.230
+SIDM00967	Ovarian Carcinoma	Carcinoma	0.030
+SIDM00968	Ovarian Carcinoma	Carcinoma	0.080
+SIDM00969	Ovarian Carcinoma	Carcinoma	0.000
+SIDM00970	Bladder Carcinoma	Carcinoma	0.000
+SIDM00971	Breast Carcinoma	Carcinoma	0.120
+SIDM00973	Melanoma	Other	0.200
+SIDM00974	Melanoma	Other	0.220
+SIDM00975	Melanoma	Other	0.280
+SIDM00976	Melanoma	Other	0.260
+SIDM00979	Melanoma	Other	7.470
+SIDM00980	Gastric Carcinoma	Carcinoma	0.690
+SIDM00981	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	8150.490
+SIDM00982	Glioblastoma	Other	5.120
+SIDM00983	Bladder Carcinoma	Carcinoma	4.620
+SIDM00984	Other Blood Cancers	Other	6043.450
+SIDM00985	Burkitt's Lymphoma	BLymphoma	6168.730
+SIDM00986	Oral Cavity Carcinoma	Carcinoma	2.500
+SIDM00987	Thyroid Gland Carcinoma	Carcinoma	1.630
+SIDM00988	Kidney Carcinoma	Carcinoma	2.800
+SIDM00989	Bladder Carcinoma	Carcinoma	1.630
+SIDM00990	Non-Small Cell Lung Carcinoma	Carcinoma	2.540
+SIDM00991	T-Lymphoblastic Leukemia	Other	1.280
+SIDM00992	Thyroid Gland Carcinoma	Carcinoma	4.800
+SIDM00993	Plasma Cell Myeloma	Myeloma	47656.730
+SIDM00994	T-Lymphoblastic Leukemia	Other	4.870
+SIDM00995	Other Solid Cancers	Other	0.480
+SIDM00996	Thyroid Gland Carcinoma	Carcinoma	6.370
+SIDM00997	Thyroid Gland Carcinoma	Carcinoma	6.740
+SIDM00998	Glioblastoma	Other	2.900
+SIDM00999	Bladder Carcinoma	Carcinoma	5.400
+SIDM01000	Melanoma	Other	1.660
+SIDM01001	Breast Carcinoma	Carcinoma	0.340
+SIDM01002	Breast Carcinoma	Carcinoma	2.710
+SIDM01003	T-Lymphoblastic Leukemia	Other	9.190
+SIDM01004	Chronic Myelogenous Leukemia	Other	19.290
+SIDM01005	Acute Myeloid Leukemia	Other	2.750
+SIDM01006	Plasma Cell Myeloma	Myeloma	34056.490
+SIDM01007	T-Lymphoblastic Leukemia	Other	0.390
+SIDM01008	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	2546.810
+SIDM01009	Neuroblastoma	Other	13.110
+SIDM01010	T-Cell Non-Hodgkin's Lymphoma	Other	12.000
+SIDM01011	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	9391.430
+SIDM01012	Other Blood Cancers	Other	24204.950
+SIDM01013	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	16766.110
+SIDM01015	Chronic Myelogenous Leukemia	Other	10.290
+SIDM01016	T-Lymphoblastic Leukemia	Other	13.960
+SIDM01017	B-Lymphoblastic Leukemia	Other	11868.210
+SIDM01018	Hodgkin's Lymphoma	Other	969.140
+SIDM01019	Acute Myeloid Leukemia	Other	12.600
+SIDM01020	Plasma Cell Myeloma	Myeloma	76.890
+SIDM01022	Acute Myeloid Leukemia	Other	106.080
+SIDM01023	Acute Myeloid Leukemia	Other	36.370
+SIDM01024	Esophageal Squamous Cell Carcinoma	Carcinoma	10.170
+SIDM01025	Esophageal Squamous Cell Carcinoma	Carcinoma	6.990
+SIDM01026	Esophageal Squamous Cell Carcinoma	Carcinoma	0.720
+SIDM01027	Esophageal Squamous Cell Carcinoma	Carcinoma	0.000
+SIDM01028	Esophageal Squamous Cell Carcinoma	Carcinoma	0.150
+SIDM01029	Esophageal Squamous Cell Carcinoma	Carcinoma	6.710
+SIDM01030	Esophageal Squamous Cell Carcinoma	Carcinoma	0.480
+SIDM01031	Esophageal Squamous Cell Carcinoma	Carcinoma	0.660
+SIDM01032	Esophageal Squamous Cell Carcinoma	Carcinoma	6.510
+SIDM01033	Bladder Carcinoma	Carcinoma	7.540
+SIDM01034	B-Lymphoblastic Leukemia	Other	3227.230
+SIDM01036	Plasma Cell Myeloma	Myeloma	8349.670
+SIDM01037	Breast Carcinoma	Carcinoma	9.230
+SIDM01038	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	12030.490
+SIDM01039	Other Solid Cancers	Other	4.050
+SIDM01040	Ovarian Carcinoma	Carcinoma	11.380
+SIDM01041	Esophageal Carcinoma	Carcinoma	0.120
+SIDM01042	Breast Carcinoma	Carcinoma	0.090
+SIDM01043	Other Sarcomas	Other	0.460
+SIDM01044	Other Solid Cancers	Other	0.990
+SIDM01045	Endometrial Carcinoma	Carcinoma	2.160
+SIDM01047	Chronic Myelogenous Leukemia	Other	0.000
+SIDM01048	Plasma Cell Myeloma	Myeloma	75606.160
+SIDM01049	Non-Cancerous	Other	6150.370
+SIDM01050	Biliary Tract Carcinoma	Carcinoma	0.040
+SIDM01051	Ovarian Carcinoma	Carcinoma	0.800
+SIDM01052	Ovarian Carcinoma	Carcinoma	1.620
+SIDM01055	Glioblastoma	Other	3.860
+SIDM01056	Breast Carcinoma	Carcinoma	28.000
+SIDM01057	Acute Myeloid Leukemia	Other	6.920
+SIDM01058	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	20248.310
+SIDM01059	Melanoma	Other	2.160
+SIDM01060	Melanoma	Other	0.270
+SIDM01061	Oral Cavity Carcinoma	Carcinoma	0.000
+SIDM01062	Breast Carcinoma	Carcinoma	0.550
+SIDM01063	Acute Myeloid Leukemia	Other	0.880
+SIDM01064	Hodgkin's Lymphoma	Other	155.680
+SIDM01066	Melanoma	Other	0.450
+SIDM01067	Non-Small Cell Lung Carcinoma	Carcinoma	6.930
+SIDM01068	Non-Small Cell Lung Carcinoma	Carcinoma	0.700
+SIDM01069	Non-Small Cell Lung Carcinoma	Carcinoma	0.290
+SIDM01070	Non-Small Cell Lung Carcinoma	Carcinoma	0.600
+SIDM01071	Small Cell Lung Carcinoma	Carcinoma	0.290
+SIDM01072	Squamous Cell Lung Carcinoma	Carcinoma	0.680
+SIDM01073	Other Blood Cancers	Other	6531.350
+SIDM01074	Glioblastoma	Other	3.320
+SIDM01076	B-Lymphoblastic Leukemia	Other	1403.360
+SIDM01077	Prostate Carcinoma	Carcinoma	0.990
+SIDM01078	Small Cell Lung Carcinoma	Carcinoma	4.400
+SIDM01079	Melanoma	Other	1.180
+SIDM01080	Oral Cavity Carcinoma	Carcinoma	1.890
+SIDM01081	Oral Cavity Carcinoma	Carcinoma	5.570
+SIDM01082	Oral Cavity Carcinoma	Carcinoma	2.120
+SIDM01083	Oral Cavity Carcinoma	Carcinoma	1.150
+SIDM01084	Osteosarcoma	Other	1.320
+SIDM01085	Bladder Carcinoma	Carcinoma	2.970
+SIDM01086	B-Lymphoblastic Leukemia	Other	1410.030
+SIDM01087	Melanoma	Other	1.160
+SIDM01088	Endometrial Carcinoma	Carcinoma	1.120
+SIDM01089	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	2279.280
+SIDM01090	Colorectal Carcinoma	Carcinoma	0.030
+SIDM01092	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	20121.750
+SIDM01093	Cervical Carcinoma	Carcinoma	0.000
+SIDM01095	Rhabdomyosarcoma	Other	232.690
+SIDM01096	Colorectal Carcinoma	Carcinoma	4.460
+SIDM01097	Other Solid Cancers	Other	0.510
+SIDM01098	Neuroblastoma	Other	1.120
+SIDM01099	Neuroblastoma	Other	1.760
+SIDM01100	Neuroblastoma	Other	1.070
+SIDM01101	Neuroblastoma	Other	1.130
+SIDM01102	Non-Cancerous	Other	522.870
+SIDM01103	Squamous Cell Lung Carcinoma	Carcinoma	2.930
+SIDM01104	Melanoma	Other	1.100
+SIDM01105	Melanoma	Other	1.000
+SIDM01106	Melanoma	Other	2.040
+SIDM01107	Melanoma	Other	0.790
+SIDM01108	Non-Small Cell Lung Carcinoma	Carcinoma	1.390
+SIDM01109	Other Sarcomas	Other	4.240
+SIDM01110	Hepatocellular Carcinoma	Carcinoma	2.890
+SIDM01111	Ewing's Sarcoma	Other	1.290
+SIDM01112	Osteosarcoma	Other	7.940
+SIDM01113	Other Sarcomas	Other	1.060
+SIDM01114	Non-Cancerous	Other	0.630
+SIDM01116	Non-Small Cell Lung Carcinoma	Carcinoma	1.870
+SIDM01117	Small Cell Lung Carcinoma	Carcinoma	0.190
+SIDM01118	Small Cell Lung Carcinoma	Carcinoma	0.000
+SIDM01119	Other Solid Cancers	Other	2.420
+SIDM01120	Other Solid Cancers	Other	0.160
+SIDM01121	Small Cell Lung Carcinoma	Carcinoma	15.910
+SIDM01122	Non-Small Cell Lung Carcinoma	Carcinoma	0.040
+SIDM01123	Prostate Carcinoma	Carcinoma	87.660
+SIDM01124	Non-Small Cell Lung Carcinoma	Carcinoma	0.220
+SIDM01125	Non-Small Cell Lung Carcinoma	Carcinoma	1.350
+SIDM01126	Small Cell Lung Carcinoma	Carcinoma	0.080
+SIDM01127	Non-Small Cell Lung Carcinoma	Carcinoma	2.020
+SIDM01128	Small Cell Lung Carcinoma	Carcinoma	0.640
+SIDM01129	Small Cell Lung Carcinoma	Carcinoma	0.190
+SIDM01130	Squamous Cell Lung Carcinoma	Carcinoma	1.800
+SIDM01131	Small Cell Lung Carcinoma	Carcinoma	0.200
+SIDM01132	Other Solid Cancers	Other	0.060
+SIDM01133	Other Solid Cancers	Other	0.000
+SIDM01134	Small Cell Lung Carcinoma	Carcinoma	0.210
+SIDM01135	Pancreatic Carcinoma	Carcinoma	4.800
+SIDM01136	Pancreatic Carcinoma	Carcinoma	5.820
+SIDM01137	Pancreatic Carcinoma	Carcinoma	1.250
+SIDM01138	Pancreatic Carcinoma	Carcinoma	2.900
+SIDM01139	Pancreatic Carcinoma	Carcinoma	1.090
+SIDM01140	Ovarian Carcinoma	Carcinoma	0.000
+SIDM01141	Ovarian Carcinoma	Carcinoma	3.780
+SIDM01144	Gastric Carcinoma	Carcinoma	0.870
+SIDM01145	Gastric Carcinoma	Carcinoma	0.090
+SIDM01146	Gastric Carcinoma	Carcinoma	21.470
+SIDM01147	Gastric Carcinoma	Carcinoma	2.580
+SIDM01148	Plasma Cell Myeloma	Myeloma	4014.300
+SIDM01149	Small Cell Lung Carcinoma	Carcinoma	0.000
+SIDM01150	Non-Small Cell Lung Carcinoma	Carcinoma	2.940
+SIDM01151	Hepatocellular Carcinoma	Carcinoma	1.080
+SIDM01154	T-Lymphoblastic Leukemia	Other	4.340
+SIDM01155	Glioma	Other	0.080
+SIDM01156	Small Cell Lung Carcinoma	Carcinoma	4.030
+SIDM01157	Other Solid Cancers	Other	0.320
+SIDM01158	Squamous Cell Lung Carcinoma	Carcinoma	14.880
+SIDM01159	Other Sarcomas	Other	0.360
+SIDM01160	Bladder Carcinoma	Carcinoma	0.000
+SIDM01161	Other Sarcomas	Other	0.040
+SIDM01162	Kidney Carcinoma	Carcinoma	0.240
+SIDM01163	Non-Small Cell Lung Carcinoma	Carcinoma	12.160
+SIDM01164	Glioma	Other	6.800
+SIDM01165	Pancreatic Carcinoma	Carcinoma	3.540
+SIDM01167	Thyroid Gland Carcinoma	Carcinoma	5.110
+SIDM01168	Colorectal Carcinoma	Carcinoma	1.550
+SIDM01169	Ovarian Carcinoma	Carcinoma	4.210
+SIDM01170	Ovarian Carcinoma	Carcinoma	3.160
+SIDM01171	Glioblastoma	Other	5.660
+SIDM01172	Acute Myeloid Leukemia	Other	4.130
+SIDM01173	Rhabdomyosarcoma	Other	0.040
+SIDM01174	Cervical Carcinoma	Carcinoma	0.040
+SIDM01175	Other Sarcomas	Other	0.040
+SIDM01176	B-Lymphoblastic Leukemia	Other	2282.610
+SIDM01177	B-Lymphoblastic Leukemia	Other	14876.760
+SIDM01178	Other Solid Cancers	Other	1.140
+SIDM01179	Other Sarcomas	Other	1.050
+SIDM01180	Hepatocellular Carcinoma	Carcinoma	6.510
+SIDM01181	Hepatocellular Carcinoma	Carcinoma	1.200
+SIDM01182	Bladder Carcinoma	Carcinoma	2.130
+SIDM01183	Other Solid Cancers	Other	0.060
+SIDM01184	Bladder Carcinoma	Carcinoma	4.140
+SIDM01185	Other Solid Cancers	Other	0.080
+SIDM01186	Breast Carcinoma	Carcinoma	37.630
+SIDM01187	Breast Carcinoma	Carcinoma	31.120
+SIDM01188	Pancreatic Carcinoma	Carcinoma	4.430
+SIDM01189	Glioblastoma	Other	5.060
+SIDM01190	Bladder Carcinoma	Carcinoma	5.330
+SIDM01191	Osteosarcoma	Other	6.070
+SIDM01193	Glioma	Other	1.880
+SIDM01194	Hepatocellular Carcinoma	Carcinoma	1.090
+SIDM01195	Acute Myeloid Leukemia	Other	0.300
+SIDM01196	Hepatocellular Carcinoma	Carcinoma	3.220
+SIDM01197	Colorectal Carcinoma	Carcinoma	0.300
+SIDM01198	Burkitt's Lymphoma	BLymphoma	8450.020
+SIDM01199	Hepatocellular Carcinoma	Carcinoma	5.130
+SIDM01203	Other Solid Cancers	Other	0.630
+SIDM01205	Acute Myeloid Leukemia	Other	0.000
+SIDM01206	Neuroblastoma	Other	0.950
+SIDM01210	Glioblastoma	Other	0.160
+SIDM01215	Ovarian Carcinoma	Carcinoma	3.190
+SIDM01217	Other Blood Cancers	Other	2073.340
+SIDM01218	Other Solid Cancers	Other	2.740
+SIDM01220	Glioma	Other	0.160
+SIDM01222	Melanoma	Other	12.540
+SIDM01228	Melanoma	Other	0.020
+SIDM01229	Neuroblastoma	Other	15.870
+SIDM01233	Colorectal Carcinoma	Carcinoma	0.260
+SIDM01237	Hepatocellular Carcinoma	Carcinoma	0.000
+SIDM01240	Melanoma	Other	0.060
+SIDM01241	Endometrial Carcinoma	Carcinoma	0.260
+SIDM01242	Melanoma	Other	0.070
+SIDM01245	T-Lymphoblastic Leukemia	Other	0.110
+SIDM01246	Ewing's Sarcoma	Other	0.030
+SIDM01247	Burkitt's Lymphoma	BLymphoma	40956.210
+SIDM01248	Thyroid Gland Carcinoma	Carcinoma	0.000
+SIDM01251	T-Cell Non-Hodgkin's Lymphoma	Other	95.930
+SIDM01254	Burkitt's Lymphoma	BLymphoma	4889.510
+SIDM01257	Hepatocellular Carcinoma	Carcinoma	0.740
+SIDM01259	B-Lymphoblastic Leukemia	Other	13486.410
+SIDM01265	Plasma Cell Myeloma	Myeloma	302.810
+SIDM01266	Colorectal Carcinoma	Carcinoma	0.000
+SIDM01267	Colorectal Carcinoma	Carcinoma	0.000
+SIDM01268	Colorectal Carcinoma	Carcinoma	0.020
+SIDM01269	Esophageal Carcinoma	Carcinoma	0.000
+SIDM01270	Esophageal Carcinoma	Carcinoma	0.000
+SIDM01271	Esophageal Carcinoma	Carcinoma	0.030
+SIDM01272	Colorectal Carcinoma	Carcinoma	11.780
+SIDM01273	Colorectal Carcinoma	Carcinoma	0.190
+SIDM01274	Esophageal Carcinoma	Carcinoma	0.180
+SIDM01275	Esophageal Carcinoma	Carcinoma	0.000
+SIDM01276	Colorectal Carcinoma	Carcinoma	0.030
+SIDM01277	Esophageal Carcinoma	Carcinoma	0.510
+SIDM01278	Colorectal Carcinoma	Carcinoma	0.050
+SIDM01279	Colorectal Carcinoma	Carcinoma	0.030
+SIDM01280	Esophageal Carcinoma	Carcinoma	0.070
+SIDM01281	Colorectal Carcinoma	Carcinoma	0.000
+SIDM01282	Colorectal Carcinoma	Carcinoma	0.000
+SIDM01283	Esophageal Carcinoma	Carcinoma	1.000
+SIDM01284	Colorectal Carcinoma	Carcinoma	0.020
+SIDM01285	Esophageal Carcinoma	Carcinoma	6.190
+SIDM01286	Esophageal Carcinoma	Carcinoma	0.000
+SIDM01287	Esophageal Carcinoma	Carcinoma	6.530
+SIDM01288	Colorectal Carcinoma	Carcinoma	5.700
+SIDM01289	Esophageal Carcinoma	Carcinoma	0.230
+SIDM01290	Esophageal Carcinoma	Carcinoma	5.640
+SIDM01291	Esophageal Carcinoma	Carcinoma	0.000
+SIDM01292	Esophageal Carcinoma	Carcinoma	0.000
+SIDM01293	Colorectal Carcinoma	Carcinoma	0.000
+SIDM01294	Esophageal Carcinoma	Carcinoma	0.000
+SIDM01295	Pancreatic Carcinoma	Carcinoma	0.000
+SIDM01296	Esophageal Carcinoma	Carcinoma	0.380
+SIDM01297	Colorectal Carcinoma	Carcinoma	0.520
+SIDM01298	Esophageal Carcinoma	Carcinoma	0.000
+SIDM01299	Colorectal Carcinoma	Carcinoma	0.000
+SIDM01301	Esophageal Carcinoma	Carcinoma	0.050
+SIDM01302	Esophageal Carcinoma	Carcinoma	0.090
+SIDM01303	Esophageal Carcinoma	Carcinoma	0.400
+SIDM01304	Colorectal Carcinoma	Carcinoma	0.070
+SIDM01305	Colorectal Carcinoma	Carcinoma	0.070
+SIDM01306	Colorectal Carcinoma	Carcinoma	1.190
+SIDM01307	Colorectal Carcinoma	Carcinoma	0.000
+SIDM01309	Colorectal Carcinoma	Carcinoma	0.020
+SIDM01310	Esophageal Carcinoma	Carcinoma	1.740
+SIDM01311	Esophageal Carcinoma	Carcinoma	0.640
+SIDM01312	Esophageal Carcinoma	Carcinoma	0.030
+SIDM01313	Colorectal Carcinoma	Carcinoma	0.000
+SIDM01314	Colorectal Carcinoma	Carcinoma	0.260
+SIDM01316	Ewing's Sarcoma	Other	14.730
+SIDM01318	Hepatocellular Carcinoma	Carcinoma	3.840
+SIDM01320	Pancreatic Carcinoma	Carcinoma	1.010
+SIDM01321	Pancreatic Carcinoma	Carcinoma	0.680
+SIDM01322	Head and Neck Carcinoma	Carcinoma	1.980
+SIDM01323	Head and Neck Carcinoma	Carcinoma	0.730
+SIDM01324	Head and Neck Carcinoma	Carcinoma	1.100
+SIDM01325	Pancreatic Carcinoma	Carcinoma	2.090
+SIDM01331	Non-Small Cell Lung Carcinoma	Carcinoma	1.030
+SIDM01332	Non-Small Cell Lung Carcinoma	Carcinoma	1.200
+SIDM01335	Kidney Carcinoma	Carcinoma	1.020
+SIDM01336	Glioblastoma	Other	4.360
+SIDM01343	Gastric Carcinoma	Carcinoma	0.580
+SIDM01347	Ovarian Carcinoma	Carcinoma	2.620
+SIDM01363	Squamous Cell Lung Carcinoma	Carcinoma	9.100
+SIDM01368	Gastric Carcinoma	Carcinoma	11.750
+SIDM01372	Pancreatic Carcinoma	Carcinoma	1.070
+SIDM01377	Ovarian Carcinoma	Carcinoma	4.530
+SIDM01378	Ovarian Carcinoma	Carcinoma	7.170
+SIDM01387	Small Cell Lung Carcinoma	Carcinoma	0.930
+SIDM01391	Neuroblastoma	Other	2.350
+SIDM01393	Gastric Carcinoma	Carcinoma	2.400
+SIDM01394	Kidney Carcinoma	Carcinoma	1.250
+SIDM01397	Melanoma	Other	4.440
+SIDM01398	Melanoma	Other	4.040
+SIDM01409	Bladder Carcinoma	Carcinoma	4.600
+SIDM01411	Head and Neck Carcinoma	Carcinoma	8.520
+SIDM01412	Head and Neck Carcinoma	Carcinoma	5.570
+SIDM01413	Head and Neck Carcinoma	Carcinoma	3.720
+SIDM01432	Kidney Carcinoma	Carcinoma	9.180
+SIDM01433	Kidney Carcinoma	Carcinoma	2.200
+SIDM01434	Hepatocellular Carcinoma	Carcinoma	1.590
+SIDM01435	Hepatocellular Carcinoma	Carcinoma	2.960
+SIDM01436	Ovarian Carcinoma	Carcinoma	3.160
+SIDM01437	Ovarian Carcinoma	Carcinoma	0.980
+SIDM01439	Hepatocellular Carcinoma	Carcinoma	1.870
+SIDM01442	Glioma	Other	0.760
+SIDM01443	Gastric Carcinoma	Carcinoma	1.850
+SIDM01444	Glioblastoma	Other	1.250
+SIDM01445	Gastric Carcinoma	Carcinoma	0.850
+SIDM01446	Glioblastoma	Other	0.930
+SIDM01447	Glioblastoma	Other	1.060
+SIDM01449	Pancreatic Carcinoma	Carcinoma	0.950
+SIDM01450	Gastric Carcinoma	Carcinoma	2.580
+SIDM01451	Pancreatic Carcinoma	Carcinoma	1.610
+SIDM01454	Kidney Carcinoma	Carcinoma	2.070
+SIDM01460	Glioma	Other	2.470
+SIDM01463	Endometrial Carcinoma	Carcinoma	0.680
+SIDM01464	Pancreatic Carcinoma	Carcinoma	2.250
+SIDM01469	Pancreatic Carcinoma	Carcinoma	0.270
+SIDM01470	Acute Myeloid Leukemia	Other	1.610
+SIDM01471	Chronic Myelogenous Leukemia	Other	19.560
+SIDM01472	Hepatocellular Carcinoma	Carcinoma	10.920
+SIDM01473	Plasma Cell Myeloma	Myeloma	8920.770
+SIDM01474	Ovarian Carcinoma	Carcinoma	3.040
+SIDM01476	Ovarian Carcinoma	Carcinoma	2.800
+SIDM01479	Ovarian Carcinoma	Carcinoma	5.440
+SIDM01480	Ovarian Carcinoma	Carcinoma	2.690
+SIDM01482	Small Cell Lung Carcinoma	Carcinoma	3.800
+SIDM01483	Melanoma	Other	0.000
+SIDM01490	Small Cell Lung Carcinoma	Carcinoma	0.930
+SIDM01491	Colorectal Carcinoma	Carcinoma	8.340
+SIDM01492	Other Solid Cancers	Other	4.790
+SIDM01494	Glioblastoma	Other	55.670
+SIDM01498	Acute Myeloid Leukemia	Other	6.140
+SIDM01502	Endometrial Carcinoma	Carcinoma	2.250
+SIDM01503	Small Cell Lung Carcinoma	Carcinoma	0.810
+SIDM01504	Small Cell Lung Carcinoma	Carcinoma	0.160
+SIDM01510	Non-Small Cell Lung Carcinoma	Carcinoma	2.430
+SIDM01511	Gastric Carcinoma	Carcinoma	0.460
+SIDM01512	Melanoma	Other	1.790
+SIDM01517	Head and Neck Carcinoma	Carcinoma	1.340
+SIDM01518	Head and Neck Carcinoma	Carcinoma	13.780
+SIDM01519	Head and Neck Carcinoma	Carcinoma	5.100
+SIDM01520	Head and Neck Carcinoma	Carcinoma	3.040
+SIDM01522	B-Lymphoblastic Leukemia	Other	10316.720
+SIDM01523	Bladder Carcinoma	Carcinoma	8.200
+SIDM01525	Acute Myeloid Leukemia	Other	11.260
+SIDM01526	Mesothelioma	Other	4.980
+SIDM01528	Ovarian Carcinoma	Carcinoma	3.480
+SIDM01529	Bladder Carcinoma	Carcinoma	3.350
+SIDM01530	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	96.450
+SIDM01531	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	3282.280
+SIDM01545	Non-Small Cell Lung Carcinoma	Carcinoma	0.240
+SIDM01546	Kidney Carcinoma	Carcinoma	1.780
+SIDM01551	Gastric Carcinoma	Carcinoma	0.460
+SIDM01553	Non-Small Cell Lung Carcinoma	Carcinoma	1.640
+SIDM01554	Mesothelioma	Other	2.260
+SIDM01556	Plasma Cell Myeloma	Myeloma	2801.510
+SIDM01559	Melanoma	Other	0.690
+SIDM01560	Rhabdomyosarcoma	Other	0.530
+SIDM01561	Melanoma	Other	1.070
+SIDM01563	Melanoma	Other	0.570
+SIDM01564	Colorectal Carcinoma	Carcinoma	0.490
+SIDM01565	Non-Small Cell Lung Carcinoma	Carcinoma	0.580
+SIDM01566	Hodgkin's Lymphoma	Other	0.550
+SIDM01567	Hodgkin's Lymphoma	Other	4296.890
+SIDM01569	Hepatocellular Carcinoma	Carcinoma	9.220
+SIDM01570	Ovarian Carcinoma	Carcinoma	8.190
+SIDM01571	Ovarian Carcinoma	Carcinoma	3.760
+SIDM01572	Endometrial Carcinoma	Carcinoma	0.200
+SIDM01573	Plasma Cell Myeloma	Myeloma	54130.450
+SIDM01574	Plasma Cell Myeloma	Myeloma	12863.960
+SIDM01575	Plasma Cell Myeloma	Myeloma	21561.810
+SIDM01577	Plasma Cell Myeloma	Myeloma	4397.580
+SIDM01578	Bladder Carcinoma	Carcinoma	14.030
+SIDM01580	Melanoma	Other	0.720
+SIDM01581	T-Cell Non-Hodgkin's Lymphoma	Other	13.560
+SIDM01582	Gastric Carcinoma	Carcinoma	0.590
+SIDM01587	Bladder Carcinoma	Carcinoma	12.400
+SIDM01588	Endometrial Carcinoma	Carcinoma	7.860
+SIDM01589	Plasma Cell Myeloma	Myeloma	752.430
+SIDM01590	Breast Carcinoma	Carcinoma	0.370
+SIDM01591	Breast Carcinoma	Carcinoma	0.290
+SIDM01593	Squamous Cell Lung Carcinoma	Carcinoma	1.200
+SIDM01594	Breast Carcinoma	Carcinoma	0.330
+SIDM01596	Non-Small Cell Lung Carcinoma	Carcinoma	0.730
+SIDM01598	Non-Small Cell Lung Carcinoma	Carcinoma	2.190
+SIDM01602	Other Solid Cancers	Other	0.630
+SIDM01603	Non-Small Cell Lung Carcinoma	Carcinoma	0.580
+SIDM01604	Non-Small Cell Lung Carcinoma	Carcinoma	3.030
+SIDM01605	Non-Small Cell Lung Carcinoma	Carcinoma	2.040
+SIDM01606	Non-Small Cell Lung Carcinoma	Carcinoma	2.890
+SIDM01607	Other Solid Cancers	Other	1.350
+SIDM01608	Endometrial Carcinoma	Carcinoma	0.600
+SIDM01609	Endometrial Carcinoma	Carcinoma	0.340
+SIDM01611	Endometrial Carcinoma	Carcinoma	0.340
+SIDM01612	Endometrial Carcinoma	Carcinoma	1.550
+SIDM01613	Colorectal Carcinoma	Carcinoma	0.710
+SIDM01614	Endometrial Carcinoma	Carcinoma	0.530
+SIDM01615	Non-Small Cell Lung Carcinoma	Carcinoma	0.720
+SIDM01616	Bladder Carcinoma	Carcinoma	1.710
+SIDM01617	Endometrial Carcinoma	Carcinoma	0.440
+SIDM01618	B-Lymphoblastic Leukemia	Other	142.070
+SIDM01619	Endometrial Carcinoma	Carcinoma	1.120
+SIDM01622	Breast Carcinoma	Carcinoma	0.340
+SIDM01624	Bladder Carcinoma	Carcinoma	3.910
+SIDM01628	Non-Small Cell Lung Carcinoma	Carcinoma	0.110
+SIDM01629	Melanoma	Other	8.880
+SIDM01635	Glioblastoma	Other	4.520
+SIDM01640	Acute Myeloid Leukemia	Other	9.370
+SIDM01657	Plasma Cell Myeloma	Myeloma	12808.090
+SIDM01658	Unknown	Other	73958.280
+SIDM01659	Kidney Carcinoma	Carcinoma	13.590
+SIDM01660	Kidney Carcinoma	Carcinoma	9.130
+SIDM01662	Plasma Cell Myeloma	Myeloma	198360.270
+SIDM01664	Prostate Carcinoma	Carcinoma	11.760
+SIDM01667	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	14865.990
+SIDM01668	Non-Small Cell Lung Carcinoma	Carcinoma	135.600
+SIDM01672	Small Cell Lung Carcinoma	Carcinoma	0.690
+SIDM01675	Small Cell Lung Carcinoma	Carcinoma	0.040
+SIDM01676	Squamous Cell Lung Carcinoma	Carcinoma	1.770
+SIDM01679	Small Cell Lung Carcinoma	Carcinoma	0.160
+SIDM01682	Gastric Carcinoma	Carcinoma	3.920
+SIDM01685	B-Lymphoblastic Leukemia	Other	1233.300
+SIDM01686	Chronic Myelogenous Leukemia	Other	2659.940
+SIDM01689	B-Lymphoblastic Leukemia	Other	1189.670
+SIDM01690	Plasma Cell Myeloma	Myeloma	2177.870
+SIDM01691	Chronic Myelogenous Leukemia	Other	56.420
+SIDM01692	T-Cell Non-Hodgkin's Lymphoma	Other	3.460
+SIDM01693	B-Lymphoblastic Leukemia	Other	2585.010
+SIDM01694	B-Lymphoblastic Leukemia	Other	4077.740
+SIDM01695	Acute Myeloid Leukemia	Other	21.170
+SIDM01696	Mesothelioma	Other	10.850
+SIDM01697	Ewing's Sarcoma	Other	0.580
+SIDM01698	Other Solid Cancers	Other	0.850
+SIDM01699	Chondrosarcoma	Other	0.340
+SIDM01701	Breast Carcinoma	Carcinoma	1.380
+SIDM01702	Breast Carcinoma	Carcinoma	0.750
+SIDM01703	Other Solid Cancers	Other	0.510
+SIDM01704	Other Solid Cancers	Other	0.860
+SIDM01705	Colorectal Carcinoma	Carcinoma	0.480
+SIDM01709	Melanoma	Other	0.560
+SIDM01710	Squamous Cell Lung Carcinoma	Carcinoma	0.560
+SIDM01724	Melanoma	Other	0.980
+SIDM01725	Non-Cancerous	Other	0.850
+SIDM01726	Ewing's Sarcoma	Other	0.480
+SIDM01727	Chronic Myelogenous Leukemia	Other	14.450
+SIDM01728	Endometrial Carcinoma	Carcinoma	7.740
+SIDM01729	Endometrial Carcinoma	Carcinoma	9.790
+SIDM01730	Ovarian Carcinoma	Carcinoma	9.860
+SIDM01734	T-Cell Non-Hodgkin's Lymphoma	Other	6.400
+SIDM01739	Small Cell Lung Carcinoma	Carcinoma	3.820
+SIDM01741	Melanoma	Other	0.290
+SIDM01743	Melanoma	Other	21.520
+SIDM01746	Osteosarcoma	Other	0.360
+SIDM01749	Osteosarcoma	Other	0.350
+SIDM01750	Melanoma	Other	0.300
+SIDM01752	Pancreatic Carcinoma	Carcinoma	2.540
+SIDM01753	Gastric Carcinoma	Carcinoma	0.330
+SIDM01756	Chronic Myelogenous Leukemia	Other	1.810
+SIDM01757	Bladder Carcinoma	Carcinoma	3.900
+SIDM01758	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	3772.930
+SIDM01759	Hodgkin's Lymphoma	Other	3.800
+SIDM01760	Rhabdomyosarcoma	Other	1.910
+SIDM01761	Rhabdomyosarcoma	Other	1.870
+SIDM01762	Esophageal Squamous Cell Carcinoma	Carcinoma	4.680
+SIDM01763	Rhabdomyosarcoma	Other	9.250
+SIDM01764	Non-Small Cell Lung Carcinoma	Carcinoma	7.400
+SIDM01765	Osteosarcoma	Other	5.270
+SIDM01766	Chondrosarcoma	Other	4.050
+SIDM01767	Squamous Cell Lung Carcinoma	Carcinoma	2.390
+SIDM01768	Melanoma	Other	9.000
+SIDM01770	Gastric Carcinoma	Carcinoma	1.660
+SIDM01771	Ovarian Carcinoma	Carcinoma	2.690
+SIDM01772	Mesothelioma	Other	1.000
+SIDM01773	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	10153.850
+SIDM01774	Pancreatic Carcinoma	Carcinoma	1.500
+SIDM01775	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	7025.300
+SIDM01777	Pancreatic Carcinoma	Carcinoma	2.580
+SIDM01779	Gastric Carcinoma	Carcinoma	2.480
+SIDM01780	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	7427.530
+SIDM01781	Gastric Carcinoma	Carcinoma	1.200
+SIDM01782	Oral Cavity Carcinoma	Carcinoma	2.250
+SIDM01820	Squamous Cell Lung Carcinoma	Carcinoma	1.690
+SIDM01858	B-Cell Non-Hodgkin's Lymphoma	BLymphoma	12182.180
+SIDM01859	T-Lymphoblastic Leukemia	Other	70.750
+SIDM01873	Acute Myeloid Leukemia	Other	282.710
+SIDM01942	Colorectal Carcinoma	Carcinoma	0.000
+SIDM01943	Colorectal Carcinoma	Carcinoma	0.190
+SIDM01944	Esophageal Carcinoma	Carcinoma	0.000
+SIDM01946	Pancreatic Carcinoma	Carcinoma	0.000
+SIDM01947	Pancreatic Carcinoma	Carcinoma	0.200
+SIDM01948	Pancreatic Carcinoma	Carcinoma	0.000
+SIDM01949	Esophageal Carcinoma	Carcinoma	0.430
+SIDM01950	Colorectal Carcinoma	Carcinoma	0.000
+SIDM01951	Colorectal Carcinoma	Carcinoma	0.000
+SIDM01952	Pancreatic Carcinoma	Carcinoma	0.260
+SIDM01954	Colorectal Carcinoma	Carcinoma	0.000
+SIDM01955	Colorectal Carcinoma	Carcinoma	0.030
+SIDM01956	Colorectal Carcinoma	Carcinoma	0.080
+SIDM01957	Esophageal Carcinoma	Carcinoma	0.040
+SIDM01958	Esophageal Carcinoma	Carcinoma	0.030
+SIDM01959	Colorectal Carcinoma	Carcinoma	0.000
+SIDM01960	Colorectal Carcinoma	Carcinoma	0.000
+SIDM01961	Pancreatic Carcinoma	Carcinoma	0.000
+SIDM01962	Colorectal Carcinoma	Carcinoma	0.000
+SIDM01963	Colorectal Carcinoma	Carcinoma	0.020
+SIDM01964	Esophageal Carcinoma	Carcinoma	0.130
+SIDM01965	Esophageal Carcinoma	Carcinoma	0.150
+SIDM01966	Colorectal Carcinoma	Carcinoma	0.000

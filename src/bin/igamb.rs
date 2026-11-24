@@ -50,7 +50,11 @@ fn fe_slope(pts: &[(String, f64, f64)]) -> (f64, f64, usize, usize) {
     let b = sxy / sxx;
     let rss: f64 = dm.iter().map(|(x, y)| (y - b * x).powi(2)).sum();
     let df = pts.len() as f64 - g.len() as f64 - 1.0;
-    let se = if df > 0.0 { (rss / df / sxx).sqrt() } else { f64::NAN };
+    let se = if df > 0.0 {
+        (rss / df / sxx).sqrt()
+    } else {
+        f64::NAN
+    };
     (b, se, pts.len(), g.len())
 }
 
@@ -62,27 +66,53 @@ fn main() -> Result<()> {
     let mut nds = 0;
     for l in std::fs::read_to_string(dsfile)?.lines().skip(1) {
         let id = l.split('\t').next().unwrap().to_string();
-        let Ok(gtxt) = std::fs::read_to_string(format!("{xdir}/{id}.groups.tsv")) else { continue };
+        let Ok(gtxt) = std::fs::read_to_string(format!("{xdir}/{id}.groups.tsv")) else {
+            continue;
+        };
         nds += 1;
         let mut gm: HashMap<u32, (String, Class, String, String, bool, Agg)> = HashMap::new();
         for l in gtxt.lines().skip(1) {
             let x: Vec<&str> = l.split('\t').collect();
-            let agg = Agg { cells: x[7].parse()?, umi: x[8].parse()?, genes: HashMap::new() };
+            let agg = Agg {
+                cells: x[7].parse()?,
+                umi: x[8].parse()?,
+                genes: HashMap::new(),
+            };
             gm.insert(
                 x[0].parse()?,
-                (x[4].to_string(), classify(x[1]), coarse_tissue(x[2]), x[3].to_string(), x[1].to_lowercase().contains("malignant"), agg),
+                (
+                    x[4].to_string(),
+                    classify(x[1]),
+                    coarse_tissue(x[2]),
+                    x[3].to_string(),
+                    x[1].to_lowercase().contains("malignant"),
+                    agg,
+                ),
             );
         }
-        for l in std::fs::read_to_string(format!("{xdir}/{id}.pb.tsv"))?.lines().skip(1) {
+        for l in std::fs::read_to_string(format!("{xdir}/{id}.pb.tsv"))?
+            .lines()
+            .skip(1)
+        {
             let x: Vec<&str> = l.split('\t').collect();
             if let Some(m) = gm.get_mut(&x[0].parse()?) {
                 m.5.genes.insert(x[1].into(), x[2].parse()?);
             }
         }
-        let mut by: BTreeMap<String, (Sample, HashMap<(String, String), u64>, bool)> = BTreeMap::new();
+        let mut by: BTreeMap<String, (Sample, HashMap<(String, String), u64>, bool)> =
+            BTreeMap::new();
         for (_, (donor, cl, tis, dis, mal, agg)) in gm {
             let e = by.entry(donor).or_insert_with(|| {
-                (Sample { ds: id.clone(), tissue: String::new(), cancer: false, cls: BTreeMap::new() }, HashMap::new(), false)
+                (
+                    Sample {
+                        ds: id.clone(),
+                        tissue: String::new(),
+                        cancer: false,
+                        cls: BTreeMap::new(),
+                    },
+                    HashMap::new(),
+                    false,
+                )
             });
             *e.1.entry((tis, dis)).or_default() += agg.cells;
             e.2 |= mal;
@@ -96,9 +126,18 @@ fn main() -> Result<()> {
         }
     }
     let get = |s: &Sample, c: Class| s.cls.get(&c).cloned().unwrap_or_default();
-    let q = |a: &Agg| (a.sum(IGC) as f64 + 0.5) / (a.sum(PLASMA) as f64 + 0.5);
+    // plasma-marker set, overridable for the leave-one-out check of Amendment 11 (E6)
+    let pm_env = std::env::var("CIGG_PLASMA_GENES").ok();
+    let pm: Vec<&str> = pm_env
+        .as_deref()
+        .map(|v| v.split(',').collect())
+        .unwrap_or_else(|| PLASMA.to_vec());
+    let q = |a: &Agg| (a.sum(IGC) as f64 + 0.5) / (a.sum(&pm) as f64 + 0.5);
     let mut w = std::fs::File::create(format!("{odir}/sample_class.tsv"))?;
-    writeln!(w, "dataset\ttissue\tcancer\tclass\tcells\tig_umi\tplasma_umi\tcpm\tA\tL\tpc_cells\tb_cells")?;
+    writeln!(
+        w,
+        "dataset\ttissue\tcancer\tclass\tcells\tig_umi\tplasma_umi\tcpm\tA\tL\tpc_cells\tb_cells"
+    )?;
     let mut per: BTreeMap<String, (Vec<f64>, Vec<(String, f64, f64)>)> = BTreeMap::new();
     let mut free: BTreeMap<String, Vec<f64>> = BTreeMap::new();
     for s in &samples {
@@ -122,7 +161,18 @@ fn main() -> Result<()> {
             writeln!(
                 w,
                 "{}\t{}\t{}\t{:?}\t{}\t{}\t{}\t{:.2}\t{:.3e}\t{:.3}\t{}\t{}",
-                s.ds, s.tissue, s.cancer, c, x.cells, x.sum(IGC), x.sum(PLASMA), cpm, amb, l, pc.cells, b.cells
+                s.ds,
+                s.tissue,
+                s.cancer,
+                c,
+                x.cells,
+                x.sum(IGC),
+                x.sum(&pm),
+                cpm,
+                amb,
+                l,
+                pc.cells,
+                b.cells
             )?;
             let e = per.entry(format!("{c:?}")).or_default();
             e.0.push(l);
@@ -148,7 +198,7 @@ fn main() -> Result<()> {
         )?;
         if ls.len() >= 30 {
             tested += 1;
-            if !((-1.0..=1.0).contains(&ml) && b >= 0.5 && b <= 1.5 && lo > 0.0) {
+            if !((-1.0..=1.0).contains(&ml) && (0.5..=1.5).contains(&b) && lo > 0.0) {
                 ok_all = false;
             }
         }
@@ -157,7 +207,12 @@ fn main() -> Result<()> {
         }
     }
     for (c, v) in &free {
-        writeln!(sm, "plasma-free {c}\tn {}\tmedian CPM {:.1}", v.len(), median(v.clone()))?;
+        writeln!(
+            sm,
+            "plasma-free {c}\tn {}\tmedian CPM {:.1}",
+            v.len(),
+            median(v.clone())
+        )?;
     }
     let verdict = if !signal.is_empty() {
         format!("CLASS-SPECIFIC SIGNAL {:?}", signal)
@@ -167,6 +222,9 @@ fn main() -> Result<()> {
         "INCONCLUSIVE".into()
     };
     writeln!(sm, "classes tested {tested}\nVERDICT {verdict}")?;
-    eprint!("{}", std::fs::read_to_string(format!("{odir}/summary_widened.txt"))?);
+    eprint!(
+        "{}",
+        std::fs::read_to_string(format!("{odir}/summary_widened.txt"))?
+    );
     Ok(())
 }

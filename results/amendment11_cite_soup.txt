@@ -1,0 +1,11 @@
+lanes with >= 10 plasma cells and >= 20 ambient Ig UMIs: 20 (empty droplets: 10-100 RNA UMIs)
+median L_epi_vs_soup -0.126 (range -1.157 to 2.873)
+median L_soup_vs_plasma 0.072 (range -1.266 to 0.736)
+median L_tnk_vs_soup -0.085 (range -0.933 to 0.655)
+median cos_epi_other_max 0.991 (range 0.901 to 0.997)
+median cos_epi_own 0.991 (range 0.867 to 0.998)
+median cos_tnk_other_max 0.994 (range 0.956 to 0.997)
+median cos_tnk_own 0.994 (range 0.970 to 0.999)
+median rho_epi -3.178 (range -9.131 to inf)
+median rho_tnk -1.939 (range -7.458 to inf)
+Ig repertoire closer to the own-lane ambient profile than to any other lane: epithelial 11/20, T/NK 14/20

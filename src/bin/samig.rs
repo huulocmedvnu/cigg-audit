@@ -35,7 +35,9 @@ fn main() -> Result<()> {
             genes.push(x[0].to_string());
             n
         });
-        ex.entry(x[1].to_string()).or_default().push((x[2].parse()?, x[3].parse()?, g));
+        ex.entry(x[1].to_string())
+            .or_default()
+            .push((x[2].parse()?, x[3].parse()?, g));
     }
     let mut maxlen: HashMap<String, u64> = HashMap::new();
     for (c, v) in ex.iter_mut() {
@@ -72,7 +74,9 @@ fn main() -> Result<()> {
                 ub = Some(&t[5..]);
             }
         }
-        let (Some(cb), Some(ub)) = (cb, ub) else { continue };
+        let (Some(cb), Some(ub)) = (cb, ub) else {
+            continue;
+        };
         let chr = std::str::from_utf8(f[2])?;
         let Some(v) = ex.get(chr) else { continue };
         let pos: u64 = std::str::from_utf8(f[3])?.parse()?;
@@ -130,7 +134,11 @@ fn main() -> Result<()> {
     w.flush()?;
     std::fs::write(
         format!("{out}.info.txt"),
-        format!("records {nrec}\numis {used}\nambiguous_reads {ambig}\nbarcodes {}\ngenes {}\n", counts.len(), genes.len()),
+        format!(
+            "records {nrec}\numis {used}\nambiguous_reads {ambig}\nbarcodes {}\ngenes {}\n",
+            counts.len(),
+            genes.len()
+        ),
     )?;
     eprintln!("{nrec} records, {used} UMIs, {} barcodes", counts.len());
     Ok(())

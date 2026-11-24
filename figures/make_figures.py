@@ -152,7 +152,7 @@ for ln in lanes:
                              line=dict(color=C[0] if pat == "706" else C[1], width=1), marker_size=6, showlegend=False), 1, 1)
 fig.add_trace(go.Scatter(x=[None], y=[None], mode="lines", line=dict(color=C[0]), name="patient 1 lanes"), 1, 1)
 fig.add_trace(go.Scatter(x=[None], y=[None], mode="lines", line=dict(color=C[1]), name="patient 2 lanes"), 1, 1)
-fig.update_yaxes(type="log", title_text="Ig CPM (pooled cells per lane)", row=1, col=1)
+fig.update_yaxes(type="log", title_text="Ig CPM (pooled cells per lane)", tickvals=[2000, 3000, 5000, 10000, 20000, 30000], ticktext=["2k", "3k", "5k", "10k", "20k", "30k"], row=1, col=1)
 for j, s in enumerate(["tumor", "normal", "pbmc"]):
     for i, (k, lab) in enumerate([("epithelial", "epithelial"), ("tnk", "T/NK")]):
         v = [num(r["L_vs_lane_plasma"]) for r in cl if r["sample"] == s and r["class"] == k and num(r["L_vs_lane_plasma"]) is not None]
@@ -163,7 +163,7 @@ fig.update_yaxes(title_text="<i>L</i> vs tissue plasma cells of the lane", row=1
 share = re.findall(r"C2 tag share lane (\d+)\tCD138 [^\t]+\tCD38 plasma ([\d.]+) T/NK ([\d.]+) epithelial ([\d.]+)", open(D + "cite_summary.txt").read())
 for j, lab in enumerate(["plasma cells", "T/NK", "epithelial"]):
     fig.add_trace(go.Box(y=[float(x[1 + j]) for x in share], name=lab, marker_color=[C[3], C[2], C[0]][j], boxpoints="all", jitter=0.4, pointpos=0, marker_size=4, showlegend=False), 1, 3)
-fig.update_yaxes(type="log", title_text="CD38 share of antibody tags (per lane)", row=1, col=3)
+fig.update_yaxes(type="log", title_text="CD38 share of antibody tags (per lane)", tickvals=[0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1], ticktext=["0.001", "0.003", "0.01", "0.03", "0.1", "0.3", "1"], row=1, col=3)
 style(fig, 1250, 440, "abc")
 fig.update_layout(boxmode="group", legend=dict(orientation="h", y=-0.3, x=0))
 save(fig, "fig5_cite")
@@ -180,11 +180,11 @@ for pt, c in [("P1", C[0]), ("P2", C[1]), ("P3", C[2])]:
     fig.add_trace(go.Scatter(x=[None], y=[None], mode="lines", line=dict(color=c), name=f"SCLC patient {pt[1]}"), 1, 1)
 fig.add_hrect(y0=-1, y1=1, fillcolor="grey", opacity=0.12, line_width=0, row=1, col=1)
 fig.update_yaxes(title_text="<i>L</i>, tumour cells vs plasma cells", row=1, col=1)
-cell = [r for r in rows("amendment7_cell_lines.tsv") if r["set"] == "ProCan" and num(r["ig_rna_tpm"]) is not None]
+cell = [r for r in rows("rna_lines.tsv") if num(r["ig_rna_tpm"]) is not None]
 for j, (g, lab) in enumerate([("Myeloma", "myeloma"), ("BLymphoma", "B lymphoma"), ("Carcinoma", "carcinoma"), ("Other", "other")]):
     v = [math.log10(num(r["ig_rna_tpm"]) + 0.01) for r in cell if r["group"] == g]
     fig.add_trace(go.Box(y=v, name=f"{lab} ({len(v)})", marker_color=C[j], boxpoints="all", jitter=0.4, pointpos=0, marker_size=2, showlegend=False), 1, 2)
-fig.update_yaxes(title_text="log<sub>10</sub> Ig constant TPM", row=1, col=2)
+fig.update_yaxes(title_text="log<sub>10</sub> (Ig constant TPM + 0.01)", row=1, col=2)
 fig.update_xaxes(tickangle=-35, row=1, col=2)
 g = [r for r in rows("rna_protein_genes.tsv") if r["set"] == "CCLE_TMT"]
 ig = next(r for r in g if r["gene"].startswith("Ig constant"))

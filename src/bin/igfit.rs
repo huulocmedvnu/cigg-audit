@@ -44,9 +44,18 @@ fn main() -> Result<()> {
     let a: Vec<String> = std::env::args().collect();
     let (xdir, dsfile, odir) = (&a[1], &a[2], &a[3]);
     std::fs::create_dir_all(odir)?;
-    let min_pc: u64 = std::env::var("IG_MIN_PC").ok().and_then(|x| x.parse().ok()).unwrap_or(20);
-    let min_epi: u64 = std::env::var("IG_MIN_EPI").ok().and_then(|x| x.parse().ok()).unwrap_or(50);
-    let min_ig: u64 = std::env::var("IG_MIN_IGUMI").ok().and_then(|x| x.parse().ok()).unwrap_or(20);
+    let min_pc: u64 = std::env::var("IG_MIN_PC")
+        .ok()
+        .and_then(|x| x.parse().ok())
+        .unwrap_or(20);
+    let min_epi: u64 = std::env::var("IG_MIN_EPI")
+        .ok()
+        .and_then(|x| x.parse().ok())
+        .unwrap_or(50);
+    let min_ig: u64 = std::env::var("IG_MIN_IGUMI")
+        .ok()
+        .and_then(|x| x.parse().ok())
+        .unwrap_or(20);
     let mut titles: HashMap<String, String> = HashMap::new();
     for l in std::fs::read_to_string(dsfile)?.lines().skip(1) {
         let x: Vec<&str> = l.split('\t').collect();
@@ -58,16 +67,35 @@ fn main() -> Result<()> {
     ids.sort();
     for id in ids {
         let gpath = format!("{xdir}/{id}.groups.tsv");
-        let Ok(gtxt) = std::fs::read_to_string(&gpath) else { continue };
+        let Ok(gtxt) = std::fs::read_to_string(&gpath) else {
+            continue;
+        };
         ds_done += 1;
         let mut gmeta: HashMap<u32, (Class, String, String, String, bool, Agg)> = HashMap::new();
         for l in gtxt.lines().skip(1) {
             let x: Vec<&str> = l.split('\t').collect();
-            let agg = Agg { cells: x[7].parse()?, umi: x[8].parse()?, genes: HashMap::new() };
+            let agg = Agg {
+                cells: x[7].parse()?,
+                umi: x[8].parse()?,
+                genes: HashMap::new(),
+            };
             let mal = x[1].to_lowercase().contains("malignant");
-            gmeta.insert(x[0].parse()?, (classify(x[1]), x[2].into(), x[3].into(), x[4].into(), mal, agg));
+            gmeta.insert(
+                x[0].parse()?,
+                (
+                    classify(x[1]),
+                    x[2].into(),
+                    x[3].into(),
+                    x[4].into(),
+                    mal,
+                    agg,
+                ),
+            );
         }
-        for l in std::fs::read_to_string(format!("{xdir}/{id}.pb.tsv"))?.lines().skip(1) {
+        for l in std::fs::read_to_string(format!("{xdir}/{id}.pb.tsv"))?
+            .lines()
+            .skip(1)
+        {
             let x: Vec<&str> = l.split('\t').collect();
             if let Some(m) = gmeta.get_mut(&x[0].parse()?) {
                 m.5.genes.insert(x[1].into(), x[2].parse()?);
@@ -88,7 +116,11 @@ fn main() -> Result<()> {
             if mal {
                 s.malignant_cells += agg.cells;
             }
-            *tcount.entry(donor).or_default().entry((coarse_tissue(&tis), dis)).or_default() += agg.cells;
+            *tcount
+                .entry(donor)
+                .or_default()
+                .entry((coarse_tissue(&tis), dis))
+                .or_default() += agg.cells;
             s.cls.entry(cl).or_default().add(&agg);
         }
         for (d, s) in by.iter_mut() {
@@ -106,7 +138,9 @@ fn main() -> Result<()> {
             for a in s.cls.values() {
                 for g in a.genes.keys() {
                     let b = g.as_bytes();
-                    if IGC.contains(&g.as_str()) || (b.len() > 4 && &b[..2] == b"IG" && b[3] == b'V') {
+                    if IGC.contains(&g.as_str())
+                        || (b.len() > 4 && &b[..2] == b"IG" && b[3] == b'V')
+                    {
                         set.insert(g.clone());
                     }
                 }
@@ -189,20 +223,39 @@ fn main() -> Result<()> {
         let n = r.len();
         let k = r.iter().filter(|x| x.own1).count();
         let ps: Vec<f64> = r.iter().map(|x| x.chance).collect();
-        let p = if n > 0 { poisbin_upper(&ps, k) } else { f64::NAN };
+        let p = if n > 0 {
+            poisbin_upper(&ps, k)
+        } else {
+            f64::NAN
+        };
         let ml = median(r.iter().map(|x| x.l).collect());
         let frac = k as f64 / n.max(1) as f64;
         let chance = ps.iter().sum::<f64>() / n.max(1) as f64;
         writeln!(sm, "{name}\tn {n}\town_match {k} ({:.1}%)\tchance {:.1}%\tP {:.2e}\tmedian_L {:.2}\tdatasets {}", 100.0 * frac, 100.0 * chance, p, ml,
             r.iter().map(|x| &x.ds).collect::<std::collections::BTreeSet<_>>().len())?;
-        Ok((frac >= 0.7 && p < 1e-3 && (-1.0..=1.0).contains(&ml), frac, chance, ml))
+        Ok((
+            frac >= 0.7 && p < 1e-3 && (-1.0..=1.0).contains(&ml),
+            frac,
+            chance,
+            ml,
+        ))
     };
-    writeln!(sm, "datasets read {ds_done}, samples {}, evaluable {}, with comparison {}", samples.len(), eval.len(), res.len())?;
+    writeln!(
+        sm,
+        "datasets read {ds_done}, samples {}, evaluable {}, with comparison {}",
+        samples.len(),
+        eval.len(),
+        res.len()
+    )?;
     let all: Vec<&R> = res.iter().collect();
     report(&mut sm, "ALL", &all)?;
     let canc: Vec<&R> = res.iter().filter(|x| x.cancer).collect();
     let (canc_amb, canc_frac, canc_chance, canc_l) = report(&mut sm, "CANCER", &canc)?;
-    report(&mut sm, "NONCANCER", &res.iter().filter(|x| !x.cancer).collect::<Vec<_>>())?;
+    report(
+        &mut sm,
+        "NONCANCER",
+        &res.iter().filter(|x| !x.cancer).collect::<Vec<_>>(),
+    )?;
     let mut tissues: BTreeMap<String, Vec<&R>> = BTreeMap::new();
     for r in &res {
         tissues.entry(r.tissue.clone()).or_default().push(r);
@@ -221,7 +274,13 @@ fn main() -> Result<()> {
     } else {
         "INCONCLUSIVE"
     };
-    writeln!(sm, "tissues meeting ambient rule {amb_tissues}\nVERDICT {verdict}")?;
-    eprintln!("{}", std::fs::read_to_string(format!("{odir}/summary.txt"))?);
+    writeln!(
+        sm,
+        "tissues meeting ambient rule {amb_tissues}\nVERDICT {verdict}"
+    )?;
+    eprintln!(
+        "{}",
+        std::fs::read_to_string(format!("{odir}/summary.txt"))?
+    );
     Ok(())
 }

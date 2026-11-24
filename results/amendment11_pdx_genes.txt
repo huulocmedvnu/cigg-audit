@@ -1,0 +1,96 @@
+== GSM6932346 GSM6932346_Can_ human cells 6269 human Ig UMI 1899 (62.25 CPM)
+by gene: IGHA1 57, IGHA2 72, IGHG1 27, IGHG3 1, IGHG4 48, IGKC 1536, IGLC1 1, IGLC2 151, IGLC3 6
+share of human Ig in top 10 cells 0.993, in top 1% (63 cells) 1.000
+cells with Ig >= 10% of UMIs 5 holding 0.883 of human Ig; Ig CPM of the other human cells 7.31
+human cells with >= 1 Ig UMI 23; with PTPRC >= 1 0
+top 10 cells: UMI	Ig	JCHAIN	MZB1	TNFRSF17	CD79A	MS4A1	PTPRC
+  1317	530	0	0	0	0	0	0
+  573	460	1	1	0	0	0	0
+  523	420	1	0	0	0	0	0
+  913	167	0	2	0	1	0	0
+  2326	124	0	0	0	0	0	0
+  807	99	0	0	0	0	0	0
+  1093	80	0	1	0	0	0	0
+  3141	3	0	0	0	0	0	0
+  634	2	0	0	0	0	0	0
+  697	1	0	0	0	0	0	0
+== GSM6932347 GSM6932347_Car_ human cells 5772 human Ig UMI 1624 (28.18 CPM)
+by gene: IGHA1 54, IGHA2 82, IGHG1 26, IGHG4 42, IGKC 1416, IGLC1 1, IGLC2 3
+share of human Ig in top 10 cells 0.996, in top 1% (58 cells) 1.000
+cells with Ig >= 10% of UMIs 4 holding 0.991 of human Ig; Ig CPM of the other human cells 0.24
+human cells with >= 1 Ig UMI 16; with PTPRC >= 1 1
+top 10 cells: UMI	Ig	JCHAIN	MZB1	TNFRSF17	CD79A	MS4A1	PTPRC
+  611	509	3	0	0	1	0	0
+  570	443	3	0	0	0	0	0
+  515	410	0	0	0	0	0	0
+  616	248	0	0	0	0	0	0
+  609	2	0	0	0	0	0	0
+  2801	2	0	0	0	0	0	0
+  11696	1	0	0	0	0	0	0
+  1729	1	0	0	0	0	0	0
+  585	1	0	0	0	0	0	0
+  8415	1	0	0	0	0	0	0
+== GSM6932348 GSM6932348_DMSO_ human cells 7015 human Ig UMI 1 (0.02 CPM)
+by gene: IGKC 1
+share of human Ig in top 10 cells 1.000, in top 1% (71 cells) 1.000
+cells with Ig >= 10% of UMIs 0 holding -0.000 of human Ig; Ig CPM of the other human cells 0.02
+human cells with >= 1 Ig UMI 1; with PTPRC >= 1 1
+top 10 cells: UMI	Ig	JCHAIN	MZB1	TNFRSF17	CD79A	MS4A1	PTPRC
+  6536	1	0	0	0	0	0	0
+  2882	0	0	0	0	0	0	0
+  2155	0	0	0	0	0	0	0
+  8396	0	0	0	0	0	0	0
+  4354	0	0	0	0	0	0	0
+  9414	0	0	0	0	0	0	0
+  691	0	0	0	0	0	0	0
+  776	0	0	0	0	0	0	0
+  16022	0	0	0	0	0	0	0
+  20870	0	0	0	0	0	0	0
+== GSM6932349 GSM6932349_TCC_ human cells 5228 human Ig UMI 1356 (32.09 CPM)
+by gene: IGHA1 50, IGHA2 63, IGHG1 21, IGHG3 1, IGHG4 30, IGKC 1021, IGLC1 1, IGLC2 166, IGLC3 3
+share of human Ig in top 10 cells 1.000, in top 1% (53 cells) 1.000
+cells with Ig >= 10% of UMIs 4 holding 0.983 of human Ig; Ig CPM of the other human cells 0.54
+human cells with >= 1 Ig UMI 9; with PTPRC >= 1 0
+top 10 cells: UMI	Ig	JCHAIN	MZB1	TNFRSF17	CD79A	MS4A1	PTPRC
+  525	450	0	0	0	0	0	0
+  536	436	2	0	0	0	0	0
+  838	262	0	0	0	0	0	0
+  657	185	0	0	0	0	0	0
+  574	19	1	0	0	0	0	0
+  6648	1	0	0	0	0	0	0
+  27651	1	0	0	0	0	0	0
+  717	1	0	0	0	0	0	0
+  3944	1	0	0	0	0	0	0
+  7025	0	0	0	0	0	0	0
+== GSM6932350 GSM6932350_TC_ human cells 6099 human Ig UMI 1105 (26.68 CPM)
+by gene: IGHA1 45, IGHA2 72, IGHG1 3, IGHG2 6, IGHG3 1, IGHG4 1, IGKC 975, IGLC2 1, IGLC3 1
+share of human Ig in top 10 cells 0.994, in top 1% (61 cells) 1.000
+cells with Ig >= 10% of UMIs 3 holding 0.987 of human Ig; Ig CPM of the other human cells 0.34
+human cells with >= 1 Ig UMI 17; with PTPRC >= 1 0
+top 10 cells: UMI	Ig	JCHAIN	MZB1	TNFRSF17	CD79A	MS4A1	PTPRC
+  572	493	0	0	0	0	0	0
+  536	423	3	1	0	0	0	0
+  682	175	2	1	0	0	0	0
+  760	1	0	0	0	0	0	0
+  15013	1	0	0	0	0	0	0
+  3450	1	0	0	0	0	0	0
+  1555	1	0	0	0	0	0	0
+  1060	1	0	0	0	0	0	0
+  861	1	0	0	0	0	0	0
+  596	1	0	0	0	0	0	0
+== GSM6932351 GSM6932351_Tha_ human cells 4416 human Ig UMI 0 (0.00 CPM)
+by gene: 
+share of human Ig in top 10 cells 0.000, in top 1% (45 cells) 0.000
+cells with Ig >= 10% of UMIs 0 holding -0.000 of human Ig; Ig CPM of the other human cells 0.00
+human cells with >= 1 Ig UMI 0; with PTPRC >= 1 0
+top 10 cells: UMI	Ig	JCHAIN	MZB1	TNFRSF17	CD79A	MS4A1	PTPRC
+  9709	0	0	0	0	0	0	0
+  5448	0	0	0	0	0	0	0
+  9267	0	0	0	0	0	0	0
+  34506	0	0	0	0	0	0	0
+  8227	0	0	0	0	0	0	0
+  2151	0	0	0	0	0	0	0
+  46350	0	0	0	0	0	0	0
+  754	0	0	0	0	0	0	0
+  26529	0	0	0	0	0	0	0
+  4555	0	0	0	0	0	0	0

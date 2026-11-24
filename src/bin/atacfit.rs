@@ -6,7 +6,17 @@ use std::collections::{HashMap, HashSet};
 use std::io::{BufRead, Write};
 
 const B_LINEAGE: &[&str] = &["Plasma", "Memory B", "Naive B", "GC"];
-const T_NK: &[&str] = &["CD4+", "CD4+ 2", "CD4+ 3", "CD8+", "Tregs", "Exhausted T cells", "Naive T", "NK", "ILCs"];
+const T_NK: &[&str] = &[
+    "CD4+",
+    "CD4+ 2",
+    "CD4+ 3",
+    "CD8+",
+    "Tregs",
+    "Exhausted T cells",
+    "Naive T",
+    "NK",
+    "ILCs",
+];
 const GROUPS: [&str; 3] = ["epithelial", "B_lineage", "T_NK"];
 const ELEMENTS: [&str; 3] = ["IGH-JCmu", "IGK-JC", "IGL-JC"];
 const N_RANDOM: usize = 1000;
@@ -41,8 +51,16 @@ fn elements(gtf: &str) -> Result<(Vec<Win>, HashMap<String, u64>)> {
         let m = len.entry(c.clone()).or_default();
         *m = (*m).max(e);
         if let Some(g) = attr(f[8], "gene_name") {
-            if g.starts_with("IGKJ") || g.starts_with("IGHJ") || g.starts_with("IGLJ") || ["IGKC", "IGHM", "IGLC7"].contains(&g) {
-                let canon = match &g[..3] { "IGK" => c == "chr2", "IGH" => c == "chr14", _ => c == "chr22" };
+            if g.starts_with("IGKJ")
+                || g.starts_with("IGHJ")
+                || g.starts_with("IGLJ")
+                || ["IGKC", "IGHM", "IGLC7"].contains(&g)
+            {
+                let canon = match &g[..3] {
+                    "IGK" => c == "chr2",
+                    "IGH" => c == "chr14",
+                    _ => c == "chr22",
+                };
                 if canon {
                     genes.insert(g.to_string(), (c, s, e, f[6].chars().next().unwrap()));
                 }
@@ -52,16 +70,32 @@ fn elements(gtf: &str) -> Result<(Vec<Win>, HashMap<String, u64>)> {
     // same element definitions as chromfit (Amendment 9)
     let span = |pre: &str, anchor: &str, five: bool| -> Result<Win> {
         let a = genes.get(anchor).context("anchor gene")?;
-        let (mut lo, mut hi) = if five { let p = if a.3 == '+' { a.1 } else { a.2 }; (p, p) } else { (a.1, a.2) };
+        let (mut lo, mut hi) = if five {
+            let p = if a.3 == '+' { a.1 } else { a.2 };
+            (p, p)
+        } else {
+            (a.1, a.2)
+        };
         for (g, v) in &genes {
             if g.starts_with(pre) && v.0 == a.0 && v.1.abs_diff(a.1) < 500_000 {
                 lo = lo.min(v.1);
                 hi = hi.max(v.2);
             }
         }
-        Ok(Win { chrom: a.0.clone(), s: lo, e: hi })
+        Ok(Win {
+            chrom: a.0.clone(),
+            s: lo,
+            e: hi,
+        })
     };
-    Ok((vec![span("IGHJ", "IGHM", true)?, span("IGKJ", "IGKC", false)?, span("IGLJ", "IGLC7", false)?], len))
+    Ok((
+        vec![
+            span("IGHJ", "IGHM", true)?,
+            span("IGKJ", "IGKC", false)?,
+            span("IGLJ", "IGLC7", false)?,
+        ],
+        len,
+    ))
 }
 
 fn random_windows(el: &[Win], len: &HashMap<String, u64>) -> Vec<Vec<Win>> {
@@ -81,10 +115,17 @@ fn random_windows(el: &[Win], len: &HashMap<String, u64>) -> Vec<Vec<Win>> {
                 let s = 1_000_000 + next() % (cl - l - 2_000_000);
                 let e = s + l;
                 // exclude 2 Mb around every Ig element on the chromosome
-                if el.iter().any(|x| x.chrom == w.chrom && s < x.e + 2_000_000 && e + 2_000_000 > x.s) {
+                if el
+                    .iter()
+                    .any(|x| x.chrom == w.chrom && s < x.e + 2_000_000 && e + 2_000_000 > x.s)
+                {
                     continue;
                 }
-                out.push(Win { chrom: w.chrom.clone(), s, e });
+                out.push(Win {
+                    chrom: w.chrom.clone(),
+                    s,
+                    e,
+                });
             }
             out
         })
@@ -99,14 +140,27 @@ fn main() -> Result<()> {
     let rnd = random_windows(&el, &clen);
     let mut sm = std::fs::File::create(format!("{odir}/atac_summary.txt"))?;
     for (i, w) in el.iter().enumerate() {
-        writeln!(sm, "element {} {}:{}-{} ({} bp)", ELEMENTS[i], w.chrom, w.s, w.e, w.e - w.s)?;
+        writeln!(
+            sm,
+            "element {} {}:{}-{} ({} bp)",
+            ELEMENTS[i],
+            w.chrom,
+            w.s,
+            w.e,
+            w.e - w.s
+        )?;
     }
     // labels: sample -> barcode -> group
     let mut lab: HashMap<String, HashMap<String, usize>> = HashMap::new();
     for p in labs.split(',') {
         let t = std::fs::read_to_string(p)?;
         let mut it = t.lines();
-        let h: Vec<String> = it.next().unwrap().split('\t').map(|x| x.trim_matches('"').to_string()).collect();
+        let h: Vec<String> = it
+            .next()
+            .unwrap()
+            .split('\t')
+            .map(|x| x.trim_matches('"').to_string())
+            .collect();
         let c = |n: &str| h.iter().position(|x| x == n).unwrap();
         let (cc, cs, ct) = (c("Cell"), c("Sample"), c("CellType"));
         let epi = p.contains("epi");
@@ -155,14 +209,22 @@ fn main() -> Result<()> {
             })
             .collect();
         let maxlen: Vec<u64> = el.iter().map(|w| w.e - w.s).collect();
-        let rd = std::io::BufReader::with_capacity(1 << 22, flate2::read::MultiGzDecoder::new(std::fs::File::open(path)?));
+        let rd = std::io::BufReader::with_capacity(
+            1 << 22,
+            flate2::read::MultiGzDecoder::new(std::fs::File::open(path)?),
+        );
         for l in rd.lines() {
             let l = l?;
             if l.starts_with('#') {
                 continue;
             }
             let mut f = l.split('\t');
-            let (c, s, e, b) = (f.next().unwrap(), f.next().unwrap(), f.next().unwrap(), f.next().unwrap());
+            let (c, s, e, b) = (
+                f.next().unwrap(),
+                f.next().unwrap(),
+                f.next().unwrap(),
+                f.next().unwrap(),
+            );
             let Some(&g) = bl.get(b) else { continue };
             let (s, e): (u64, u64) = (s.parse()?, e.parse()?);
             frags[g] += 1.0;
@@ -197,7 +259,14 @@ fn main() -> Result<()> {
                 writeln!(
                     tsv,
                     "{sample}\t{}\t{}\t{}\t{}\t{}\t{:.3}\t{:.2}\t{:.4}",
-                    GROUPS[g], ncell[g], frags[g], ELEMENTS[k], elem[k][g], rm, e, hit[k][g].len() as f64 / ncell[g].max(1) as f64
+                    GROUPS[g],
+                    ncell[g],
+                    frags[g],
+                    ELEMENTS[k],
+                    elem[k][g],
+                    rm,
+                    e,
+                    hit[k][g].len() as f64 / ncell[g].max(1) as f64
                 )?;
             }
         }
@@ -205,9 +274,14 @@ fn main() -> Result<()> {
         table.push((sample.to_string(), row));
     }
     // verdict on the CRC samples, primary element IGH-JCmu; the same rule reported for IGK and IGL
-    let crc: Vec<&(String, [[f64; 3]; 3])> = table.iter().filter(|x| x.0.starts_with("CRC")).collect();
+    let crc: Vec<&(String, [[f64; 3]; 3])> =
+        table.iter().filter(|x| x.0.starts_with("CRC")).collect();
     for (k, name) in ELEMENTS.iter().enumerate() {
-        writeln!(sm, "== {name}{}", if k == 0 { " (primary)" } else { " (secondary)" })?;
+        writeln!(
+            sm,
+            "== {name}{}",
+            if k == 0 { " (primary)" } else { " (secondary)" }
+        )?;
         let (mut pc, mut closed, mut open, mut below25) = (0, 0, 0, 0);
         for (s, r) in &crc {
             let (ep, b, t) = (r[k][0], r[k][1], r[k][2]);
@@ -219,7 +293,11 @@ fn main() -> Result<()> {
             below25 += (ep < 0.25 * b) as usize;
         }
         for (s, r) in table.iter().filter(|x| !x.0.starts_with("CRC")) {
-            writeln!(sm, "exploratory {s}: E epithelial {:.2}, B lineage {:.2}, T/NK {:.2}", r[k][0], r[k][1], r[k][2])?;
+            writeln!(
+                sm,
+                "exploratory {s}: E epithelial {:.2}, B lineage {:.2}, T/NK {:.2}",
+                r[k][0], r[k][1], r[k][2]
+            )?;
         }
         let n = crc.len();
         writeln!(sm, "positive control met in {pc}/{n}; log2 epi/T <= 0.5 in {closed}/{n}; >= 1 in {open}/{n}; epi < 25% of B in {below25}/{n}")?;
@@ -234,6 +312,9 @@ fn main() -> Result<()> {
         };
         writeln!(sm, "VERDICT {name} {v}")?;
     }
-    eprint!("{}", std::fs::read_to_string(format!("{odir}/atac_summary.txt"))?);
+    eprint!(
+        "{}",
+        std::fs::read_to_string(format!("{odir}/atac_summary.txt"))?
+    );
     Ok(())
 }

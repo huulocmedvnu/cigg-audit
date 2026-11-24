@@ -3,16 +3,17 @@
 //! writes <out>.obs.tsv.gz (all obs columns, matrix order), <out>.genes.txt, <out>.cells.bin
 //!        (per cell: u32 N, then u16 count per panel gene, little endian)
 use anyhow::{bail, Context, Result};
+use cigg::fastcsr::{prefetch_csr, row_ranges};
 use flate2::{write::GzEncoder, Compression};
 use hdf5::types::{VarLenAscii, VarLenUnicode};
-use cigg::fastcsr::{prefetch_csr, row_ranges};
 use rayon::prelude::*;
 use std::io::{BufWriter, Write};
 use std::sync::Arc;
 
 pub const PANEL: &[&str] = &[
-    "IGHG1", "IGHG2", "IGHG3", "IGHG4", "IGHA1", "IGHA2", "IGHM", "IGHD", "IGKC", "IGLC1", "IGLC2", "IGLC3",
-    "IGLC7", "JCHAIN", "MZB1", "DERL3", "TNFRSF17", "CD274", "EPCAM", "PTPRC", "CD3E", "CD79A", "LYZ", "HBB",
+    "IGHG1", "IGHG2", "IGHG3", "IGHG4", "IGHA1", "IGHA2", "IGHM", "IGHD", "IGKC", "IGLC1", "IGLC2",
+    "IGLC3", "IGLC7", "JCHAIN", "MZB1", "DERL3", "TNFRSF17", "CD274", "EPCAM", "PTPRC", "CD3E",
+    "CD79A", "LYZ", "HBB",
 ];
 
 fn read_strings(ds: &hdf5::Dataset) -> Result<Vec<String>> {
@@ -27,12 +28,22 @@ fn read_strings(ds: &hdf5::Dataset) -> Result<Vec<String>> {
 fn read_any(f: &hdf5::File, path: &str) -> Result<Vec<String>> {
     if let Ok(g) = f.group(path) {
         let cats = read_strings(&g.dataset("categories")?).or_else(|_| -> Result<Vec<String>> {
-            Ok(g.dataset("categories")?.read_raw::<i64>()?.iter().map(|x| x.to_string()).collect())
+            Ok(g.dataset("categories")?
+                .read_raw::<i64>()?
+                .iter()
+                .map(|x| x.to_string())
+                .collect())
         })?;
         let codes: Vec<i64> = g.dataset("codes")?.read_raw::<i64>()?;
         return Ok(codes
             .iter()
-            .map(|&c| if c < 0 { "NA".into() } else { cats[c as usize].clone() })
+            .map(|&c| {
+                if c < 0 {
+                    "NA".into()
+                } else {
+                    cats[c as usize].clone()
+                }
+            })
             .collect());
     }
     let d = f.dataset(path)?;
@@ -56,8 +67,13 @@ fn main() -> Result<()> {
     let (path, out) = (&a[1], &a[2]);
     let chunk: usize = a.get(3).map(|x| x.parse().unwrap()).unwrap_or(50_000);
     let f = hdf5::File::open(path).with_context(|| path.clone())?;
-    let mpath = if f.group("raw/X").is_ok() { "raw/X" } else { "X" };
-    let syms = read_any(&f, "raw/var/feature_name").or_else(|_| read_any(&f, "var/feature_name"))?;
+    let mpath = if f.group("raw/X").is_ok() {
+        "raw/X"
+    } else {
+        "X"
+    };
+    let syms =
+        read_any(&f, "raw/var/feature_name").or_else(|_| read_any(&f, "var/feature_name"))?;
     let m = f.group(mpath)?;
     let indptr: Vec<i64> = m.dataset("indptr")?.read_raw::<i64>()?;
     let nc = indptr.len() - 1;
@@ -84,8 +100,18 @@ fn main() -> Result<()> {
                 }
             }
         }
-        let mut w = GzEncoder::new(BufWriter::new(std::fs::File::create(format!("{out}.obs.tsv.gz"))?), Compression::fast());
-        writeln!(w, "{}", cols.iter().map(|c| c.0.as_str()).collect::<Vec<_>>().join("\t"))?;
+        let mut w = GzEncoder::new(
+            BufWriter::new(std::fs::File::create(format!("{out}.obs.tsv.gz"))?),
+            Compression::fast(),
+        );
+        writeln!(
+            w,
+            "{}",
+            cols.iter()
+                .map(|c| c.0.as_str())
+                .collect::<Vec<_>>()
+                .join("\t")
+        )?;
         let mut line = String::new();
         for i in 0..nc {
             line.clear();
@@ -139,6 +165,11 @@ fn main() -> Result<()> {
         }
     }
     w.flush()?;
-    eprintln!("{path}: {nc} cells, panel {}/{} genes found: {:?}", found.len(), np, found);
+    eprintln!(
+        "{path}: {nc} cells, panel {}/{} genes found: {:?}",
+        found.len(),
+        np,
+        found
+    );
     Ok(())
 }

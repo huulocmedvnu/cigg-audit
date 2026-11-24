@@ -10,7 +10,8 @@
   <ellipse cx="150" cy="180" rx="62" ry="50" fill="#E9DDFE" stroke="#AB63FA" stroke-width="2"/>
   <circle cx="132" cy="175" r="18" fill="#AB63FA" opacity="0.6"/>
   <text x="150" y="255" font-size="14" text-anchor="middle">plasma cell</text>
-  <text x="150" y="272" font-size="12" text-anchor="middle" fill="#555">Ig and JCHAIN, MZB1, DERL3, TNFRSF17</text>
+  <text x="150" y="274" font-size="12" text-anchor="middle" fill="#555">Ig with JCHAIN, MZB1,</text>
+  <text x="150" y="290" font-size="12" text-anchor="middle" fill="#555">DERL3 and TNFRSF17</text>
   <!-- released RNA -->
   <g stroke="#AB63FA" stroke-width="2.5" fill="none">
     <path d="M210 150 q12 -10 24 0 t24 0"/>

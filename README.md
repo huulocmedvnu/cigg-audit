@@ -1,25 +1,26 @@
 # cigg-audit
 
-Immunoglobulin transcripts in non-B cells of droplet single-cell atlases, tested against ambient RNA from
-plasma cells of the same sample.
+Immunoglobulin (Ig) transcripts in non-B cells of droplet single-cell data, tested against ambient RNA from the
+plasma cells of the same sample, and Ig production by carcinoma cells tested without plasma-cell RNA (cell lines,
+xenografts, chromatin).
 
-Plasma cells carry very high immunoglobulin (Ig) mRNA, and cell-free RNA released in a sample enters every
-droplet of that sample. Ig transcripts detected in epithelial or malignant cells have been reported as
-non-B-cell ("cancer-derived") Ig. This repository tests, with internal controls, whether such signal carries
-the plasma-cell signature of the same sample:
+Every number, table and figure of the article is produced by the workflow in `workflow/`. All analyses are
+written in Rust. Two isolated helpers use Python: `figures/make_figures.py` draws the figures from the result
+tables (plotly, no computation), and `scripts/select_datasets.py` rebuilds the dataset list from the CELLxGENE
+Census API (its output, `config/datasets.tsv`, is committed). The decision criteria of every analysis are fixed
+in `docs/analysis_plan.md`.
 
-- **Plasma-marker ratio (L).** Ambient Ig arrives together with the plasma-cell programme genes JCHAIN, MZB1,
-  DERL3 and TNFRSF17 at the ratio found in that sample's plasma cells (L near 0). Ig made by a non-B cell has
-  no reason to carry them (L >> 0).
-- **Repertoire fingerprint.** The isotype and V-gene composition of Ig in non-B cells is compared with the
-  plasma cells of the same sample and of every other sample of the dataset (cross-sample null).
-- **Load dependence.** Ig in each non-B class scales with the Ig share of plasma cells in the sample.
-- **Plasma-free samples.** Samples without plasma and B cells.
-- **Cells that cannot make Ig.** T/NK cells of the same sample, at matched sequencing depth, as the reference
-  for the "Ig-high malignant cell" state.
+## Repository layout
 
-The analysis plan and its amendments (`docs/analysis_plan.md`) fix every criterion before the corresponding
-analysis; the git history records the order.
+| Path | Content |
+|---|---|
+| `src/bin/` | one Rust program per analysis (table below) |
+| `src/lib.rs`, `src/fastcsr.rs` | cell-class and tissue mapping, CSV parser, chunked HDF5 CSR reader |
+| `workflow/` | numbered steps, `run_all.sh`, `verify.sh`, `check_inputs.sh`, `config.sh` |
+| `config/` | dataset list, download manifests (`pdx_samples.tsv`, `encode_dnase_peaks.tsv`, `sclc_runs.tsv`), `inputs.md5` |
+| `results/` | result tables of the study, compared with a new run by `verify.sh` (see `results/README.md`) |
+| `figures/` | figure script, its pinned requirements and the Figure 1 schematic |
+| `docs/analysis_plan.md` | analysis plan and amendments |
 
 ## Data
 
@@ -38,37 +39,64 @@ analysis; the git history records the order.
 Datasets were selected by `scripts/select_datasets.py` (>= 50 primary plasma cells and >= 500 primary
 epithelial cells per dataset); the committed `config/datasets.tsv` is its output.
 
+Census h5ad files are pinned by version id and byte size in `config/datasets.tsv` and deleted after extraction.
+All other downloads are kept under `$ROOT` and listed with their md5 in `config/inputs.md5`
+(`bash workflow/check_inputs.sh`).
+
 ## Requirements
 
-- Linux x86_64, network access, about 60 GB free disk (the largest h5ad is 45 GB; each file is deleted after
-  extraction), 32 GB RAM (`sam-dump` region queries use up to about 10 GB per process).
-- Rust 1.94 or later (`cargo`).
-- `curl` and `bash`. HDF5 1.14 and sra-tools are installed by step 0 into a private prefix.
-- Optional, only to rebuild the dataset list: Python 3.12 with cellxgene-census 1.18.0 and pandas.
+- Linux x86_64 with network access. The reference run used 2 x Intel Xeon Platinum 8168 (96 threads), 125 GB RAM
+  and NVMe storage.
+- Disk: about 60 GB while step 1 runs (largest h5ad 45 GB, deleted after extraction) and about 30 GB of kept
+  inputs (`$ROOT`), of which 13 GB are scATAC fragments.
+- RAM: 16 GB is enough for every step (peak 9 GB in step 7). `sam-dump` region queries in step 4 use up to
+  about 10 GB per process.
+- Rust 1.94 or later. `curl`, `bash`, `md5sum`, `bc`, GNU `time`. HDF5 1.14 and sra-tools are installed by step 0
+  into a private micromamba prefix (the h5ad reader needs HDF5 >= 1.14 for `H5Dchunk_iter`).
+- Figures only: Python 3 with `figures/requirements.txt` and `rsvg-convert`.
 
-The h5ad reader requires HDF5 >= 1.14 (`H5Dchunk_iter`); step 0 installs it.
+## Configuration
+
+`workflow/config.sh` sets `ROOT` (working data, default `./run`), `TOOLS` (micromamba prefix, default `./tools`),
+`RAYON_NUM_THREADS` (default 16) and `NICE` (default 19). Override them as environment variables. No path is
+hard-coded in the programs; every input and output is a command-line argument.
 
 ## Reproduce
 
-All paths are set in `workflow/config.sh` (`ROOT` for working data, `TOOLS` for the conda prefix,
-`RAYON_NUM_THREADS`). Each step is resumable and can run unattended (for example inside `tmux`).
+Single entry point (runs steps 0 to 11, records time and memory in `$ROOT/timing.tsv`, then runs `verify.sh`):
 
 ```bash
-bash workflow/00_setup.sh        # HDF5 1.14 + sra-tools (micromamba), cargo build --release --features h5_114
-bash workflow/01_extract.sh      # 74 datasets: download -> igx -> delete            (~300 GB transferred)
-bash workflow/02_atlas_tests.sh  # primary plan (igfit) and Amendment 1 (igamb)        (seconds)
-bash workflow/03_luca.sh         # Amendments 2 and 3 on LuCA (igluca, igcell, igmeta) (17.6 GB transferred)
-bash workflow/04_sclc.sh         # SCLC libraries: cSRA region queries -> samig -> sclcfit (network bound)
-bash workflow/05_checks.sh       # Amendment 5: positive control, suspension type, doublets, SCLC sensitivity (seconds)
-bash workflow/06_cite.sh         # Amendment 6: GSE154826 CITE-seq lanes -> citefit (2.3 GB transferred)
-bash workflow/07_celllines.sh    # Amendments 7-8: cell-line RNA-seq and proteomics -> cellfit, cellref (1.2 GB transferred)
-bash workflow/08_chromatin.sh    # Amendment 9: ENCODE DNase-seq peaks at the Ig loci -> chromfit (0.4 GB transferred)
-bash workflow/09_xeno_atac.sh    # Amendment 10: xenografts (pdxfit) and colorectal cancer scATAC (atacfit) (about 17 GB transferred)
-bash workflow/10_figures.sh      # article figures from the result tables (python3 + plotly + kaleido, rsvg-convert)
+ROOT=/data/cigg TOOLS=/data/cigg_tools bash workflow/run_all.sh
 ```
 
-Optional: `python scripts/select_datasets.py config/datasets_rebuilt.tsv` rebuilds the dataset list from the
-Census release.
+Steps can also be run one by one, or selected with `STEPS="02_atlas_tests 05_checks" bash workflow/run_all.sh` once
+the inputs of earlier steps exist. Every step is resumable.
+
+| Step | Script | Programs | Transfer | Wall time* | Peak RAM* |
+|---|---|---|---|---|---|
+| 0 | `00_setup.sh` | micromamba, cargo build | 0.3 GB | minutes | not measured |
+| 1 | `01_extract.sh` | `igx` | about 300 GB | network bound (hours) | not measured |
+| 2 | `02_atlas_tests.sh` | `igfit`, `igamb` | none | 4 s | 0.1 GB |
+| 3 | `03_luca.sh` | `igluca`, `igcell`, `igmeta` | 17.6 GB | 6 min | 3.5 GB |
+| 4 | `04_sclc.sh` | `mkpanel`, `samig`, `sclcfit` | region queries of 10 SRA runs | network bound | 10 GB |
+| 5 | `05_checks.sh` | `igcheck`, `igdoublet`, `sclcfit` | none | 1 min | 0.1 GB |
+| 6 | `06_cite.sh` | `citefit` | 2.3 GB | 1 min after download | 0.3 GB |
+| 7 | `07_celllines.sh` | `cellfit`, `cellref` | 1.2 GB | 37 s after download | 9 GB |
+| 8 | `08_chromatin.sh` | `chromfit` | 0.4 GB | 22 s after download | 0.1 GB |
+| 9 | `09_xeno_atac.sh` | `pdxfit`, `atacfit` | about 17 GB | 11 min after download | 0.1 GB |
+| 11 | `11_review_checks.sh` | `pdxgenes`, `lineig`, `citesoup`, `lucaumi`, `igamb` | none | 36 s | 6.6 GB |
+| 10 | `10_figures.sh` | `figures/make_figures.py` | none | 5 s | 0.1 GB (Python process) |
+
+\*Measured on the reference server with inputs already downloaded (steps 2 to 11) and `RAYON_NUM_THREADS=16`.
+
+## Verification
+
+`bash workflow/verify.sh` compares the result tables under `$ROOT/results` with `results/` (rows sorted, since a
+few tables are written in hash order) and exits with status 1 on any difference. A complete rerun of steps 2 to 11
+from the kept inputs reproduced every file, and step 10 reproduced every figure pixel for pixel. Random windows
+for the chromatin analyses come from a fixed-seed xorshift generator, and `Cargo.lock` pins every crate version.
+Code style is checked with `cargo fmt --check` and `cargo clippy --release --features h5_114 -- -D warnings`
+(lints switched off are listed with their reason in `Cargo.toml`).
 
 ## Outputs
 
@@ -76,17 +104,15 @@ Census release.
 |---|---|---|
 | 2 | `primary/summary.txt`, `primary/samples.tsv` | primary verdict |
 | 2 | `widened/summary_widened.txt`, `widened/sample_class.tsv` | Amendment 1 |
-| 3 | `luca_amendment2/luca_summary.txt`, `luca_samples.tsv` | Amendment 2 |
-| 3 | `luca_amendment3/meta_summary.txt`, `meta_samples.tsv` | Amendment 3 |
-| 4 | `sclc/sclc_summary.txt`, `sclc/sclc_libraries.tsv` (per-barcode tables in `$ROOT/sclc/out`) | Amendment 4 |
-| 5 | `amendment5/amendment5_atlas.txt`, `p1_samples.tsv`, `n1_sample_class.tsv`, `doublet_summary.txt`, `doublet_samples.tsv`, `sclc_plasma_definition.txt`, `sclc_noDERL3/` | Amendment 5 |
-| 6 | `cite/cite_summary.txt`, `cite/cite_lanes.tsv` | Amendment 6 |
-| 7 | `cell_lines/cellline_summary.txt`, `cellline_lines.tsv`, `rna_protein_reference.txt`, `rna_protein_genes.tsv` | Amendments 7 and 8 |
-| 8 | `chromatin/chromatin_summary.txt`, `chromatin_lines.tsv`, `chromatin_experiments.tsv` | Amendment 9 |
-| 9 | `xeno/pdx_summary.txt`, `xeno/pdx_samples.tsv`, `atac/atac_summary.txt`, `atac/atac_groups.tsv` | Amendment 10 |
-| 10 | `$ROOT/figures/fig1_design` to `fig7_xeno_atac`, `figS1_procan` (PNG and PDF) | article figures |
-
-The summaries produced for the study are in `results/`.
+| 3 | `luca_amendment2/`, `luca_amendment3/` | Amendments 2 and 3 |
+| 4 | `sclc/sclc_summary.txt`, `sclc_libraries.tsv`, `sclc_derl3.tsv` | Amendment 4, Amendment 5 E |
+| 5 | `amendment5/` | Amendment 5 |
+| 6 | `cite/` | Amendment 6 |
+| 7 | `cell_lines/` | Amendments 7 and 8 |
+| 8 | `chromatin/` | Amendment 9 |
+| 9 | `xeno/`, `atac/` | Amendment 10 |
+| 11 | `amendment11/` | Amendment 11 (exploratory) |
+| 10 | `$ROOT/figures/` (PNG and PDF) | article figures |
 
 ## Programs (`src/bin`)
 
@@ -108,6 +134,10 @@ The summaries produced for the study are in `results/`.
 | `chromfit` | ENCODE DNase-seq narrowPeak files, Ensembl GTF | Amendment 9: accessibility of Ig J-C elements in B-cell vs carcinoma lines |
 | `pdxfit` | 10x matrices of xenografts (combined human and mouse reference) | Amendment 10 X: species of Ig in human tumour cells, mapping control in hosts without B cells |
 | `atacfit` | scATAC fragment files, published cell labels, Ensembl GTF | Amendment 10 A: enrichment of fragments in Ig J-C elements per cell group vs random windows |
+| `pdxgenes` | xenograft matrices of one series | Amendment 11 E2: human Ig by gene and by cell |
+| `lineig` | same tables as `cellfit` | Amendment 11 E3: Ig-locus genes and proteins of the lines with the most Ig RNA |
+| `citesoup` | GSE154826 raw feature-barcode matrices | Amendment 11 E4: empty-droplet ambient profile per lane |
+| `lucaumi` | `igcell` outputs of LuCA | Amendment 11 E5: UMI dispersion of malignant and T/NK cells |
 | `sclcfit` | `samig` outputs | Amendment 4: L, repertoire and soup fingerprints, fibroblast/endothelial Ig, ASCL1 contrast vs T/NK reference |
 
 Shared code: `src/fastcsr.rs` (parallel h5ad CSR reader), `src/lib.rs` (cell-class and tissue mapping, pooling).

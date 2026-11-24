@@ -51,8 +51,14 @@ fn spearman(x: &[f64], y: &[f64]) -> (f64, f64) {
 }
 fn erfc(x: f64) -> f64 {
     let t = 1.0 / (1.0 + 0.5 * x);
-    t * (-x * x - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806
-        + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))))
+    t * (-x * x - 1.26551223
+        + t * (1.00002368
+            + t * (0.37409196
+                + t * (0.09678418
+                    + t * (-0.18628806
+                        + t * (0.27886807
+                            + t * (-1.13520398
+                                + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))))
         .exp()
 }
 fn median(mut v: Vec<f64>) -> f64 {
@@ -62,7 +68,11 @@ fn median(mut v: Vec<f64>) -> f64 {
     }
     v.sort_by(|a, b| a.partial_cmp(b).unwrap());
     let n = v.len();
-    if n % 2 == 1 { v[n / 2] } else { 0.5 * (v[n / 2 - 1] + v[n / 2]) }
+    if n % 2 == 1 {
+        v[n / 2]
+    } else {
+        0.5 * (v[n / 2 - 1] + v[n / 2])
+    }
 }
 
 fn main() -> Result<()> {
@@ -70,10 +80,16 @@ fn main() -> Result<()> {
     let (xp, odir) = (&a[1], &a[2]);
     std::fs::create_dir_all(odir)?;
     let mut gmeta: HashMap<u32, (Class, bool, String, String, String)> = HashMap::new();
-    for l in std::fs::read_to_string(format!("{xp}.groups.tsv"))?.lines().skip(1) {
+    for l in std::fs::read_to_string(format!("{xp}.groups.tsv"))?
+        .lines()
+        .skip(1)
+    {
         let x: Vec<&str> = l.split('\t').collect();
         let mal = x[1] == "malignant cell";
-        gmeta.insert(x[0].parse()?, (classify(x[1]), mal, x[2].into(), x[3].into(), x[4].into()));
+        gmeta.insert(
+            x[0].parse()?,
+            (classify(x[1]), mal, x[2].into(), x[3].into(), x[4].into()),
+        );
     }
     let mut buf = Vec::new();
     std::fs::File::open(format!("{xp}.cells.bin"))?.read_to_end(&mut buf)?;
@@ -81,7 +97,9 @@ fn main() -> Result<()> {
     for rec in buf.chunks_exact(20) {
         let u = |i: usize| u32::from_le_bytes(rec[i * 4..i * 4 + 4].try_into().unwrap());
         let (g, n, ig, pm) = (u(0), u(1), u(2), u(3));
-        let Some((cl, mal, tis, dis, donor)) = gmeta.get(&g) else { continue };
+        let Some((cl, mal, tis, dis, donor)) = gmeta.get(&g) else {
+            continue;
+        };
         let s = by.entry(donor.clone()).or_default();
         if s.tissue.is_empty() {
             s.tissue = tis.clone();
@@ -128,8 +146,10 @@ fn main() -> Result<()> {
                 if m.len() < 10 || t.len() < 10 {
                     continue;
                 }
-                let pm = (m.iter().filter(|c| high(c)).count() as f64 + 0.5) / (m.len() as f64 + 1.0);
-                let pt = (t.iter().filter(|c| high(c)).count() as f64 + 0.5) / (t.len() as f64 + 1.0);
+                let pm =
+                    (m.iter().filter(|c| high(c)).count() as f64 + 0.5) / (m.len() as f64 + 1.0);
+                let pt =
+                    (t.iter().filter(|c| high(c)).count() as f64 + 0.5) / (t.len() as f64 + 1.0);
                 let wgt = (m.len().min(t.len())) as f64;
                 num += wgt * (pm / pt).log2();
                 wsum += wgt;
@@ -140,11 +160,29 @@ fn main() -> Result<()> {
             let pc_ig: f64 = s.pc.iter().map(|c| c.1 as f64).sum();
             let pc_p: f64 = s.pc.iter().map(|c| c.2 as f64).sum();
             let l = if hm.len() >= 5 {
-                (qq(hm.iter().map(|c| c.1 as f64).sum(), hm.iter().map(|c| c.2 as f64).sum()) / qq(pc_ig, pc_p)).log2()
+                (qq(
+                    hm.iter().map(|c| c.1 as f64).sum(),
+                    hm.iter().map(|c| c.2 as f64).sum(),
+                ) / qq(pc_ig, pc_p))
+                .log2()
             } else {
                 f64::NAN
             };
-            writeln!(w, "{k}\t{}\t{}\t{}\t{}\t{}\t{:.3e}\t{thr}\t{:.4}\t{:.4}\t{:.3}\t{:.3}\t{}", s.tissue, s.disease, s.mal.len(), s.tnk.len(), s.pc.len(), amb, fm, ft, r, l, hm.len())?;
+            writeln!(
+                w,
+                "{k}\t{}\t{}\t{}\t{}\t{}\t{:.3e}\t{thr}\t{:.4}\t{:.4}\t{:.3}\t{:.3}\t{}",
+                s.tissue,
+                s.disease,
+                s.mal.len(),
+                s.tnk.len(),
+                s.pc.len(),
+                amb,
+                fm,
+                ft,
+                r,
+                l,
+                hm.len()
+            )?;
             xa.push(amb);
             yf.push(fm);
             yt.push(ft);
@@ -163,6 +201,9 @@ fn main() -> Result<()> {
         writeln!(sm, "thr {thr}\tsamples {nev}\trho(frac_mal,A) {rho:.3} P {p:.2e}\tmedian R {mr:.2}\tmedian L {ml:.2}\tmedian frac_mal {:.3}\tmedian frac_tnk {:.3}\tVERDICT {verdict}{}",
             median(yf.clone()), median(yt.clone()), if thr == 1000.0 { "  (primary)" } else { "" })?;
     }
-    eprint!("{}", std::fs::read_to_string(format!("{odir}/luca_summary.txt"))?);
+    eprint!(
+        "{}",
+        std::fs::read_to_string(format!("{odir}/luca_summary.txt"))?
+    );
     Ok(())
 }

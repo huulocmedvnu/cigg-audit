@@ -6,12 +6,17 @@ use std::collections::{BTreeMap, HashMap};
 use std::io::{BufRead, Write};
 
 const IGC: &[&str] = &[
-    "IGHG1", "IGHG2", "IGHG3", "IGHG4", "IGHA1", "IGHA2", "IGHM", "IGHD", "IGHE", "IGKC", "IGLC1", "IGLC2",
-    "IGLC3", "IGLC7",
+    "IGHG1", "IGHG2", "IGHG3", "IGHG4", "IGHA1", "IGHA2", "IGHM", "IGHD", "IGHE", "IGKC", "IGLC1",
+    "IGLC2", "IGLC3", "IGLC7",
 ];
 const PM: &[&str] = &["JCHAIN", "MZB1", "DERL3", "TNFRSF17"];
 const CLASSES: &[(&str, &[&str])] = &[
-    ("epithelial", &["EPCAM", "KRT8", "KRT18", "KRT19", "SFTPC", "AGER", "SCGB1A1", "PIGR"]),
+    (
+        "epithelial",
+        &[
+            "EPCAM", "KRT8", "KRT18", "KRT19", "SFTPC", "AGER", "SCGB1A1", "PIGR",
+        ],
+    ),
     ("tnk", &["CD3E", "CD3D", "NKG7"]),
     ("myeloid", &["LYZ", "CD68", "CD14", "C1QA"]),
     ("fibroblast", &["COL1A1", "DCN", "LUM"]),
@@ -22,7 +27,11 @@ const TAGS: &[&str] = &["CD138", "CD38", "CD27", "IgG4", "PDL1"];
 
 fn is_v(g: &str) -> bool {
     let b = g.as_bytes();
-    b.len() > 4 && &b[..2] == b"IG" && matches!(b[2], b'H' | b'K' | b'L') && b[3] == b'V' && b[4].is_ascii_digit()
+    b.len() > 4
+        && &b[..2] == b"IG"
+        && matches!(b[2], b'H' | b'K' | b'L')
+        && b[3] == b'V'
+        && b[4].is_ascii_digit()
 }
 fn cosine(a: &[f64], b: &[f64]) -> f64 {
     let (mut ab, mut aa, mut bb) = (0.0, 0.0, 0.0);
@@ -31,7 +40,11 @@ fn cosine(a: &[f64], b: &[f64]) -> f64 {
         aa += x * x;
         bb += y * y;
     }
-    if aa == 0.0 || bb == 0.0 { f64::NAN } else { ab / (aa * bb).sqrt() }
+    if aa == 0.0 || bb == 0.0 {
+        f64::NAN
+    } else {
+        ab / (aa * bb).sqrt()
+    }
 }
 fn median(mut v: Vec<f64>) -> f64 {
     v.retain(|x| x.is_finite());
@@ -40,7 +53,11 @@ fn median(mut v: Vec<f64>) -> f64 {
     }
     v.sort_by(|a, b| a.partial_cmp(b).unwrap());
     let n = v.len();
-    if n % 2 == 1 { v[n / 2] } else { 0.5 * (v[n / 2 - 1] + v[n / 2]) }
+    if n % 2 == 1 {
+        v[n / 2]
+    } else {
+        0.5 * (v[n / 2 - 1] + v[n / 2])
+    }
 }
 
 #[derive(Default, Clone)]
@@ -100,7 +117,11 @@ fn find(dir: &std::path::Path, suffix: &str) -> Result<std::path::PathBuf> {
     bail!("no *{suffix} in {}", dir.display())
 }
 
-fn read_lane(dir: &std::path::Path, id: &str, hto_sample: &HashMap<String, (String, String)>) -> Result<Lane> {
+fn read_lane(
+    dir: &std::path::Path,
+    id: &str,
+    hto_sample: &HashMap<String, (String, String)>,
+) -> Result<Lane> {
     let feats: Vec<(String, String)> = std::fs::read_to_string(find(dir, "features.tsv")?)?
         .lines()
         .map(|l| {
@@ -115,7 +136,11 @@ fn read_lane(dir: &std::path::Path, id: &str, hto_sample: &HashMap<String, (Stri
     let mut pname: Vec<String> = Vec::new();
     for (i, (n, t)) in feats.iter().enumerate() {
         if t == "Gene Expression" {
-            if IGC.contains(&n.as_str()) || is_v(n) || PM.contains(&n.as_str()) || class_genes.contains(&n.as_str()) {
+            if IGC.contains(&n.as_str())
+                || is_v(n)
+                || PM.contains(&n.as_str())
+                || class_genes.contains(&n.as_str())
+            {
                 role[i] = 1;
             }
         } else if n.starts_with("HTO_") {
@@ -128,7 +153,9 @@ fn read_lane(dir: &std::path::Path, id: &str, hto_sample: &HashMap<String, (Stri
             pname.push(n.clone());
         }
     }
-    let nb = std::fs::read_to_string(find(dir, "barcodes.tsv")?)?.lines().count();
+    let nb = std::fs::read_to_string(find(dir, "barcodes.tsv")?)?
+        .lines()
+        .count();
     let mut rna = vec![0u32; nb];
     let mut adt = vec![0u32; nb];
     let mut trip: Vec<(u32, u32, u32)> = Vec::new();
@@ -173,15 +200,31 @@ fn read_lane(dir: &std::path::Path, id: &str, hto_sample: &HashMap<String, (Stri
             m[k * np + p as usize] += v as f64;
         }
     }
-    let ix = |gs: &[&str]| -> Vec<usize> { (0..np).filter(|&p| gs.contains(&pname[p].as_str())).collect() };
+    let ix = |gs: &[&str]| -> Vec<usize> {
+        (0..np)
+            .filter(|&p| gs.contains(&pname[p].as_str()))
+            .collect()
+    };
     let igc = ix(IGC);
     let pm = ix(PM);
-    let vix: Vec<usize> = (0..np).filter(|&p| IGC.contains(&pname[p].as_str()) || is_v(&pname[p])).collect();
+    let vix: Vec<usize> = (0..np)
+        .filter(|&p| IGC.contains(&pname[p].as_str()) || is_v(&pname[p]))
+        .collect();
     let cls: Vec<(&str, Vec<usize>)> = CLASSES.iter().map(|(n, gs)| (*n, ix(gs))).collect();
     let hto: Vec<usize> = (0..np).filter(|&p| pname[p].starts_with("HTO_")).collect();
-    let tag: Vec<Option<usize>> = TAGS.iter().map(|t| (0..np).find(|&p| pname[p] == *t)).collect();
+    let tag: Vec<Option<usize>> = TAGS
+        .iter()
+        .map(|t| (0..np).find(|&p| pname[p] == *t))
+        .collect();
     let g4 = (0..np).find(|&p| pname[p] == "IGHG4").unwrap();
-    let mut lane = Lane { id: id.into(), patient: String::new(), pools: BTreeMap::new(), cells: vec![], n_doublet: 0, n_unassigned: 0 };
+    let mut lane = Lane {
+        id: id.into(),
+        patient: String::new(),
+        pools: BTreeMap::new(),
+        cells: vec![],
+        n_doublet: 0,
+        n_unassigned: 0,
+    };
     for (k, &b) in cells_bc.iter().enumerate() {
         let r = &m[k * np..(k + 1) * np];
         let mut h: Vec<(f64, usize)> = hto.iter().map(|&p| (r[p], p)).collect();
@@ -194,7 +237,11 @@ fn read_lane(dir: &std::path::Path, id: &str, hto_sample: &HashMap<String, (Stri
             lane.n_unassigned += 1;
             continue;
         };
-        let same = h.len() > 1 && hto_sample.get(&pname[h[1].1]).map(|x| x.1 == *tis).unwrap_or(false);
+        let same = h.len() > 1
+            && hto_sample
+                .get(&pname[h[1].1])
+                .map(|x| x.1 == *tis)
+                .unwrap_or(false);
         if !(h.len() < 2 || h[0].0 >= 2.0 * h[1].0 || same) {
             lane.n_doublet += 1;
             continue;
@@ -212,13 +259,19 @@ fn read_lane(dir: &std::path::Path, id: &str, hto_sample: &HashMap<String, (Stri
         let class = if p >= 5.0 && ig >= 100.0 {
             "plasma".to_string()
         } else {
-            let (best, sc) = cls.iter().map(|(n, ix)| (*n, s(ix))).fold(("", 0.0), |b, x| if x.1 > b.1 { x } else { b });
+            let (best, sc) = cls
+                .iter()
+                .map(|(n, ix)| (*n, s(ix)))
+                .fold(("", 0.0), |b, x| if x.1 > b.1 { x } else { b });
             if sc < 3.0 {
                 continue;
             }
             best.to_string()
         };
-        lane.pools.entry((tis.clone(), class.clone())).or_default().add(umi, ig, p, &v);
+        lane.pools
+            .entry((tis.clone(), class.clone()))
+            .or_default()
+            .add(umi, ig, p, &v);
         let at = adt[b as usize].max(1) as f64;
         lane.cells.push(Cell {
             sample: tis.clone(),
@@ -226,7 +279,10 @@ fn read_lane(dir: &std::path::Path, id: &str, hto_sample: &HashMap<String, (Stri
             umi,
             ig,
             ighg4: r[g4],
-            tags: tag.iter().map(|p| p.map(|p| r[p] / at).unwrap_or(f64::NAN)).collect(),
+            tags: tag
+                .iter()
+                .map(|p| p.map(|p| r[p] / at).unwrap_or(f64::NAN))
+                .collect(),
         });
     }
     Ok(lane)
@@ -258,7 +314,9 @@ fn main() -> Result<()> {
         }
         let tis = x[5].to_lowercase();
         for h in x[4].split(',') {
-            ann.entry(x[2].clone()).or_default().insert(format!("HTO_{}", h.trim()), (x[1].clone(), tis.clone()));
+            ann.entry(x[2].clone())
+                .or_default()
+                .insert(format!("HTO_{}", h.trim()), (x[1].clone(), tis.clone()));
         }
     }
     let mut lanes: Vec<Lane> = Vec::new();
@@ -269,13 +327,27 @@ fn main() -> Result<()> {
             continue;
         }
         let l = read_lane(&d, id, hs)?;
-        eprintln!("lane {id}: patient {} cells {} cross-sample doublets {} unassigned {}", l.patient, l.cells.len(), l.n_doublet, l.n_unassigned);
+        eprintln!(
+            "lane {id}: patient {} cells {} cross-sample doublets {} unassigned {}",
+            l.patient,
+            l.cells.len(),
+            l.n_doublet,
+            l.n_unassigned
+        );
         lanes.push(l);
     }
     let mut sm = std::fs::File::create(format!("{odir}/cite_summary.txt"))?;
     let mut wl = std::fs::File::create(format!("{odir}/cite_lanes.tsv"))?;
-    writeln!(wl, "lane\tpatient\tsample\tclass\tcells\tig_cpm\tL_vs_lane_plasma")?;
-    let get = |l: &Lane, s: &str, c: &str| l.pools.get(&(s.to_string(), c.to_string())).cloned().unwrap_or_default();
+    writeln!(
+        wl,
+        "lane\tpatient\tsample\tclass\tcells\tig_cpm\tL_vs_lane_plasma"
+    )?;
+    let get = |l: &Lane, s: &str, c: &str| {
+        l.pools
+            .get(&(s.to_string(), c.to_string()))
+            .cloned()
+            .unwrap_or_default()
+    };
     let lane_pc = |l: &Lane| -> Pool {
         let mut p = Pool::default();
         for ((s, c), x) in &l.pools {
@@ -297,8 +369,19 @@ fn main() -> Result<()> {
     for l in &lanes {
         let pc = lane_pc(l);
         for ((s, c), x) in &l.pools {
-            let lv = if pc.cells >= 10 && x.cells >= 20 { (x.q() / pc.q()).log2() } else { f64::NAN };
-            writeln!(wl, "{}\t{}\t{s}\t{c}\t{}\t{:.1}\t{lv:.3}", l.id, l.patient, x.cells, x.cpm())?;
+            let lv = if pc.cells >= 10 && x.cells >= 20 {
+                (x.q() / pc.q()).log2()
+            } else {
+                f64::NAN
+            };
+            writeln!(
+                wl,
+                "{}\t{}\t{s}\t{c}\t{}\t{:.1}\t{lv:.3}",
+                l.id,
+                l.patient,
+                x.cells,
+                x.cpm()
+            )?;
             if (c == "epithelial" || c == "tnk") && lv.is_finite() {
                 c3.entry(format!("{c} {s}")).or_default().push(lv);
             }
@@ -306,8 +389,14 @@ fn main() -> Result<()> {
     }
     writeln!(sm, "lanes {}", lanes.len())?;
     for (k, v) in &c3 {
-        writeln!(sm, "C3 L {k}\tn {}\tmedian {:.2}\trange [{:.2}, {:.2}]", v.len(), median(v.clone()),
-            v.iter().cloned().fold(f64::INFINITY, f64::min), v.iter().cloned().fold(f64::NEG_INFINITY, f64::max))?;
+        writeln!(
+            sm,
+            "C3 L {k}\tn {}\tmedian {:.2}\trange [{:.2}, {:.2}]",
+            v.len(),
+            median(v.clone()),
+            v.iter().cloned().fold(f64::INFINITY, f64::min),
+            v.iter().cloned().fold(f64::NEG_INFINITY, f64::max)
+        )?;
     }
     // C1: lanes with a PBMC sample
     let (mut own1, mut n1, mut ratios) = (0, 0, vec![]);
@@ -323,10 +412,19 @@ fn main() -> Result<()> {
         }
         let ratio = (pb.cpm().max(1e-3) / tu.cpm().max(1e-3)).log2();
         let own = cosine(&pb.sv(), &pc.sv());
-        let others: Vec<f64> = lanes.iter().filter(|o| o.patient != l.patient).map(|o| cosine(&pb.sv(), &lane_pc(o).sv())).filter(|x| x.is_finite()).collect();
+        let others: Vec<f64> = lanes
+            .iter()
+            .filter(|o| o.patient != l.patient)
+            .map(|o| cosine(&pb.sv(), &lane_pc(o).sv()))
+            .filter(|x| x.is_finite())
+            .collect();
         let rank = 1 + others.iter().filter(|&&x| x >= own).count();
         let tu_own = cosine(&tu.sv(), &pc.sv());
-        let tu_oth = lanes.iter().filter(|o| o.patient != l.patient).map(|o| cosine(&tu.sv(), &lane_pc(o).sv())).fold(f64::NAN, f64::max);
+        let tu_oth = lanes
+            .iter()
+            .filter(|o| o.patient != l.patient)
+            .map(|o| cosine(&tu.sv(), &lane_pc(o).sv()))
+            .fold(f64::NAN, f64::max);
         writeln!(sm, "C1 lane {} patient {}\tPBMC T/NK {} cells, Ig CPM {:.0}; tumour T/NK {} cells, Ig CPM {:.0}; log2 ratio {ratio:.2}\tPBMC T/NK fingerprint own {own:.3} best other {:.3} rank {rank}/{}\ttumour T/NK own {tu_own:.3} best other {tu_oth:.3}\tPBMC plasma cells {}",
             l.id, l.patient, pb.cells, pb.cpm(), tu.cells, tu.cpm(), others.iter().cloned().fold(f64::NAN, f64::max), others.len() + 1, get(l, "pbmc", "plasma").cells)?;
         n1 += 1;
@@ -344,42 +442,82 @@ fn main() -> Result<()> {
     } else {
         "INCONCLUSIVE"
     };
-    writeln!(sm, "C1 lanes {n1}\town-match {own1} ({:.0}%)\tmedian log2 ratio {mr:.2}\tVERDICT {v1}", 100.0 * frac)?;
+    writeln!(
+        sm,
+        "C1 lanes {n1}\town-match {own1} ({:.0}%)\tmedian log2 ratio {mr:.2}\tVERDICT {v1}",
+        100.0 * frac
+    )?;
     // C2: protein test for doublets, unit = lane x sample x class
     let mut c2: BTreeMap<(String, usize), Vec<f64>> = BTreeMap::new();
     let mut c4: BTreeMap<(String, usize), Vec<f64>> = BTreeMap::new();
     for l in &lanes {
-        let pcs: Vec<&Cell> = l.cells.iter().filter(|c| c.class == "plasma" && c.sample != "pbmc").collect();
+        let pcs: Vec<&Cell> = l
+            .cells
+            .iter()
+            .filter(|c| c.class == "plasma" && c.sample != "pbmc")
+            .collect();
         if pcs.len() < 10 {
             continue;
         }
-        let mean = |v: &[&Cell], t: usize| v.iter().map(|c| c.tags[t]).sum::<f64>() / v.len().max(1) as f64;
-        let samples: std::collections::BTreeSet<&String> = l.cells.iter().map(|c| &c.sample).collect();
-        let by = |cl: &str| -> Vec<&Cell> { l.cells.iter().filter(|c| c.class == cl && c.sample != "pbmc").collect() };
+        let mean = |v: &[&Cell], t: usize| {
+            v.iter().map(|c| c.tags[t]).sum::<f64>() / v.len().max(1) as f64
+        };
+        let samples: std::collections::BTreeSet<&String> =
+            l.cells.iter().map(|c| &c.sample).collect();
+        let by = |cl: &str| -> Vec<&Cell> {
+            l.cells
+                .iter()
+                .filter(|c| c.class == cl && c.sample != "pbmc")
+                .collect()
+        };
         writeln!(sm, "C2 tag share lane {}	CD138 plasma {:.4} T/NK {:.4} epithelial {:.4}	CD38 plasma {:.4} T/NK {:.4} epithelial {:.4}",
             l.id, mean(&pcs, 0), mean(&by("tnk"), 0), mean(&by("epithelial"), 0), mean(&pcs, 1), mean(&by("tnk"), 1), mean(&by("epithelial"), 1))?;
         for s in samples {
             for cl in ["tnk", "epithelial"] {
-                let v: Vec<&Cell> = l.cells.iter().filter(|c| &c.sample == s && c.class == cl).collect();
-                let hi: Vec<&Cell> = v.iter().copied().filter(|c| c.ig * 1e6 / c.umi >= 1000.0).collect();
-                let lo: Vec<&Cell> = v.iter().copied().filter(|c| c.ig * 1e6 / c.umi < 1000.0).collect();
+                let v: Vec<&Cell> = l
+                    .cells
+                    .iter()
+                    .filter(|c| &c.sample == s && c.class == cl)
+                    .collect();
+                let hi: Vec<&Cell> = v
+                    .iter()
+                    .copied()
+                    .filter(|c| c.ig * 1e6 / c.umi >= 1000.0)
+                    .collect();
+                let lo: Vec<&Cell> = v
+                    .iter()
+                    .copied()
+                    .filter(|c| c.ig * 1e6 / c.umi < 1000.0)
+                    .collect();
                 if hi.len() >= 5 && lo.len() >= 20 {
                     for t in 0..3 {
                         let (h, w, p) = (mean(&hi, t), mean(&lo, t), mean(&pcs, t));
                         if !(h.is_finite() && w.is_finite() && p.is_finite()) || p <= w {
                             continue;
                         }
-                        c2.entry((cl.to_string(), t)).or_default().push((h - w) / (p - w));
+                        c2.entry((cl.to_string(), t))
+                            .or_default()
+                            .push((h - w) / (p - w));
                     }
                 }
-                let g4h: Vec<&Cell> = v.iter().copied().filter(|c| c.ighg4 * 1e6 / c.umi >= 1000.0).collect();
-                let g4l: Vec<&Cell> = v.iter().copied().filter(|c| c.ighg4 * 1e6 / c.umi < 1000.0).collect();
+                let g4h: Vec<&Cell> = v
+                    .iter()
+                    .copied()
+                    .filter(|c| c.ighg4 * 1e6 / c.umi >= 1000.0)
+                    .collect();
+                let g4l: Vec<&Cell> = v
+                    .iter()
+                    .copied()
+                    .filter(|c| c.ighg4 * 1e6 / c.umi < 1000.0)
+                    .collect();
                 if g4h.len() >= 5 && g4l.len() >= 20 {
                     for t in 3..5 {
                         if !mean(&g4h, t).is_finite() {
                             continue;
                         }
-                        c4.entry((cl.to_string(), t)).or_default().push(((mean(&g4h, t) + 1e-6) / (mean(&g4l, t) + 1e-6)).log2());
+                        c4.entry((cl.to_string(), t))
+                            .or_default()
+                            .push(((mean(&g4h, t) + 1e-6) / (mean(&g4l, t) + 1e-6)).log2());
                     }
                 }
             }
@@ -388,12 +526,21 @@ fn main() -> Result<()> {
     let mut amb = true;
     for ((cl, t), v) in &c2 {
         let m = median(v.clone());
-        writeln!(sm, "C2 {cl} {}\tunits {}\tmedian f {m:.3}", TAGS[*t], v.len())?;
+        writeln!(
+            sm,
+            "C2 {cl} {}\tunits {}\tmedian f {m:.3}",
+            TAGS[*t],
+            v.len()
+        )?;
         if *t == 0 && m.abs() > 0.05 {
             amb = false;
         }
     }
-    let m138: Vec<f64> = c2.iter().filter(|((_, t), _)| *t == 0).map(|(_, v)| median(v.clone())).collect();
+    let m138: Vec<f64> = c2
+        .iter()
+        .filter(|((_, t), _)| *t == 0)
+        .map(|(_, v)| median(v.clone()))
+        .collect();
     let v2 = if m138.iter().any(|&m| m >= 0.3) {
         "DOUBLET"
     } else if amb && m138.len() == 2 {
@@ -403,8 +550,17 @@ fn main() -> Result<()> {
     };
     writeln!(sm, "C2 VERDICT {v2}")?;
     for ((cl, t), v) in &c4 {
-        writeln!(sm, "C4 exploratory {cl} IGHG4-high vs low, log2 {} tag share\tunits {}\tmedian {:.2}", TAGS[*t], v.len(), median(v.clone()))?;
+        writeln!(
+            sm,
+            "C4 exploratory {cl} IGHG4-high vs low, log2 {} tag share\tunits {}\tmedian {:.2}",
+            TAGS[*t],
+            v.len(),
+            median(v.clone())
+        )?;
     }
-    eprint!("{}", std::fs::read_to_string(format!("{odir}/cite_summary.txt"))?);
+    eprint!(
+        "{}",
+        std::fs::read_to_string(format!("{odir}/cite_summary.txt"))?
+    );
     Ok(())
 }

@@ -24,7 +24,11 @@ fn median(mut v: Vec<f64>) -> f64 {
     }
     v.sort_by(|a, b| a.partial_cmp(b).unwrap());
     let n = v.len();
-    if n % 2 == 1 { v[n / 2] } else { 0.5 * (v[n / 2 - 1] + v[n / 2]) }
+    if n % 2 == 1 {
+        v[n / 2]
+    } else {
+        0.5 * (v[n / 2 - 1] + v[n / 2])
+    }
 }
 fn cosine(a: &[f64], b: &[f64]) -> f64 {
     let (mut ab, mut aa, mut bb) = (0.0, 0.0, 0.0);
@@ -33,7 +37,11 @@ fn cosine(a: &[f64], b: &[f64]) -> f64 {
         aa += x * x;
         bb += y * y;
     }
-    if aa == 0.0 || bb == 0.0 { f64::NAN } else { ab / (aa * bb).sqrt() }
+    if aa == 0.0 || bb == 0.0 {
+        f64::NAN
+    } else {
+        ab / (aa * bb).sqrt()
+    }
 }
 /// OLS slope with group fixed effects (as in igamb); returns (b, se)
 fn fe_slope(pts: &[(String, f64, f64)]) -> (f64, f64) {
@@ -56,11 +64,22 @@ fn fe_slope(pts: &[(String, f64, f64)]) -> (f64, f64) {
     let b = sxy / sxx;
     let rss: f64 = dm.iter().map(|(x, y)| (y - b * x).powi(2)).sum();
     let df = pts.len() as f64 - g.len() as f64 - 1.0;
-    (b, if df > 0.0 { (rss / df / sxx).sqrt() } else { f64::NAN })
+    (
+        b,
+        if df > 0.0 {
+            (rss / df / sxx).sqrt()
+        } else {
+            f64::NAN
+        },
+    )
 }
 /// two-sided Mann-Whitney test, normal approximation with tie correction; returns (U / (n1 n2), P)
 fn mann_whitney(a: &[f64], b: &[f64]) -> (f64, f64) {
-    let mut v: Vec<(f64, usize)> = a.iter().map(|&x| (x, 0)).chain(b.iter().map(|&x| (x, 1))).collect();
+    let mut v: Vec<(f64, usize)> = a
+        .iter()
+        .map(|&x| (x, 0))
+        .chain(b.iter().map(|&x| (x, 1)))
+        .collect();
     v.sort_by(|x, y| x.0.partial_cmp(&y.0).unwrap());
     let n = v.len();
     let mut r = vec![0.0; n];
@@ -90,17 +109,31 @@ fn erfc(x: f64) -> f64 {
     // Numerical Recipes erfcc, relative error < 1.2e-7
     let z = x.abs();
     let t = 1.0 / (1.0 + 0.5 * z);
-    let r = t * (-z * z - 1.26551223
-        + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807
-        + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))))
-        .exp();
-    if x >= 0.0 { r } else { 2.0 - r }
+    let r = t
+        * (-z * z - 1.26551223
+            + t * (1.00002368
+                + t * (0.37409196
+                    + t * (0.09678418
+                        + t * (-0.18628806
+                            + t * (0.27886807
+                                + t * (-1.13520398
+                                    + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))))
+            .exp();
+    if x >= 0.0 {
+        r
+    } else {
+        2.0 - r
+    }
 }
 
 fn family(g: &str) -> usize {
     let b = g.as_bytes();
     if b.len() > 4 && b[3] == b'V' {
-        if b[2] == b'H' { 2 } else { 3 }
+        if b[2] == b'H' {
+            2
+        } else {
+            3
+        }
     } else if g.starts_with("IGH") {
         0
     } else {
@@ -120,11 +153,17 @@ fn main() -> Result<()> {
     ids.sort();
     let mut samples: Vec<Sample> = Vec::new();
     for id in &ids {
-        let Ok(gtxt) = std::fs::read_to_string(format!("{xdir}/{id}.groups.tsv")) else { continue };
+        let Ok(gtxt) = std::fs::read_to_string(format!("{xdir}/{id}.groups.tsv")) else {
+            continue;
+        };
         let mut gm: HashMap<u32, (String, Class, String, String, bool, Agg)> = HashMap::new();
         for l in gtxt.lines().skip(1) {
             let x: Vec<&str> = l.split('\t').collect();
-            let agg = Agg { cells: x[7].parse()?, umi: x[8].parse()?, genes: HashMap::new() };
+            let agg = Agg {
+                cells: x[7].parse()?,
+                umi: x[8].parse()?,
+                genes: HashMap::new(),
+            };
             gm.insert(
                 x[0].parse()?,
                 (
@@ -137,16 +176,30 @@ fn main() -> Result<()> {
                 ),
             );
         }
-        for l in std::fs::read_to_string(format!("{xdir}/{id}.pb.tsv"))?.lines().skip(1) {
+        for l in std::fs::read_to_string(format!("{xdir}/{id}.pb.tsv"))?
+            .lines()
+            .skip(1)
+        {
             let x: Vec<&str> = l.split('\t').collect();
             if let Some(m) = gm.get_mut(&x[0].parse()?) {
                 m.5.genes.insert(x[1].into(), x[2].parse()?);
             }
         }
-        let mut by: BTreeMap<String, (Sample, HashMap<(String, String), u64>, [u64; 2])> = BTreeMap::new();
+        let mut by: BTreeMap<String, (Sample, HashMap<(String, String), u64>, [u64; 2])> =
+            BTreeMap::new();
         for (_, (donor, cl, tis, dis, nuc, agg)) in gm {
             let e = by.entry(donor).or_insert_with(|| {
-                (Sample { ds: id.clone(), tissue: String::new(), nucleus: false, cls: BTreeMap::new(), tot: 0 }, HashMap::new(), [0, 0])
+                (
+                    Sample {
+                        ds: id.clone(),
+                        tissue: String::new(),
+                        nucleus: false,
+                        cls: BTreeMap::new(),
+                        tot: 0,
+                    },
+                    HashMap::new(),
+                    [0, 0],
+                )
             });
             *e.1.entry((tis, dis)).or_default() += agg.cells;
             e.2[nuc as usize] += agg.cells;
@@ -168,7 +221,9 @@ fn main() -> Result<()> {
             for a in s.cls.values() {
                 for g in a.genes.keys() {
                     let b = g.as_bytes();
-                    if IGC.contains(&g.as_str()) || (b.len() > 4 && &b[..2] == b"IG" && b[3] == b'V') {
+                    if IGC.contains(&g.as_str())
+                        || (b.len() > 4 && &b[..2] == b"IG" && b[3] == b'V')
+                    {
                         set.insert(g.clone());
                     }
                 }
@@ -178,13 +233,20 @@ fn main() -> Result<()> {
     };
     keys.sort();
     let is_c: Vec<bool> = keys.iter().map(|k| IGC.contains(&k.as_str())).collect();
-    let vec_of = |a: &Agg| -> Vec<f64> { keys.iter().map(|g| a.genes.get(g).copied().unwrap_or(0) as f64).collect() };
+    let vec_of = |a: &Agg| -> Vec<f64> {
+        keys.iter()
+            .map(|g| a.genes.get(g).copied().unwrap_or(0) as f64)
+            .collect()
+    };
     let mut sm = std::fs::File::create(format!("{odir}/amendment5_atlas.txt"))?;
 
     // ---------- P1 positive control ----------
     let eval: Vec<usize> = (0..samples.len())
         .filter(|&i| {
-            let (p, e) = (get(&samples[i], Class::Plasma), get(&samples[i], Class::Epi));
+            let (p, e) = (
+                get(&samples[i], Class::Plasma),
+                get(&samples[i], Class::Epi),
+            );
             p.cells >= 20 && e.cells >= 50 && e.sum(IGC) >= 20
         })
         .collect();
@@ -207,7 +269,9 @@ fn main() -> Result<()> {
     let mut per_ds: BTreeMap<String, Vec<f64>> = BTreeMap::new();
     for s in &samples {
         let v = vec_of(&get(s, Class::Plasma));
-        let d = per_ds.entry(s.ds.clone()).or_insert_with(|| vec![0.0; keys.len()]);
+        let d = per_ds
+            .entry(s.ds.clone())
+            .or_insert_with(|| vec![0.0; keys.len()]);
         for k in 0..keys.len() {
             atlas[k] += v[k];
             d[k] += v[k];
@@ -216,7 +280,10 @@ fn main() -> Result<()> {
     let mut mono = vec![0.0; keys.len()];
     for f in 0..4 {
         let members: Vec<usize> = (0..keys.len()).filter(|&k| family(&keys[k]) == f).collect();
-        if let Some(&top) = members.iter().max_by(|&&x, &&y| atlas[x].partial_cmp(&atlas[y]).unwrap()) {
+        if let Some(&top) = members
+            .iter()
+            .max_by(|&&x, &&y| atlas[x].partial_cmp(&atlas[y]).unwrap())
+        {
             mono[top] = members.iter().map(|&k| atlas[k]).sum();
         }
     }
@@ -227,8 +294,16 @@ fn main() -> Result<()> {
         let i = dsl.iter().position(|x| x == ds).unwrap();
         &per_ds[&dsl[(i + 1) % dsl.len()]]
     };
-    let mono_top: Vec<&str> = (0..keys.len()).filter(|&k| mono[k] > 0.0).map(|k| keys[k].as_str()).collect();
-    writeln!(sm, "P1 positive control: evaluable samples {}, median epithelial Ig CPM {:.1}", eval.len(), base_cpm)?;
+    let mono_top: Vec<&str> = (0..keys.len())
+        .filter(|&k| mono[k] > 0.0)
+        .map(|k| keys[k].as_str())
+        .collect();
+    writeln!(
+        sm,
+        "P1 positive control: evaluable samples {}, median epithelial Ig CPM {:.1}",
+        eval.len(),
+        base_cpm
+    )?;
     writeln!(sm, "P1 monoclonal profile genes {:?}", mono_top)?;
     let mut wp = std::fs::File::create(format!("{odir}/p1_samples.tsv"))?;
     writeln!(wp, "profile\tm\tdataset\tL\trank_own\tn_compared")?;
@@ -251,7 +326,9 @@ fn main() -> Result<()> {
                 let (pc, ep) = (get(s, Class::Plasma), get(s, Class::Epi));
                 let v = spiked(s, &ep);
                 let ig: f64 = (0..keys.len()).filter(|&k| is_c[k]).map(|k| v[k]).sum();
-                let l = (q(ig, ep.sum(PLASMA) as f64) / q(pc.sum(IGC) as f64, pc.sum(PLASMA) as f64)).log2();
+                let l = (q(ig, ep.sum(PLASMA) as f64)
+                    / q(pc.sum(IGC) as f64, pc.sum(PLASMA) as f64))
+                .log2();
                 ls.push(l);
                 let sq: Vec<f64> = v.iter().map(|x| x.sqrt()).collect();
                 let own = cosine(&sq, &pc.igvec(&keys));
@@ -262,7 +339,12 @@ fn main() -> Result<()> {
                     .filter(|x| x.is_finite())
                     .collect();
                 let rank = 1 + others.iter().filter(|&&x| x >= own).count();
-                writeln!(wp, "{pname}\t{m}\t{}\t{l:.3}\t{rank}\t{}", s.ds, others.len() + 1)?;
+                writeln!(
+                    wp,
+                    "{pname}\t{m}\t{}\t{l:.3}\t{rank}\t{}",
+                    s.ds,
+                    others.len() + 1
+                )?;
                 if !others.is_empty() {
                     ncmp += 1;
                     chance += 1.0 / (others.len() + 1) as f64;
@@ -302,7 +384,11 @@ fn main() -> Result<()> {
             }
         }
     }
-    writeln!(sm, "P1 VERDICT {}", if p1_ok { "POWERED" } else { "NOT POWERED" })?;
+    writeln!(
+        sm,
+        "P1 VERDICT {}",
+        if p1_ok { "POWERED" } else { "NOT POWERED" }
+    )?;
 
     // ---------- N1 suspension type ----------
     let mut wn = std::fs::File::create(format!("{odir}/n1_sample_class.tsv"))?;
@@ -321,8 +407,17 @@ fn main() -> Result<()> {
             }
             let cpm = (x.sum(IGC) as f64 + 0.5) * 1e6 / x.umi as f64;
             let dv = (cpm / cpm_pc).log2();
-            writeln!(wn, "{}\t{}\t{}\t{c:?}\t{}\t{dv:.3}", s.ds, s.tissue, if s.nucleus { "nucleus" } else { "cell" }, x.cells)?;
-            d.entry(c).or_default().push((s.tissue.clone(), s.nucleus, dv));
+            writeln!(
+                wn,
+                "{}\t{}\t{}\t{c:?}\t{}\t{dv:.3}",
+                s.ds,
+                s.tissue,
+                if s.nucleus { "nucleus" } else { "cell" },
+                x.cells
+            )?;
+            d.entry(c)
+                .or_default()
+                .push((s.tissue.clone(), s.nucleus, dv));
         }
     }
     let mut pos = 0;
@@ -331,7 +426,12 @@ fn main() -> Result<()> {
         let nu: Vec<f64> = v.iter().filter(|x| x.1).map(|x| x.2).collect();
         let ce: Vec<f64> = v.iter().filter(|x| !x.1).map(|x| x.2).collect();
         if nu.len() < 3 || ce.len() < 3 {
-            writeln!(sm, "N1 {c:?}\tnucleus {} cell {}\tnot testable", nu.len(), ce.len())?;
+            writeln!(
+                sm,
+                "N1 {c:?}\tnucleus {} cell {}\tnot testable",
+                nu.len(),
+                ce.len()
+            )?;
             continue;
         }
         let con = median(nu.clone()) - median(ce.clone());
@@ -343,7 +443,11 @@ fn main() -> Result<()> {
         let mut tis: BTreeMap<&str, (Vec<f64>, Vec<f64>)> = BTreeMap::new();
         for (t, n, x) in v {
             let e = tis.entry(t.as_str()).or_default();
-            if *n { e.0.push(*x) } else { e.1.push(*x) }
+            if *n {
+                e.0.push(*x)
+            } else {
+                e.1.push(*x)
+            }
         }
         let both: Vec<(&str, f64, usize, usize)> = tis
             .iter()
@@ -353,12 +457,21 @@ fn main() -> Result<()> {
         let (rn, rc): (Vec<f64>, Vec<f64>) = {
             let ts: Vec<&str> = both.iter().map(|x| x.0).collect();
             (
-                v.iter().filter(|x| x.1 && ts.contains(&x.0.as_str())).map(|x| x.2).collect(),
-                v.iter().filter(|x| !x.1 && ts.contains(&x.0.as_str())).map(|x| x.2).collect(),
+                v.iter()
+                    .filter(|x| x.1 && ts.contains(&x.0.as_str()))
+                    .map(|x| x.2)
+                    .collect(),
+                v.iter()
+                    .filter(|x| !x.1 && ts.contains(&x.0.as_str()))
+                    .map(|x| x.2)
+                    .collect(),
             )
         };
         let (rcon, rp) = if rn.len() >= 3 && rc.len() >= 3 {
-            (median(rn.clone()) - median(rc.clone()), mann_whitney(&rn, &rc).1)
+            (
+                median(rn.clone()) - median(rc.clone()),
+                mann_whitney(&rn, &rc).1,
+            )
         } else {
             (f64::NAN, f64::NAN)
         };
@@ -383,7 +496,13 @@ fn main() -> Result<()> {
     } else {
         "INCONCLUSIVE"
     };
-    writeln!(sm, "N1 classes with positive contrast {pos}\nN1 VERDICT {n1}")?;
-    eprint!("{}", std::fs::read_to_string(format!("{odir}/amendment5_atlas.txt"))?);
+    writeln!(
+        sm,
+        "N1 classes with positive contrast {pos}\nN1 VERDICT {n1}"
+    )?;
+    eprint!(
+        "{}",
+        std::fs::read_to_string(format!("{odir}/amendment5_atlas.txt"))?
+    );
     Ok(())
 }

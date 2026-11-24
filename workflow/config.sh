@@ -3,7 +3,7 @@
 REPO=${REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
 ROOT=${ROOT:-$REPO/run}            # downloads (deleted after use), extracted tables, results
 TOOLS=${TOOLS:-$REPO/tools}        # micromamba binary and environments (HDF5 1.14, sra-tools)
-export RAYON_NUM_THREADS=${RAYON_NUM_THREADS:-30}
+export RAYON_NUM_THREADS=${RAYON_NUM_THREADS:-16}
 NICE=${NICE:-19}
 MAMBA=$TOOLS/bin/micromamba
 H5ENV=$TOOLS/mamba/envs/h5

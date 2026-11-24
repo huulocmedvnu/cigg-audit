@@ -21,7 +21,7 @@ struct Table {
     esize: usize,
     celems: usize,
     len: usize,
-    pipeline: Vec<bool>, // write order: true shuffle, false deflate
+    pipeline: Vec<bool>,       // write order: true shuffle, false deflate
     loc: Vec<(u64, u64, u32)>, // per chunk: address, stored size, filter mask
 }
 
@@ -34,6 +34,8 @@ unsafe extern "C" fn cb(
     data: *mut std::os::raw::c_void,
 ) -> std::os::raw::c_int {
     let v = &mut *(data as *mut Vec<(u64, u64, u64, u32)>);
+    // HDF5 integer typedefs differ between platforms; the casts are no-ops only on some targets
+    #[allow(clippy::unnecessary_cast)]
     v.push((*off as u64, addr as u64, size as u64, mask as u32));
     0
 }
@@ -52,7 +54,11 @@ impl Table {
             t => bail!("unsupported dtype {t:?}"),
         };
         let esize = ds.dtype()?.size();
-        let celems = *ds.chunk().ok_or_else(|| anyhow!("not chunked"))?.first().unwrap();
+        let celems = *ds
+            .chunk()
+            .ok_or_else(|| anyhow!("not chunked"))?
+            .first()
+            .unwrap();
         let mut pipeline = Vec::new();
         for f in ds.filters() {
             match f {
@@ -64,13 +70,25 @@ impl Table {
         let len = ds.size();
         let nch = len.div_ceil(celems);
         let loc = Self::locate_all(ds, nch, celems)?;
-        Ok(Table { elem, esize, celems, len, pipeline, loc })
+        Ok(Table {
+            elem,
+            esize,
+            celems,
+            len,
+            pipeline,
+            loc,
+        })
     }
     #[cfg(feature = "h5_114")]
     fn locate_all(ds: &hdf5::Dataset, nch: usize, celems: usize) -> Result<Vec<(u64, u64, u32)>> {
         let mut v: Vec<(u64, u64, u64, u32)> = Vec::with_capacity(nch);
         let r = hdf5::sync::sync(|| unsafe {
-            hdf5_sys::h5d::H5Dchunk_iter(ds.id(), hdf5_sys::h5p::H5P_DEFAULT, Some(cb), &mut v as *mut _ as *mut _)
+            hdf5_sys::h5d::H5Dchunk_iter(
+                ds.id(),
+                hdf5_sys::h5p::H5P_DEFAULT,
+                Some(cb),
+                &mut v as *mut _ as *mut _,
+            )
         });
         if r < 0 {
             bail!("H5Dchunk_iter failed");
@@ -120,7 +138,13 @@ impl Table {
         }
         Ok(buf)
     }
-    fn read<T: Send>(&self, f: &std::fs::File, lo: usize, hi: usize, conv: impl Fn(&[u8], Elem) -> T + Sync) -> Result<Vec<T>> {
+    fn read<T: Send>(
+        &self,
+        f: &std::fs::File,
+        lo: usize,
+        hi: usize,
+        conv: impl Fn(&[u8], Elem) -> T + Sync,
+    ) -> Result<Vec<T>> {
         let hi = hi.min(self.len);
         if lo >= hi {
             return Ok(Vec::new());
@@ -132,7 +156,9 @@ impl Table {
                 let b = self.chunk(f, k)?;
                 let base = k * self.celems;
                 let (a, z) = (lo.max(base) - base, hi.min(base + self.celems) - base);
-                Ok((a..z).map(|i| conv(&b[i * self.esize..(i + 1) * self.esize], self.elem)).collect())
+                Ok((a..z)
+                    .map(|i| conv(&b[i * self.esize..(i + 1) * self.esize], self.elem))
+                    .collect())
             })
             .collect();
         let mut out = Vec::with_capacity(hi - lo);
@@ -171,7 +197,10 @@ pub fn prefetch_csr(
     ranges: Vec<(usize, usize)>,
 ) -> std::sync::mpsc::Receiver<Result<Chunk>> {
     let fast = (|| -> Result<(Table, Table)> {
-        if std::env::var("LOY_SERIAL_READ").map(|v| !v.is_empty()).unwrap_or(false) {
+        if std::env::var("LOY_SERIAL_READ")
+            .map(|v| !v.is_empty())
+            .unwrap_or(false)
+        {
             bail!("serial requested");
         }
         let f = hdf5::File::open(path)?;
@@ -181,11 +210,15 @@ pub fn prefetch_csr(
         let raw = std::fs::File::open(path)?;
         let n = td.len.min(200_000);
         let sv: Vec<f32> = d.read_slice_1d::<f32, _>(0..n)?.to_vec();
-        let si: Vec<u32> = i.read_slice_1d::<i64, _>(0..n)?.iter().map(|&x| x as u32).collect();
+        let si: Vec<u32> = i
+            .read_slice_1d::<i64, _>(0..n)?
+            .iter()
+            .map(|&x| x as u32)
+            .collect();
         if td.read(&raw, 0, n, to_f32)? != sv || ti.read(&raw, 0, n, to_u32)? != si {
             bail!("chunk table does not match HDF5 reads");
         }
-                Ok((td, ti))
+        Ok((td, ti))
     })();
     let fast = match fast {
         Ok(x) => Some(x),
@@ -205,9 +238,15 @@ pub fn prefetch_csr(
             for (r0, r1) in ranges {
                 let (lo, hi) = (indptr[r0] as usize, indptr[r1] as usize);
                 let (i, v) = match &fast {
-                    Some((td, ti)) => (ti.read(&raw, lo, hi, to_u32)?, td.read(&raw, lo, hi, to_f32)?),
+                    Some((td, ti)) => (
+                        ti.read(&raw, lo, hi, to_u32)?,
+                        td.read(&raw, lo, hi, to_f32)?,
+                    ),
                     None => (
-                        ix.read_slice_1d::<i64, _>(lo..hi)?.iter().map(|&x| x as u32).collect(),
+                        ix.read_slice_1d::<i64, _>(lo..hi)?
+                            .iter()
+                            .map(|&x| x as u32)
+                            .collect(),
                         d.read_slice_1d::<f32, _>(lo..hi)?.to_vec(),
                     ),
                 };

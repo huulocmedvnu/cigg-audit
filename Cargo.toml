@@ -10,6 +10,12 @@ libdeflater = "1"
 flate2 = "1"
 calamine = "0.30"
 hdf5-sys = { package = "hdf5-metno-sys", version = "0.10" }
+[lints.clippy]
+# style lints kept off: index loops mirror the published formulas, and tuple-heavy types are local to one binary
+needless_range_loop = "allow"
+type_complexity = "allow"
+# `!(x <= t)` is intentional: a NaN statistic must fail the criterion
+neg_cmp_op_on_partial_ord = "allow"
 [features]
 h5_114 = []
 [profile.release]

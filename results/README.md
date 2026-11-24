@@ -15,6 +15,17 @@ Summaries produced by the workflow for the study (inputs: Census 2025-11-08 data
 | `amendment7_cell_lines.txt`, `amendment7_cell_lines.tsv` | `workflow/07_celllines.sh` (cellfit) | Amendment 7 |
 | `amendment8_rna_protein_reference.txt` | `workflow/07_celllines.sh` (cellref) | Amendment 8 |
 | `amendment9_chromatin_summary.txt`, `amendment9_chromatin_lines.tsv`, `amendment9_chromatin_experiments.tsv` | `workflow/08_chromatin.sh` (chromfit) | Amendment 9 |
-| `amendment5_sclc_exploratory.txt` | `workflow/05_checks.sh` (sclcfit, varied plasma definition) | Amendment 5 E (exploratory) |
+| `amendment5_sclc_plasma_definition.txt` | `workflow/05_checks.sh` (sclcfit, varied plasma definition and marker set) | Amendment 5 E (exploratory) |
+| `amendment5_sclc_derl3.tsv` | `workflow/04_sclc.sh` (sclcfit) | Amendment 5 E (exploratory, DERL3 in tumour cells) |
+| `amendment7_rna_lines.tsv` | `workflow/07_celllines.sh` (cellfit) | Amendment 7 R1, all lines with RNA-seq |
+| `amendment10_xenograft.txt`, `amendment10_xenograft_samples.tsv` | `workflow/09_xeno_atac.sh` (pdxfit) | Amendment 10 X |
+| `amendment10_atac.txt`, `amendment10_atac_groups.tsv` | `workflow/09_xeno_atac.sh` (atacfit) | Amendment 10 A |
+| `amendment11_pdx_genes.txt` | `workflow/11_review_checks.sh` (pdxgenes) | Amendment 11 E2 |
+| `amendment11_line_ig_genes.txt` | `workflow/11_review_checks.sh` (lineig) | Amendment 11 E3 |
+| `amendment11_cite_soup.txt`, `amendment11_cite_soup_lanes.tsv` | `workflow/11_review_checks.sh` (citesoup) | Amendment 11 E4 |
+| `amendment11_luca_umi.txt` | `workflow/11_review_checks.sh` (lucaumi) | Amendment 11 E5 |
+| `amendment11_marker_loo.txt` | `workflow/11_review_checks.sh` (igamb, one marker left out) | Amendment 11 E6 |
+
+`workflow/verify.sh` compares a new run with these files.
 
 Per-sample tables are written next to each summary under `$ROOT/results` when the workflow is run.
