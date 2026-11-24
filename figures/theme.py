@@ -4,7 +4,10 @@ Plotly lays out in CSS pixels (96 per inch) and its PDF export maps 1 px to 0.75
 come out at exactly that physical size in the PDF and SVG files."""
 import math
 import plotly.graph_objects as go
+import plotly.io as pio
 from plotly.subplots import make_subplots
+
+pio.kaleido.scope.mathjax = None  # otherwise kaleido can bake a MathJax loading box into PDF output
 
 PX_PER_MM = 96 / 25.4
 FULL_MM = 180  # double-column width

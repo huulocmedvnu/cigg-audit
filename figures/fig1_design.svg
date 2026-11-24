@@ -13,14 +13,14 @@
   <!-- ambient source -->
   <rect x="18" y="24" width="316" height="178" rx="6" fill="#F7F8FB" stroke="#C9CED8" stroke-width="0.75"/>
   <text x="28" y="40" font-size="9.33" font-weight="bold">Ambient plasma-cell RNA</text>
-  <text x="28" y="52" font-size="8.67" fill="#666666">cell-free RNA of the same suspension</text>
+  <text x="28" y="52" font-size="8.67" fill="#222222">cell-free RNA of the same suspension</text>
   <!-- lysed plasma cell: broken membrane -->
   <ellipse cx="78" cy="112" rx="36" ry="29" fill="#EFE7F5" stroke="#7B4F9E" stroke-width="1" stroke-dasharray="7 3.5"/>
   <circle cx="70" cy="110" r="11" fill="#7B4F9E" fill-opacity="0.55"/>
   <path d="M62 128 q8 -4 16 0 M84 92 q6 -3 12 0" stroke="#7B4F9E" stroke-width="0.75" fill="none" opacity="0.6"/>
   <text x="78" y="157" font-size="8.67" text-anchor="middle">lysed plasma cell</text>
-  <text x="78" y="169" font-size="8.67" text-anchor="middle" fill="#666666">Ig with <tspan font-style="italic">JCHAIN</tspan>, <tspan font-style="italic">MZB1</tspan>,</text>
-  <text x="78" y="180" font-size="8.67" text-anchor="middle" fill="#666666"><tspan font-style="italic">DERL3</tspan>, <tspan font-style="italic">TNFRSF17</tspan></text>
+  <text x="78" y="169" font-size="8.67" text-anchor="middle" fill="#222222">Ig with <tspan font-style="italic">JCHAIN</tspan>, <tspan font-style="italic">MZB1</tspan>,</text>
+  <text x="78" y="180" font-size="8.67" text-anchor="middle" fill="#222222"><tspan font-style="italic">DERL3</tspan>, <tspan font-style="italic">TNFRSF17</tspan></text>
   <!-- released transcripts -->
   <use href="#wv" x="122" y="88" stroke="#7B4F9E"/>
   <use href="#wv" x="150" y="104" stroke="#7B4F9E"/>
@@ -42,7 +42,7 @@
   <!-- intrinsic source -->
   <rect x="346" y="24" width="316" height="178" rx="6" fill="#FCF8F5" stroke="#E2CFC2" stroke-width="0.75"/>
   <text x="356" y="40" font-size="9.33" font-weight="bold">Intrinsic Ig</text>
-  <text x="356" y="52" font-size="8.67" fill="#666666">made by the epithelial cell</text>
+  <text x="356" y="52" font-size="8.67" fill="#222222">made by the epithelial cell</text>
   <ellipse cx="414" cy="114" rx="44" ry="36" fill="#E3E8F2" stroke="#3C5488" stroke-width="1"/>
   <circle cx="404" cy="112" r="19" fill="white" stroke="#3C5488" stroke-width="0.75"/>
   <!-- chromatin: nucleosomes with an open Ig J-C element -->
@@ -57,7 +57,7 @@
   <text x="414" y="169" font-size="8.67" text-anchor="middle">open Ig locus,</text>
   <text x="414" y="180" font-size="8.67" text-anchor="middle">own repertoire</text>
   <text x="478" y="72" font-size="8.67" font-weight="bold">Predicted signature</text>
-  <g font-size="8.67" fill="#444444">
+  <g font-size="8.67" fill="#222222">
     <text x="478" y="88">Ig without plasma-marker RNA</text>
     <text x="478" y="102">repertoire unrelated to the sample</text>
     <text x="478" y="116">no dependence on plasma-cell load</text>
@@ -129,7 +129,7 @@
     <text x="24" y="373">Plasma-cell doublets</text>
     <text x="164" y="373">CITE-seq antibody tags</text>
     <text x="344" y="373">no CD38 on Ig-high cells</text>
-    <text x="506" y="373" fill="#666666">(doublets: CD38 on Ig-high cells)</text>
+    <text x="506" y="373" fill="#222222">(doublets: CD38 on Ig-high cells)</text>
 
     <text x="24" y="390">Cultured carcinoma lines</text>
     <text x="164" y="390">RNA-seq, two proteomic sets</text>
@@ -148,6 +148,6 @@
 
     <text x="24" y="441">Sensitivity (positive control)</text>
     <text x="164" y="441">Ig added to epithelial cells in silico</text>
-    <text x="344" y="441" font-style="italic" fill="#666666">calibrates the first three tests</text>
+    <text x="344" y="441" font-style="italic" fill="#222222">calibrates the first three tests</text>
   </g>
 </svg>
