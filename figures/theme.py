@@ -30,23 +30,23 @@ INK = "#222222"
 REF = "#666666"
 LINE = pt(0.75)
 
-# semantic colours, one per cell class or source, shared by every figure (colour-blind safe, NPG and Okabe-Ito based)
+# semantic colours from the Plotly palette, one per cell class or source, shared by every figure
 COL = {
-    "plasma": "#7B4F9E",
-    "epi": "#3C5488",
-    "tnk": "#D55E00",
-    "fib": "#00A087",
-    "endo": "#E69F00",
-    "mye": "#4DBBD5",
-    "B": "#A27FC0",
-    "human": "#3C5488",
-    "mouse": "#E69F00",
+    "plasma": "#AB63FA",
+    "epi": "#636EFA",
+    "tnk": "#EF553B",
+    "fib": "#00CC96",
+    "endo": "#FFA15A",
+    "mye": "#19D3F3",
+    "B": "#FF97FF",
+    "human": "#636EFA",
+    "mouse": "#FFA15A",
     "grey": "#999999",
     "light": "#D9D9D9",
     "band": "#ECEFF4",
 }
 CLASS_COL = {"Epi": COL["epi"], "Tnk": COL["tnk"], "Fib": COL["fib"], "Endo": COL["endo"], "Mye": COL["mye"]}
-SERIES = ["#3C5488", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9"]  # unordered groups (patients, profiles)
+SERIES = ["#636EFA", "#EF553B", "#00CC96", "#AB63FA", "#FFA15A", "#19D3F3"]  # unordered groups (patients, profiles)
 
 
 def rgba(hex_, a):

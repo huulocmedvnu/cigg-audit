@@ -15,27 +15,27 @@
   <text x="28" y="40" font-size="9.33" font-weight="bold">Ambient plasma-cell RNA</text>
   <text x="28" y="52" font-size="8.67" fill="#222222">cell-free RNA of the same suspension</text>
   <!-- lysed plasma cell: broken membrane -->
-  <ellipse cx="78" cy="112" rx="36" ry="29" fill="#EFE7F5" stroke="#7B4F9E" stroke-width="1" stroke-dasharray="7 3.5"/>
-  <circle cx="70" cy="110" r="11" fill="#7B4F9E" fill-opacity="0.55"/>
-  <path d="M62 128 q8 -4 16 0 M84 92 q6 -3 12 0" stroke="#7B4F9E" stroke-width="0.75" fill="none" opacity="0.6"/>
+  <ellipse cx="78" cy="112" rx="36" ry="29" fill="#F1E6FE" stroke="#AB63FA" stroke-width="1" stroke-dasharray="7 3.5"/>
+  <circle cx="70" cy="110" r="11" fill="#AB63FA" fill-opacity="0.55"/>
+  <path d="M62 128 q8 -4 16 0 M84 92 q6 -3 12 0" stroke="#AB63FA" stroke-width="0.75" fill="none" opacity="0.6"/>
   <text x="78" y="157" font-size="8.67" text-anchor="middle">lysed plasma cell</text>
   <text x="78" y="169" font-size="8.67" text-anchor="middle" fill="#222222">Ig with <tspan font-style="italic">JCHAIN</tspan>, <tspan font-style="italic">MZB1</tspan>,</text>
   <text x="78" y="180" font-size="8.67" text-anchor="middle" fill="#222222"><tspan font-style="italic">DERL3</tspan>, <tspan font-style="italic">TNFRSF17</tspan></text>
   <!-- released transcripts -->
-  <use href="#wv" x="122" y="88" stroke="#7B4F9E"/>
-  <use href="#wv" x="150" y="104" stroke="#7B4F9E"/>
-  <use href="#wv" x="126" y="122" stroke="#E69F00"/>
-  <use href="#wv" x="160" y="138" stroke="#7B4F9E"/>
-  <use href="#wv" x="170" y="80" stroke="#E69F00"/>
-  <use href="#wv" x="132" y="148" stroke="#7B4F9E"/>
+  <use href="#wv" x="122" y="88" stroke="#AB63FA"/>
+  <use href="#wv" x="150" y="104" stroke="#AB63FA"/>
+  <use href="#wv" x="126" y="122" stroke="#FFA15A"/>
+  <use href="#wv" x="160" y="138" stroke="#AB63FA"/>
+  <use href="#wv" x="170" y="80" stroke="#FFA15A"/>
+  <use href="#wv" x="132" y="148" stroke="#AB63FA"/>
   <path d="M200 113 L222 113" stroke="#222222" stroke-width="1" marker-end="url(#ar)"/>
   <!-- droplet with epithelial cell -->
   <circle cx="274" cy="112" r="44" fill="white" stroke="#8C96A8" stroke-width="0.9"/>
-  <ellipse cx="276" cy="118" rx="25" ry="20" fill="#E3E8F2" stroke="#3C5488" stroke-width="1"/>
-  <circle cx="270" cy="116" r="8" fill="#3C5488" fill-opacity="0.55"/>
-  <use href="#wv" x="246" y="86" stroke="#7B4F9E"/>
-  <use href="#wv" x="280" y="80" stroke="#7B4F9E"/>
-  <use href="#wv" x="285" y="146" stroke="#E69F00"/>
+  <ellipse cx="276" cy="118" rx="25" ry="20" fill="#E6E8FE" stroke="#636EFA" stroke-width="1"/>
+  <circle cx="270" cy="116" r="8" fill="#636EFA" fill-opacity="0.55"/>
+  <use href="#wv" x="246" y="86" stroke="#AB63FA"/>
+  <use href="#wv" x="280" y="80" stroke="#AB63FA"/>
+  <use href="#wv" x="285" y="146" stroke="#FFA15A"/>
   <text x="274" y="169" font-size="8.67" text-anchor="middle">droplet with an</text>
   <text x="274" y="180" font-size="8.67" text-anchor="middle">epithelial cell</text>
 
@@ -43,17 +43,17 @@
   <rect x="346" y="24" width="316" height="178" rx="6" fill="#FCF8F5" stroke="#E2CFC2" stroke-width="0.75"/>
   <text x="356" y="40" font-size="9.33" font-weight="bold">Intrinsic Ig</text>
   <text x="356" y="52" font-size="8.67" fill="#222222">made by the epithelial cell</text>
-  <ellipse cx="414" cy="114" rx="44" ry="36" fill="#E3E8F2" stroke="#3C5488" stroke-width="1"/>
-  <circle cx="404" cy="112" r="19" fill="white" stroke="#3C5488" stroke-width="0.75"/>
+  <ellipse cx="414" cy="114" rx="44" ry="36" fill="#E6E8FE" stroke="#636EFA" stroke-width="1"/>
+  <circle cx="404" cy="112" r="19" fill="white" stroke="#636EFA" stroke-width="0.75"/>
   <!-- chromatin: nucleosomes with an open Ig J-C element -->
   <path d="M387 112 L421 112" stroke="#8C96A8" stroke-width="0.9"/>
   <circle cx="390" cy="112" r="2.6" fill="#8C96A8"/>
   <circle cx="396" cy="112" r="2.6" fill="#8C96A8"/>
   <circle cx="414" cy="112" r="2.6" fill="#8C96A8"/>
   <circle cx="420" cy="112" r="2.6" fill="#8C96A8"/>
-  <path d="M399.5 112 L410.5 112" stroke="#7B4F9E" stroke-width="2.4" stroke-linecap="round"/>
-  <use href="#wv" x="428" y="96" stroke="#7B4F9E"/>
-  <use href="#wv" x="430" y="128" stroke="#7B4F9E"/>
+  <path d="M399.5 112 L410.5 112" stroke="#AB63FA" stroke-width="2.4" stroke-linecap="round"/>
+  <use href="#wv" x="428" y="96" stroke="#AB63FA"/>
+  <use href="#wv" x="430" y="128" stroke="#AB63FA"/>
   <text x="414" y="169" font-size="8.67" text-anchor="middle">open Ig locus,</text>
   <text x="414" y="180" font-size="8.67" text-anchor="middle">own repertoire</text>
   <text x="478" y="72" font-size="8.67" font-weight="bold">Predicted signature</text>
@@ -68,9 +68,9 @@
 
   <!-- shared transcript key -->
   <g font-size="8.67">
-    <use href="#wv" x="214" y="219" stroke="#7B4F9E"/>
+    <use href="#wv" x="214" y="219" stroke="#AB63FA"/>
     <text x="244" y="222">Ig transcript</text>
-    <use href="#wv" x="324" y="219" stroke="#E69F00"/>
+    <use href="#wv" x="324" y="219" stroke="#FFA15A"/>
     <text x="354" y="222">plasma-marker transcript</text>
   </g>
 
@@ -79,8 +79,8 @@
   <text x="18" y="250" font-size="9.33">Tests, data and the readout expected under each source</text>
   <!-- columns: Test 18-158, Data 158-338, Ambient 338-500, Intrinsic 500-662 -->
   <rect x="18" y="258" width="320" height="18" fill="#EEF1F6"/>
-  <rect x="338" y="258" width="162" height="18" fill="#DDE3EE"/>
-  <rect x="500" y="258" width="162" height="18" fill="#F5E2D6"/>
+  <rect x="338" y="258" width="162" height="18" fill="#E0E3FE"/>
+  <rect x="500" y="258" width="162" height="18" fill="#FDE2DD"/>
   <g fill="#F8F9FA">
     <rect x="18" y="293" width="644" height="17"/>
     <rect x="18" y="327" width="644" height="17"/>
@@ -88,8 +88,8 @@
     <rect x="18" y="395" width="644" height="17"/>
     <rect x="18" y="429" width="644" height="17"/>
   </g>
-  <rect x="338" y="276" width="162" height="170" fill="#3C5488" fill-opacity="0.05"/>
-  <rect x="500" y="276" width="162" height="170" fill="#D55E00" fill-opacity="0.05"/>
+  <rect x="338" y="276" width="162" height="170" fill="#636EFA" fill-opacity="0.05"/>
+  <rect x="500" y="276" width="162" height="170" fill="#EF553B" fill-opacity="0.05"/>
   <g stroke="#D6DAE0" stroke-width="0.5">
     <path d="M18 293 H662 M18 310 H662 M18 327 H662 M18 344 H662 M18 361 H662 M18 378 H662 M18 395 H662 M18 412 H662 M18 429 H662"/>
   </g>
