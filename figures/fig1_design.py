@@ -5,14 +5,18 @@ at least 29 units (8.2 pt) at print size.
 Usage: python3 fig1_design.py OUT_DIR"""
 import math, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from theme import text_col
+from theme import text_col, blend, svg_words
 
 F = sys.argv[1]
 W = 1800
 INK, GREY, LINE, EMPTY = "#111111", "#8C96A8", "#DCE1EA", "#EEF0F4"
 BLUE, RED, GREEN, PURPLE, ORANGE, CYAN, MOUSE = "#636EFA", "#EF553B", "#00CC96", "#AB63FA", "#FFA15A", "#19D3F3", "#FFA15A"
 PLASMA, EPI, TNK, MARK = PURPLE, BLUE, RED, ORANGE
-T_PLASMA, T_EPI, T_TNK = text_col(PLASMA), text_col(EPI), text_col(TNK)  # lettering shades, contrast >= 4.5:1 on white
+# lettering shades of the data colours, contrast >= 4.5:1 on white and on every tinted band or row they sit on
+ROWBG = blend(EMPTY, 0.55)
+T_PLASMA = text_col(PLASMA, bg=["#FFFFFF", blend(PLASMA, 0.05)])
+T_EPI = text_col(EPI, bg=["#FFFFFF", ROWBG, blend(EPI, 0.05), blend(EPI, 0.14)])
+T_TNK = text_col(TNK, bg=["#FFFFFF", ROWBG, blend(TNK, 0.12)])
 FONT = "Arial, Helvetica, sans-serif"
 FS, FL = 29, 36  # text and panel-letter sizes (8.2 pt and 10.2 pt)
 LH = 34  # line spacing
@@ -22,7 +26,7 @@ add = svg.append
 
 def text(x, y, s, size=FS, weight="normal", anchor="start", fill=INK, style="normal"):
     add(f"<text x='{x:.1f}' y='{y:.1f}' font-family='{FONT}' font-size='{size}' font-weight='{weight}' "
-        f"font-style='{style}' text-anchor='{anchor}' fill='{fill}'>{s}</text>")
+        f"font-style='{style}' text-anchor='{anchor}' fill='{fill}'>{svg_words(s, size)}</text>")
 
 
 def lines(x, yc, s, **kw):
@@ -89,7 +93,15 @@ def g_rep(x, y, same):
         for i, h in enumerate(v):
             rect(x + 10 + k * 140 + i * 18, y + 70 - h * 60, 14, h * 60, col, 0.9)
         line(x + 6 + k * 140, y + 70, x + 98 + k * 140, y + 70, INK, 2)
-    text(x + 129, y + 52, "≈" if same else "≠", 34, "bold", "middle")
+    # approximately-equal or not-equal sign drawn as strokes (no font glyph)
+    cx, cy = x + 129, y + 40
+    if same:
+        for dy in (-6, 6):
+            add(f"<path d='M{cx - 12},{cy + dy + 2} q6,-8 12,0 t12,0' fill='none' stroke='{INK}' stroke-width='3.5' stroke-linecap='round'/>")
+    else:
+        for dy in (-6, 6):
+            line(cx - 12, cy + dy, cx + 12, cy + dy, INK, 3.5)
+        line(cx + 7, cy - 16, cx - 7, cy + 16, INK, 3.5)
 
 
 def g_slope(x, y, s):

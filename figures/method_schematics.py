@@ -6,7 +6,7 @@ atlas_checks.txt. Canvas units: 10 per mm, 180 mm wide; every font size is at le
 Usage: python3 method_schematics.py FIGDATA OUT_DIR"""
 import os, random, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from theme import text_col
+from theme import text_col, svg_words
 
 D, F = sys.argv[1], sys.argv[2]
 W = 1800
@@ -31,7 +31,7 @@ def text(x, y, s, size=FS, weight="normal", anchor="start", fill=INK, style="nor
     x = mx(x)
     fill = text_col(fill)  # lettering in a data colour takes a darker shade of the hue (contrast >= 4.5:1)
     add(f"<text x='{x:.1f}' y='{y:.1f}' font-family='{FONT}' font-size='{size}' font-weight='{weight}' "
-        f"font-style='{style}' text-anchor='{anchor}' fill='{fill}'>{s}</text>")
+        f"font-style='{style}' text-anchor='{anchor}' fill='{fill}'>{svg_words(s, size)}</text>")
 
 
 def line(x1, y1, x2, y2, col=INK, w=3, dash=None, head=False):
@@ -159,10 +159,10 @@ arrow(X0 + 228, y + 248, X0 + 278)
 ox = X0 + 300
 text(ox + 17, y + 44, "ambient", FS, "bold", "middle", fill=EPI)
 text(ox + 17, y + 78, "Ig", FS, "bold", "middle", fill=EPI)
-frac(ox, y + 236, 60, 12, lab="same|ratio", lab_col=EPI)
+frac(ox, y + 236, 60, 12)
 text(ox + 187, y + 44, "intrinsic", FS, "bold", "middle", fill=TNK)
 text(ox + 187, y + 78, "Ig", FS, "bold", "middle", fill=TNK)
-frac(ox + 170, y + 236, 60, 12, extra=70, lab="higher|ratio", lab_col=TNK)
+frac(ox + 170, y + 236, 60, 12, extra=70)
 text(ox + 214, y + 150, "added Ig", FS, fill=EPI)
 axis_L(C2 + 950, y + 200, 260, -2, 4, [(0, EPI, "ambient"), (3, TNK, "intrinsic")], ticks=(-2, 0, 2, 4))
 
@@ -183,7 +183,7 @@ text(C2 + 20, y + 274, "more plasma-cell Ig", FS)
 px, py, pw, ph = C2 + 560, y + 60, 300, 250
 line(px, py + ph, px + pw, py + ph, INK, 2.5); line(px, py, px, py + ph, INK, 2.5)
 text(px + pw / 2, py + ph + 40, "plasma-cell Ig load (log)", FS, anchor="middle")
-add(f"<text transform='translate({mx(px) - 22},{py + ph / 2}) rotate(-90)' font-family='{FONT}' font-size='29' text-anchor='middle' fill='{INK}'>epithelial Ig CPM (log)</text>")
+add(f"<text transform='translate({mx(px) - 22},{py + ph / 2}) rotate(-90)' font-family='{FONT}' font-size='29' text-anchor='middle' fill='{INK}'>{svg_words('epithelial Ig CPM (log)', 29)}</text>")
 for k, (col, off) in enumerate(((BLUE, -10), (GREEN, 30), (ORANGE, 70))):
     rnd = random.Random(10 + k)
     xs = [30 + 70 * i + rnd.uniform(-15, 15) for i in range(4)]
@@ -191,8 +191,6 @@ for k, (col, off) in enumerate(((BLUE, -10), (GREEN, 30), (ORANGE, 70))):
         yv = ph - 25 - 0.55 * xv - off + rnd.uniform(-16, 16)
         circle(px + xv, py + yv, 8, col, 0.85)
     line(px + 20, py + ph - 25 - 0.55 * 20 - off, px + 260, py + ph - 25 - 0.55 * 260 - off, col, 3)
-text(px + pw + 20, py + 150, "ambient: slope near 1", FS, fill=EPI)
-text(px + pw + 20, py + 180, "intrinsic: slope near 0", FS, fill=TNK)
 
 # ---- c repertoire rank
 y = row_frame(Y, RH, 2, ORANGE, "c")
@@ -223,8 +221,7 @@ for r, (k, s_) in enumerate(((1, 0.93), (3, 0.81), (4, 0.62), (2, 0.55))):
     yy = y + 66 + r * 44
     rect(C2 + 720, yy, s_ * 260, 30, PLASMA, 0.9 if k == 1 else 0.35)
     text(C2 + 720 + s_ * 260 + 12, yy + 23, f"sample {k}", FS, weight="bold" if k == 1 else "normal")
-text(C2 + 720, y + 270, "own sample first", FS, "bold")
-text(C2 + 720, y + 305, "chance = 1/4", FS)
+text(C2 + 720, y + 290, "chance = 1/4", FS)
 
 # ---- d positive control
 ck = open(os.path.join(D, "atlas_checks.txt")).read()
@@ -288,7 +285,7 @@ text(bx + 140, by0 + 34, "Ig-high malignant", FS, fill=EPI)
 # text(bx + 140, by0 + 62, "ambient: few UMIs", FS, fill=EPI)
 rect(bx + 520, by0 - 170, 30, 170, PLASMA, 0.9); rect(bx + 520, by0 - 190, 30, 20, EPI, 0.9)
 rect(bx + 566, by0 - 150, 30, 150, PLASMA, 0.9); rect(bx + 566, by0 - 168, 30, 18, EPI, 0.9)
-text(bx + 520, by0 + 34, "doublet: plasma cell", FS, fill=PLASMA)
+text(bx + 520, by0 + 34, "plasma-cell doublet", FS, fill=PLASMA)
 line(bx - 20, by0, bx + 760, by0, INK, 2.5)
 
 # ---- c pooled runs
@@ -325,15 +322,13 @@ for i in range(6):
     circle(C2 + 62 + (i % 3) * 72, y + 105 + (i // 3) * 60, 16, PLASMA if i in (1, 5) else EPI, 0.6)
 for i in range(30):
     circle(C2 + 35 + rnd.random() * 200, y + 72 + rnd.random() * 136, 3, PLASMA, 0.8)
-text(C2 + 135, y + 252, "droplet: shared", FS, anchor="middle")
-text(C2 + 135, y + 280, "suspension", FS, anchor="middle")
+text(C2 + 135, y + 252, "droplet library", FS, anchor="middle")
 for r in range(2):
     for c in range(4):
         x0, y0 = C2 + 330 + c * 62, y + 80 + r * 70
         rect(x0, y0, 52, 52, EMPTY, 1, GREY, sw=2, rx=8)
         circle(x0 + 26, y0 + 26, 13, PLASMA if (r, c) in ((0, 1), (1, 3)) else EPI, 0.6)
-text(C2 + 450, y + 252, "plate: one cell", FS, anchor="middle")
-text(C2 + 450, y + 280, "per well", FS, anchor="middle")
+text(C2 + 450, y + 252, "plate library", FS, anchor="middle")
 arrow(C2 + 580, y + 150, C2 + 625)
 X0 = C2 + 660
 for k, (lab, eh) in enumerate((("droplet", 50), ("plate", 4))):

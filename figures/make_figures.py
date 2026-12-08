@@ -85,7 +85,7 @@ for i, (k, lab) in enumerate(CLS):
     med = st.median(v)
     fig.add_trace(go.Scatter(x=[i], y=[lg10(free[k])], mode="markers", marker=dict(symbol="diamond", size=7, color="white",
                                                                                     line=dict(color=T.INK, width=T.pt(1))),
-                             name="no plasma cells", showlegend=i == 0, legend="legend2"), 2, 1)
+                             name="no plasma or B cells", showlegend=i == 0, legend="legend2"), 2, 1)
     T.label(fig, 2, 1, i, max(v) + 0.25, f"{10 ** med / free[k]:.0f}×", xanchor="center", yanchor="bottom", color=T.INK)
 T.cats(fig, 2, 1, [lab for _, lab in CLS])
 fig.update_yaxes(title_text="Ig CPM (log<sub>10</sub>)", range=[-1.3, 7.4], row=2, col=1)
@@ -287,7 +287,7 @@ for s in libs:
                              showlegend=False), 1, 1)
     ends.setdefault(pt_, []).append(y[1])
 for pt_, v in ends.items():
-    T.label(fig, 1, 1, 1.06, st.mean(v), f"Patient {pt_[1]}", color=T.text_col(PC[pt_]), xanchor="left")
+    T.label(fig, 1, 1, 1.06, st.mean(v), f"Patient {pt_[1]}", color=T.text_col(PC[pt_], bg=["#FFFFFF", COL["band"]]), xanchor="left")
 T.hband(fig, 1, 1)
 fig.update_xaxes(tickvals=[0, 1], ticktext=["4 plasma<br>markers", "without<br><i>DERL3</i>"], range=[-0.2, 1.55], row=1, col=1)
 fig.update_yaxes(title_text="<i>L</i>, tumour vs plasma cells", row=1, col=1)
@@ -447,17 +447,23 @@ SC = [
 nr = len(SC)
 fig = T.new(nr, 1, T.FULL_MM, 11 * nr + 24, margin=(64, 24, 15, 6), vertical_spacing=0.03)
 AMB, INT = T.rgba(COL["epi"], 0.3), T.rgba(COL["tnk"], 0.3)
+HATCH = dict(shape="/", fgcolor=T.text_col(COL["tnk"]), fgopacity=0.8, size=5, solidity=0.25, fillmode="overlay")
+shown = set()
 for i, (grp, lab, vals, amb, intr, rng, lg, vt) in enumerate(SC, start=1):
     tf = (lambda v: math.log10(v)) if lg else (lambda v: v)
     lo, hi = rng
-    for band, colr in ((amb, AMB), (intr, INT)):
+    # bands as horizontal bars spanning the row; the intrinsic band carries diagonal hatching as a second cue to colour
+    for band, colr, pat, name in ((amb, AMB, None, "ambient range"), (intr, INT, HATCH, "intrinsic range")):
         if band:
             x0 = lo if band[0] <= -INF / 2 or (lg and band[0] <= 0) else max(lo, tf(band[0]))
             x1 = hi if band[1] >= INF / 2 else min(hi, tf(band[1]))
-            fig.add_shape(type="rect", x0=x0, x1=x1, y0=0, y1=1, xref="x" if i == 1 else f"x{i}", yref=("y" if i == 1 else f"y{i}") + " domain",
-                          fillcolor=colr, line_width=0, layer="below")
+            fig.add_trace(go.Bar(x=[x1 - x0], base=[x0], y=[0.5], width=[1], orientation="h", name=name, legendrank=1 if pat is None else 2,
+                                 marker=dict(color=colr, line_width=0, pattern=pat or dict(shape="")),
+                                 showlegend=name not in shown, hoverinfo="skip"), i, 1)
+            shown.add(name)
     fig.add_trace(go.Scatter(x=[tf(v) for v in vals], y=[0.5] * len(vals), mode="markers",
-                             marker=dict(size=6, color=T.INK, line=dict(color="white", width=0.6)), showlegend=False), i, 1)
+                             marker=dict(size=6, color=T.INK, line=dict(color="white", width=0.6)), name="observed", legendrank=3,
+                             showlegend=i == 1), i, 1)
     ticks = dict(tickvals=[-3, -2, -1, 0, 1, 2], ticktext=["0.001", "0.01", "0.1", "1", "10", "100"]) if lg else {}
     fig.update_xaxes(range=[lo, hi], showline=True, ticklen=2, tickfont=dict(size=T.SIZE_TICK), **ticks, row=i, col=1)
     fig.update_yaxes(range=[0, 1], visible=False, row=i, col=1)
@@ -470,9 +476,9 @@ for i, (grp, lab, vals, amb, intr, rng, lg, vt) in enumerate(SC, start=1):
         W = fig.layout.width - fig.layout.margin.l - fig.layout.margin.r
         fig.add_annotation(text=f"<b>{grp}</b>", xref="paper", yref="paper", x=-T.mm(62) / W, y=yd[1], xanchor="left", yanchor="bottom",
                            yshift=1, showarrow=False, font=dict(size=T.SIZE_TICK))
-fig.add_annotation(text=f"<span style='color:{T.rgba(COL['epi'], 0.6)}'>■</span> ambient range   "
-                        f"<span style='color:{T.rgba(COL['tnk'], 0.6)}'>■</span> intrinsic range   ● observed",
-                   xref="paper", yref="paper", x=0.5, y=1, yshift=T.mm(6), xanchor="center", yanchor="bottom", showarrow=False, font=dict(size=T.SIZE_TICK))
+fig.update_layout(barmode="overlay", showlegend=True,
+                  legend=dict(orientation="h", x=0.5, xanchor="center", y=1 + T.mm(6) / (fig.layout.height - fig.layout.margin.t - fig.layout.margin.b),
+                              yanchor="bottom", traceorder="normal", itemsizing="constant"))
 T.save(fig, OUT, "fig8_scorecard")
 
 # ---------------- Figure S2: Ig observed against Ig expected from plasma-marker transcripts ----------------

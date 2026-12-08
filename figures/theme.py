@@ -62,17 +62,46 @@ def contrast(hex_, bg="#FFFFFF"):
     return (max(a, b) + 0.05) / (min(a, b) + 0.05)
 
 
-def text_col(hex_, target=4.6):
-    """Darker shade of the same hue with a contrast of at least 4.5:1 on white, for lettering in a data colour."""
+def blend(hex_, a, bg="#FFFFFF"):
+    """Opaque colour of hex_ at opacity a over bg."""
+    f = lambda h: [int(h.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+    return "#" + "".join(f"{round(a * c + (1 - a) * b):02X}" for c, b in zip(f(hex_), f(bg)))
+
+
+def text_col(hex_, target=4.6, bg="#FFFFFF"):
+    """Darker shade of the same hue with a contrast of at least 4.5:1 on bg (white by default), for lettering in a data
+    colour. bg may be a list of backgrounds; the shade then meets the target on each."""
     import colorsys
     h = hex_.lstrip("#")
     r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
     hh, ll, ss = colorsys.rgb_to_hls(r, g, b)
     while True:
         out = "#" + "".join(f"{round(v * 255):02X}" for v in colorsys.hls_to_rgb(hh, ll, ss))
-        if contrast(out) >= target or ll <= 0:
+        if min(contrast(out, b) for b in ([bg] if isinstance(bg, str) else bg)) >= target or ll <= 0:
             return out
         ll -= 0.01
+
+
+def svg_words(s, size):
+    """SVG text with every space replaced by a horizontal shift of the next word. rsvg-convert (cairo) writes the space
+    glyph as a Type 3 font in PDF output; without space glyphs the PDF embeds only TrueType fonts. Arial's space advance
+    is 569/2048 em in every style."""
+    adv = 569 / 2048 * size
+    out, pend = [], 0
+    for tok in re.split(r"(<[^>]+>)", s):
+        if tok.startswith("<"):
+            if pend and re.match(r"<tspan\b", tok):
+                tok = tok.replace("<tspan", f"<tspan dx='{pend * adv:.2f}'", 1)
+                pend = 0
+            out.append(tok)
+            continue
+        for k, w in enumerate(tok.split(" ")):
+            if k:
+                pend += 1
+            if w:
+                out.append(f"<tspan dx='{pend * adv:.2f}'>{w}</tspan>" if pend else w)
+                pend = 0
+    return "".join(out)
 
 
 def rgba(hex_, a):
@@ -228,6 +257,13 @@ def save(fig, out, name):
     fig.write_image(f"{out}/{name}.pdf")
     _one_page(f"{out}/{name}.pdf")
     fig.write_image(f"{out}/{name}.svg")
+    # Plotly writes each sub- or superscript as an outer 70% tspan around the fixed-size span set above; give the outer
+    # tspan the same absolute size so the SVG states 8 pt throughout (the rendered size is unchanged)
+    with open(f"{out}/{name}.svg") as fh:
+        sv = fh.read()
+    sv = sv.replace("font-size:70%", f"font-size:{SIZE_MIN:.3f}px")
+    with open(f"{out}/{name}.svg", "w") as fh:
+        fh.write(sv)
     fig.write_image(f"{out}/{name}.png", scale=600 / 96)
 
 
