@@ -28,6 +28,9 @@ cp $R/atac/atac_summary.txt $R/atac/atac_tracks.tsv $R/atac/atac_track_genes.tsv
 cp $R/sclc/sclc_summary.txt $F/sclc_summary.txt
 cp $R/luca_sites/meta_summary.txt $F/meta_summary.txt
 cp $R/cell_lines/cellline_summary.txt $F/cellline_summary.txt
+cp $R/plate/ts_pairs.tsv $F/plate_ts_pairs.tsv
+cp $R/plate/luca_units.tsv $F/plate_luca_units.tsv
+cp $R/plate/plate_summary.txt $F/plate_summary.txt
 FIGDATA=$F FIGOUT=$O python3 $REPO/figures/make_figures.py
 rsvg-convert -d 600 -p 600 $REPO/figures/fig1_design.svg -o $O/fig1_design.png
 rsvg-convert -f pdf $REPO/figures/fig1_design.svg -o $O/fig1_design.pdf

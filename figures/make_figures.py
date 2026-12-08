@@ -197,7 +197,7 @@ cl = rows("cite_lanes.tsv")
 lanes = sorted({r["lane"] for r in cl if r["sample"] == "pbmc"}, key=int)
 pats = sorted({r["patient"] for r in cl if r["lane"] in lanes}, key=lambda q: -sum(1 for l in lanes if next(r["patient"] for r in cl if r["lane"] == l) == q))
 PCOL = {q: T.SERIES[i] for i, q in enumerate(pats)}
-fig = T.new(1, 3, T.FULL_MM, 64, margin=(14, 3, 9, 8), horizontal_spacing=0.1, column_widths=[0.36, 0.34, 0.30])
+fig = T.new(2, 3, T.FULL_MM, 132, margin=(14, 3, 9, 8), horizontal_spacing=0.1, vertical_spacing=0.2, column_widths=[0.36, 0.34, 0.30])
 last = {}
 for ln in lanes:
     g = {r["sample"]: num(r["ig_cpm"]) for r in cl if r["lane"] == ln and r["class"] == "tnk"}
@@ -225,7 +225,39 @@ for j, (lab, c) in enumerate([("Plasma", COL["plasma"]), ("T/NK", COL["tnk"]), (
 T.cats(fig, 1, 3, ["Plasma", "T/NK", "Epithelial"])
 fig.update_yaxes(type="log", title_text="CD38 share of antibody tags (per run)", tickvals=[0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1],
                  ticktext=["0.001", "0.003", "0.01", "0.03", "0.1", "0.3", "1"], row=1, col=3)
-T.letters(fig, [("a", 1, 1), ("b", 1, 2), ("c", 1, 3)])
+# plate-based (Smart-seq2) versus droplet libraries
+tp = rows("plate_ts_pairs.tsv")
+for r in tp:
+    a, b = num(r["logK_epi_dr"]), num(r["logK_epi_pl"])
+    fig.add_trace(go.Scatter(x=[0, 1], y=[a, b], mode="lines+markers", line=dict(color=T.rgba(COL["epi"], 0.7), width=T.pt(0.8)),
+                             marker=dict(size=4, color=COL["epi"]), showlegend=False), 2, 1)
+labs = sorted(((num(r["logK_epi_pl"]), r["tissue_general"].replace("respiratory system", "trachea")) for r in tp), reverse=True)
+yl = []
+for y, t in labs:
+    yl.append(min(y, yl[-1] - 0.22) if yl else y)
+    T.label(fig, 2, 1, 1.06, yl[-1], t, xanchor="left")
+pts = re.search(r"^P1 median D ([-\d.]+), D<0 in \d+% \((\d+)/(\d+)\), sign test P ([\d.e+-]+)", text("plate_summary.txt"), re.M).groups()
+T.note(fig, 2, 1, f"median difference {T.m(float(pts[0]))}<br>{pts[1]} of {pts[2]} pairs lower in plate", x=0.98, xanchor="right")
+T.cats(fig, 2, 1, ["Droplet", "Plate"])
+fig.update_xaxes(range=[-0.3, 1.9], row=2, col=1)
+fig.update_yaxes(title_text="Epithelial / plasma-cell Ig CPM (log<sub>10</sub>)", row=2, col=1)
+lu = [r for r in rows("plate_luca_units.tsv") if int(r["n_pc"]) >= 10 and int(r["n_epi"]) >= 20]
+for j, pf in enumerate(["droplet", "plate"]):
+    v = [num(r["logK_epi"]) for r in lu if r["plat"] == pf]
+    v = T.box(fig, 2, 2, j, [x for x in v if x is not None], COL["epi"], width=0.5, size=2.6)
+    T.label(fig, 2, 2, j + 0.3, st.median(v), T.m(st.median(v)), xanchor="left")
+    for k, (key, c) in enumerate([("ighigh_epi", COL["epi"]), ("ighigh_tnk", COL["tnk"])]):
+        hv = [num(r[key]) for r in lu if r["plat"] == pf and num(r[key]) is not None]
+        T.box(fig, 2, 3, j + (k - 0.5) * 0.36, hv, c, width=0.3, size=2.4)
+p2 = re.search(r"^P2 LuCA: plate units (\d+), droplet units (\d+);.*Mann-Whitney P ([\d.e+-]+)", text("plate_summary.txt"), re.M).groups()
+T.note(fig, 2, 2, f"Mann-Whitney <i>P</i> = {T.fmt_p(float(p2[2]))}", x=0.02, y=0.02, yanchor="bottom")
+T.cats(fig, 2, 2, [f"Droplet<br>(<i>n</i> = {p2[1]})", f"Plate<br>(<i>n</i> = {p2[0]})"])
+fig.update_yaxes(title_text="Malignant / plasma-cell Ig CPM (log<sub>10</sub>)", row=2, col=2)
+T.cats(fig, 2, 3, ["Droplet", "Plate"])
+fig.update_yaxes(title_text="Ig-high fraction per sample", rangemode="tozero", row=2, col=3)
+T.note(fig, 2, 3, f"<span style='color:{COL['epi']}'>■</span> malignant   <span style='color:{COL['tnk']}'>■</span> T/NK",
+       x=0.98, y=1.0, xanchor="right", yanchor="bottom")
+T.letters(fig, [("a", 1, 1), ("b", 1, 2), ("c", 1, 3), ("d", 2, 1), ("e", 2, 2), ("f", 2, 3)])
 T.save(fig, OUT, "fig5_cite")
 
 # ---------------- Figure 6: SCLC libraries and cell lines ----------------
@@ -376,6 +408,7 @@ asum = text("atac_summary.txt")
 blocks = re.split(r"^== ", asum, flags=re.M)
 atac_lr = {b.split()[0]: [float(x) for x in re.findall(r"^CRC\S+: .*log2 epi/T ([-\d.]+)", b, re.M)] for b in blocks[1:]}
 INF = 1e9
+p2diff = float(re.search(r"^P2 LuCA: .*difference ([-\d.]+);", text("plate_summary.txt"), re.M).group(1))
 # (group, label, observed values, ambient interval, intrinsic interval or None, axis range, log axis, value text)
 SC = [
     ("Droplet atlases", "<i>L</i>, epithelial cells", [epi_L], (-1, 1), (2, INF), (-3, 4), False, T.m(epi_L)),
@@ -387,8 +420,11 @@ SC = [
     ("LuCA", "Ig-high fraction vs load, <i>ρ</i>", [float(lsum[1])], (0.5, 1), None, (-0.2, 1), False, f"{float(lsum[1]):.2f}"),
     ("", "Malignant vs T/NK Ig-high, log<sub>2</sub>", [float(lsum[3])], (-1, 1), None, (-3, 3), False, T.m(float(lsum[3]))),
     ("", "Lymph node effect explained (%)", [shrink], (50, 100), None, (0, 100), False, f"{shrink:.0f}"),
-    ("Pooled runs and SCLC", "Blood vs tumour T/NK Ig, log<sub>2</sub>", [float(c1[2])], (-1, 1), None, (-3, 3), False, T.m(float(c1[2]))),
+    ("Pooled runs, plate libraries, SCLC", "Blood vs tumour T/NK Ig, log<sub>2</sub>", [float(c1[2])], (-1, 1), None, (-3, 3), False, T.m(float(c1[2]))),
     ("", "Blood T/NK repertoire own-match (%)", [float(c1[1])], (80, 100), None, (0, 100), False, f"{c1[1]}"),
+    ("", "Plate minus droplet, matched pairs, log<sub>10</sub>", [num(r["D"]) for r in tp], (-INF, -1), (-0.3, 0.3), (-5, 1), False,
+     f"{T.m(min(num(r['D']) for r in tp))} to {T.m(max(num(r['D']) for r in tp))}"),
+    ("", "Plate minus droplet, LuCA, log<sub>10</sub>", [p2diff], (-INF, -1), (-0.3, 0.3), (-5, 1), False, T.m(p2diff)),
     ("", "<i>L</i>, SCLC tumour cells", sclc_L, (-1, 1), (2, INF), (-3, 4), False, f"{T.m(min(sclc_L))} to {T.m(max(sclc_L))}"),
     ("Without plasma-cell RNA", "Carcinoma line Ig RNA (% of myeloma)", [100 * float(r1[1]) / float(r1[0])], (0, 1), None, (-3, 2.3), True,
      f"{100 * float(r1[1]) / float(r1[0]):.3f}"),
