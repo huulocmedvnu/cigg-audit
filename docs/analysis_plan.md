@@ -311,3 +311,30 @@ E5 LuCA UMI dispersion: per sample, the standard deviation of log2 UMI per cell 
 and the fraction of malignant cells below the T/NK median UMI.
 E6 Plasma-marker leave-one-out: median L per non-B class in the atlas samples of Amendment 1 with each of the
 four plasma markers left out in turn.
+
+## Amendment 12: plate-based versus droplet libraries (fixed before analysis)
+Rationale: in droplet libraries every cell of a channel shares one suspension of cell-free RNA; in plate-based
+full-length libraries (Smart-seq2) each sorted cell is lysed in its own well. Ambient Ig predicts a lower Ig
+contamination ratio in plate libraries; intrinsic Ig predicts no platform dependence.
+Disclosure: the Smart-seq2 cells of LuCA (Maynard et al. 2020) and of Tabula Sapiens were part of the
+extractions of Amendments 1 and 2, where they entered as sort-plate units without a platform split. Eight
+Maynard samples appear in the Amendment 2 table (Ig-high malignant fraction 0 to 0.05). No platform-stratified
+value was computed before this amendment.
+Data: CELLxGENE Census 2025-11-08, primary cells, raw counts. (a) Tabula Sapiens, donors with Smart-seq2 cells;
+(b) LuCA extended atlas, all cells. Genes: the Ig constant panel, the four plasma markers, epithelial reference
+genes EPCAM, KRT8, KRT18, KRT19. Cell totals from the Census raw_sum field.
+Unit: donor x tissue x platform (plate = Smart-seq2; droplet = 10x assays), pooling all plates or channels.
+Classes as in Amendment 1 (malignant cells form the epithelial class in LuCA tumour samples).
+Measure: contamination ratio K_c = (Ig constant CPM pooled over class c) / (Ig constant CPM pooled over plasma
+cells of the same unit), for c = epithelial and T/NK.
+Reference check: per unit, epithelial CPM of the summed reference genes; platform difference
+Dref = log10(plate) - log10(droplet).
+P1 (primary, Tabula Sapiens matched pairs): donor x tissue units with >= 10 plasma and >= 20 epithelial cells in
+both platforms. D = log10 K_epi(plate) - log10 K_epi(droplet) per pair.
+- PLATFORM-DEPENDENT (ambient): >= 4 pairs, median D <= -1, D < 0 in >= 80% of pairs, median |Dref| <= 0.5.
+- PLATFORM-INDEPENDENT (intrinsic): >= 4 pairs, median D within [-0.3, 0.3], median |Dref| <= 0.5.
+- Otherwise INCONCLUSIVE (including median |Dref| > 0.5 or fewer than 4 pairs).
+P2 (secondary, LuCA tumour units, unpaired): units with >= 10 plasma and >= 20 malignant cells. Median log10
+K_mal in plate units vs droplet units (Mann-Whitney), and within plate units log10(K_mal / K_T/NK).
+Same thresholds on the difference of medians (<= -1 dependent; within [-0.3, 0.3] independent).
+Exploratory: the same readouts for T/NK in both sets; Ig-high (CPM >= 1000) fractions by platform.
