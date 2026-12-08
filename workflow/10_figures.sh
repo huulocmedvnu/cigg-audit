@@ -32,5 +32,6 @@ cp $R/plate/ts_pairs.tsv $F/plate_ts_pairs.tsv
 cp $R/plate/luca_units.tsv $F/plate_luca_units.tsv
 cp $R/plate/plate_summary.txt $F/plate_summary.txt
 FIGDATA=$F FIGOUT=$O python3 $REPO/figures/make_figures.py
+python3 $REPO/figures/method_schematics.py $F $O
 rsvg-convert -d 600 -p 600 $REPO/figures/fig1_design.svg -o $O/fig1_design.png
 rsvg-convert -f pdf $REPO/figures/fig1_design.svg -o $O/fig1_design.pdf
