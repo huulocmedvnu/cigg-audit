@@ -49,7 +49,12 @@ lg10 = lambda v: math.log10(v + 0.1)
 w = rows("widened_sample_class.tsv")
 p = rows("primary_samples.tsv")
 wsum = text("widened_summary.txt")
-fig = T.new(2, 2, T.FULL_MM, 150, margin=(14, 3, 7, 19), horizontal_spacing=0.13, vertical_spacing=0.2)
+fig = T.new(2, 2, T.FULL_MM, 165, margin=(14, 3, 8, 16), horizontal_spacing=0.13, vertical_spacing=0.2)
+# row 2: Ig CPM boxes (c) at left, repertoire own-match as horizontal bars (d) at right, category labels left of d
+fig.update_xaxes(domain=[0, 0.5], row=1, col=1)
+fig.update_xaxes(domain=[0.63, 1.0], row=1, col=2)
+fig.update_xaxes(domain=[0, 0.5], row=2, col=1)
+fig.update_xaxes(domain=[0.71, 1.0], row=2, col=2)
 ncls = []
 for i, (k, lab) in enumerate(CLS):
     v = [num(r["L"]) for r in w if r["class"] == k]
@@ -73,54 +78,65 @@ fig.add_trace(go.Scatter(x=[x0, x1], y=[my + sl[0] * (x0 - mx), my + sl[0] * (x1
 T.note(fig, 1, 2, f"within-dataset slope {sl[0]:.2f}<br>95% CI {sl[1]:.2f} to {sl[2]:.2f}<br><i>n</i> = {len(e):,} samples", x=0.03, y=0.98)
 fig.update_xaxes(title_text="Plasma-cell Ig share of sample UMIs (log<sub>10</sub>)", row=1, col=2)
 fig.update_yaxes(title_text="Epithelial Ig CPM (log<sub>10</sub>)", row=1, col=2)
+# c: Ig CPM with and without plasma cells
+free = {m.group(1): float(m.group(2)) for m in re.finditer(r"^plasma-free (\w+)\tn \d+\tmedian CPM ([\d.]+)", wsum, re.M)}
+for i, (k, lab) in enumerate(CLS):
+    v = [lg10(num(r["cpm"])) for r in w if r["class"] == k and num(r["cpm"]) is not None]
+    v = T.box(fig, 2, 1, i, v, CLASS_COL[k], width=0.5, fill=0.18, size=1.4, alpha=0.25)
+    med = st.median(v)
+    fig.add_trace(go.Scatter(x=[i], y=[lg10(free[k])], mode="markers", marker=dict(symbol="diamond", size=7, color="white",
+                                                                                    line=dict(color=T.INK, width=T.pt(1))),
+                             name="median of plasma-free samples", showlegend=i == 0, legend="legend2"), 2, 1)
+    T.label(fig, 2, 1, i, max(v) + 0.25, f"{10 ** med / free[k]:.0f}×", xanchor="center", yanchor="bottom", color=T.INK)
+T.cats(fig, 2, 1, [lab for _, lab in CLS])
+fig.update_yaxes(title_text="Ig CPM (log<sub>10</sub>)", range=[-1.3, 7.4], row=2, col=1)
+T.note(fig, 2, 1, "box: samples with ≥ 20 plasma cells", x=0.0, y=1.0, xanchor="left", yanchor="bottom", )
+T.legend_in(fig, 2, 1, x=0.0, y=1.0, xanchor="left", yanchor="top", which="legend2")
+# d: repertoire own-match, horizontal bars
 groups = [("All", lambda r: True), ("Cancer", lambda r: r["cancer"] == "true"), ("Non-cancer", lambda r: r["cancer"] == "false")] + \
          [(t.capitalize(), (lambda t: lambda r: r["tissue"] == t)(t)) for t in ["lung", "breast", "intestine", "kidney", "liver"]]
 names, own, ch = [], [], []
 for g, f in groups:
     s = [r for r in p if f(r) and int(r["n_compared"]) > 1]
-    names.append(f"{g.replace('Non-cancer', 'Non-<br>cancer')}<br>({len(s):,})")
+    names.append(f"{g} ({len(s):,})")
     own.append(100 * sum(r["rank_own"] == "1" for r in s) / len(s))
     ch.append(100 * sum(1 / int(r["n_compared"]) for r in s) / len(s))
-xi = list(range(len(names)))
-fig.add_trace(go.Bar(x=[x - 0.19 for x in xi], y=own, width=0.36, marker=dict(color=COL["epi"], line_width=0), name="Own sample ranks first"), 2, 1)
-fig.add_trace(go.Bar(x=[x + 0.19 for x in xi], y=ch, width=0.36, marker=dict(color=T.rgba(COL["epi"], 0.3), line_width=0), name="Expected by chance"), 2, 1)
-for x, a, b in zip(xi, own, ch):
-    T.label(fig, 2, 1, x - 0.19, a, f"{a / b:.1f}×", xanchor="center", yanchor="bottom", yshift=1)
-T.cats(fig, 2, 1, names)
-fig.update_yaxes(title_text="Samples (%)", range=[0, max(own) * 1.22], row=2, col=1)
-T.note(fig, 2, 1, f"<span style='color:{COL['epi']}'>■</span> own sample ranks first   <span style='color:{T.rgba(COL['epi'], 0.4)}'>■</span> chance", x=0.99, y=1.0,
+yi = list(range(len(names)))
+fig.add_trace(go.Bar(y=[y - 0.19 for y in yi], x=own, width=0.36, orientation="h", marker=dict(color=COL["epi"], line_width=0), showlegend=False), 2, 2)
+fig.add_trace(go.Bar(y=[y + 0.19 for y in yi], x=ch, width=0.36, orientation="h", marker=dict(color=T.rgba(COL["epi"], 0.3), line_width=0), showlegend=False), 2, 2)
+for y, a, b in zip(yi, own, ch):
+    T.label(fig, 2, 2, a, y - 0.19, f"{a / b:.1f}×", xanchor="left", xshift=2)
+fig.update_yaxes(tickvals=yi, ticktext=names, range=[len(names) - 0.4, -0.6], row=2, col=2)
+fig.update_xaxes(title_text="Samples (%)", range=[0, max(own) * 1.3], row=2, col=2)
+T.note(fig, 2, 2, f"<span style='color:{COL['epi']}'>■</span> own sample ranks first<br><span style='color:{T.rgba(COL['epi'], 0.4)}'>■</span> chance", x=1.0, y=1.0,
        xanchor="right", yanchor="bottom")
-free = {m.group(1): float(m.group(2)) for m in re.finditer(r"^plasma-free (\w+)\tn \d+\tmedian CPM ([\d.]+)", wsum, re.M)}
-for i, (k, lab) in enumerate(CLS):
-    v = [lg10(num(r["cpm"])) for r in w if r["class"] == k and num(r["cpm"]) is not None]
-    v = T.box(fig, 2, 2, i, v, CLASS_COL[k], width=0.5, fill=0.18, size=1.4, alpha=0.25)
-    med = st.median(v)
-    fig.add_trace(go.Scatter(x=[i], y=[lg10(free[k])], mode="markers", marker=dict(symbol="diamond", size=7, color="white",
-                                                                                    line=dict(color=T.INK, width=T.pt(1))), showlegend=False), 2, 2)
-    T.label(fig, 2, 2, i, max(v) + 0.25, f"{10 ** med / free[k]:.0f}×", xanchor="center", yanchor="bottom", color=T.INK)
-T.cats(fig, 2, 2, [lab for _, lab in CLS])
-fig.update_yaxes(title_text="Ig CPM (log<sub>10</sub>)", row=2, col=2)
-T.note(fig, 2, 2, "box: samples with ≥ 20 plasma cells<br>◇ median of plasma-free samples", x=0.99, y=1.0, xanchor="right", yanchor="bottom")
-T.letters(fig, [("a", 1, 1), ("b", 1, 2), ("c", 2, 1), ("d", 2, 2)])
+T.letters(fig, [("a", 1, 1), ("b", 1, 2), ("c", 2, 1)])
+xd, yd = T.domain(fig, 2, 2)
+W_ = fig.layout.width - fig.layout.margin.l - fig.layout.margin.r
+H_ = fig.layout.height - fig.layout.margin.t - fig.layout.margin.b
+fig.add_annotation(text="<b>d</b>", xref="paper", yref="paper", x=T.domain(fig, 1, 2)[0][0] - T.mm(11) / W_, y=yd[1] + T.mm(3) / H_,
+                   xanchor="left", yanchor="bottom", showarrow=False, font=dict(size=T.SIZE_LETTER, color="black"))
 T.save(fig, OUT, "fig2_atlas")
 
 # ---------------- Figure 3: positive control and suspension type ----------------
 txt = text("atlas_checks.txt")
 p1 = re.findall(r"P1 (\w+)\tm ([\d.]+)\tCPM added \d+\tmedian_L ([-\d.]+)\tfrac L>1 [\d.]+\town_match ([\d.]+)% \(chance ([\d.]+)%\)\tslope ([-\d.]+) \[([-\d.]+), ([-\d.]+)\]", txt)
-fig = T.new(2, 2, T.FULL_MM, 145, margin=(14, 3, 7, 16), horizontal_spacing=0.13, vertical_spacing=0.2)
+fig = T.new(2, 2, T.FULL_MM, 160, margin=(14, 3, 7, 16), horizontal_spacing=0.13, vertical_spacing=0.2)
 PCOL = ["#00CC96", "#FFA15A"]
-PROF = [("monoclonal", "Monoclonal", PCOL[0]), ("foreign", "Foreign polyclonal", PCOL[1])]
-for prof, lab, c in PROF:
+# the two profiles differ by marker symbol and line dash as well as colour
+PROF = [("monoclonal", "monoclonal profile", PCOL[0], "circle", "solid"), ("foreign", "foreign polyclonal profile", PCOL[1], "square", "dash")]
+for prof, lab, c, sym, dash in PROF:
     s = [x for x in p1 if x[0] == prof]
     xs = [0.1 if float(x[1]) == 0 else float(x[1]) for x in s]
-    mk = dict(size=4.5, color=c)
-    fig.add_trace(go.Scatter(x=xs, y=[float(x[2]) for x in s], mode="lines+markers", line=dict(color=c, width=T.pt(1)), marker=mk, showlegend=False), 1, 1)
+    mk = dict(size=5, color=c, symbol=sym)
+    ln = dict(color=c, width=T.pt(1), dash=dash)
+    fig.add_trace(go.Scatter(x=xs, y=[float(x[2]) for x in s], mode="lines+markers", line=ln, marker=mk, name=lab, showlegend=True), 1, 1)
     lo, hi = [float(x[6]) for x in s], [float(x[7]) for x in s]
     fig.add_trace(go.Scatter(x=xs + xs[::-1], y=hi + lo[::-1], mode="lines", fill="toself", fillcolor=T.rgba(c, 0.15), line_width=0, showlegend=False, hoverinfo="skip"), 1, 2)
-    fig.add_trace(go.Scatter(x=xs, y=[float(x[5]) for x in s], mode="lines+markers", line=dict(color=c, width=T.pt(1)), marker=mk, showlegend=False), 1, 2)
-    fig.add_trace(go.Scatter(x=xs, y=[float(x[3]) for x in s], mode="lines+markers", line=dict(color=c, width=T.pt(1)), marker=mk, showlegend=False), 2, 1)
+    fig.add_trace(go.Scatter(x=xs, y=[float(x[5]) for x in s], mode="lines+markers", line=ln, marker=mk, showlegend=False), 1, 2)
+    fig.add_trace(go.Scatter(x=xs, y=[float(x[3]) for x in s], mode="lines+markers", line=ln, marker=mk, showlegend=False), 2, 1)
 mono = [x for x in p1 if x[0] == "monoclonal"]
-T.note(fig, 1, 1, f"<span style='color:{PCOL[0]}'>●</span> monoclonal profile<br><span style='color:{PCOL[1]}'>●</span> foreign polyclonal profile")
+T.legend_in(fig, 1, 1, x=0.02, y=1.0)
 T.hline(fig, 1, 1, 2)
 T.label(fig, 1, 1, math.log10(0.1), 2, "intrinsic Ig, <i>L</i> = 2", color=T.INK, yanchor="bottom", yshift=1)
 T.hline(fig, 1, 2, 0.5)
@@ -145,10 +161,12 @@ for i, (k, lab) in enumerate(CLS):
 ymax = max(top)
 for i, (k, lab) in enumerate(CLS):
     c, pv = ctr[k]
-    T.label(fig, 2, 2, i, ymax + 0.6, f"+{c:.2f}<br><i>P</i> = {T.p_short(pv)}", xanchor="center", yanchor="bottom")
+    T.label(fig, 2, 2, i, ymax + 0.6, f"+{c:.2f}<br><i>P</i> =<br>{T.p_short(pv)}", xanchor="center", yanchor="bottom")
 T.cats(fig, 2, 2, [lab for _, lab in CLS])
-fig.update_yaxes(title_text="Class vs plasma Ig CPM (log<sub>2</sub>)", range=[None, ymax + 4.2], row=2, col=2)
-T.note(fig, 2, 2, "open box: cell suspensions   filled box: nucleus suspensions", x=0.01, y=0.0, yanchor="bottom", color=T.INK)
+fig.update_yaxes(title_text="Class vs plasma Ig CPM (log<sub>2</sub>)", range=[None, ymax + 8.5], row=2, col=2)
+fig.update_xaxes(domain=[0, 0.41], row=2, col=1)
+fig.update_xaxes(domain=[0.53, 1.0], row=2, col=2)
+T.note(fig, 2, 2, "open box: cell suspensions<br>filled box: nucleus suspensions", x=0.01, y=0.0, yanchor="bottom", color=T.INK)
 T.letters(fig, [("a", 1, 1), ("b", 1, 2), ("c", 2, 1), ("d", 2, 2)])
 T.save(fig, OUT, "fig3_sensitivity")
 
@@ -156,7 +174,7 @@ T.save(fig, OUT, "fig3_sensitivity")
 ls = [r for r in rows("luca_samples.tsv") if r["thr"] == "1000"]
 lsum = re.search(r"^thr 1000\tsamples (\d+)\trho\(frac_mal,A\) ([\d.]+) P ([\d.e+-]+)\tmedian R ([-\d.]+)", text("luca_summary.txt"), re.M).groups()
 db = rows("doublet_samples.tsv")
-fig = T.new(2, 2, T.FULL_MM, 140, margin=(14, 3, 7, 12), horizontal_spacing=0.13, vertical_spacing=0.2)
+fig = T.new(2, 2, T.FULL_MM, 150, margin=(14, 3, 8, 14), horizontal_spacing=0.13, vertical_spacing=0.2)
 fig.add_trace(go.Scatter(x=[math.log10(num(r["A"])) for r in ls], y=[num(r["frac_mal"]) for r in ls], mode="markers",
                          marker=dict(color=T.rgba(COL["epi"], 0.6), size=4, line_width=0), showlegend=False), 1, 1)
 fig.update_xaxes(title_text="Plasma-cell Ig share of sample UMIs (log<sub>10</sub>)", row=1, col=1)
@@ -170,26 +188,26 @@ T.note(fig, 1, 2, f"median log<sub>2</sub> ratio {T.m(float(lsum[3]))}<br>(UMI-m
 fig.update_xaxes(title_text="Ig-high T/NK cells (fraction)", range=[0, 1.02], row=1, col=2)
 fig.update_yaxes(title_text="Ig-high malignant cells (fraction)", range=[0, 1.02], row=1, col=2)
 for j, (k, lab, c) in enumerate([("D1_mal", "Malignant", COL["epi"]), ("D1_tnk", "T/NK", COL["tnk"])]):
-    v = T.box(fig, 2, 1, j, [num(r[k]) for r in db], c, width=0.5, size=2.4)
-    T.label(fig, 2, 1, j + 0.3, st.median(v), T.m(st.median(v)), xanchor="left")
-T.hline(fig, 2, 1, 0)
-T.cats(fig, 2, 1, ["Malignant", "T/NK"])
-fig.update_yaxes(title_text="UMIs, Ig-high / Ig-low cells (log<sub>2</sub>)", row=2, col=1)
+    v = T.box(fig, 2, 2, j, [num(r[k]) for r in db], c, width=0.5, size=2.4)
+    T.label(fig, 2, 2, j + 0.3, st.median(v), T.m(st.median(v)), xanchor="left")
+T.hline(fig, 2, 2, 0)
+T.cats(fig, 2, 2, ["Malignant", "T/NK"])
+fig.update_yaxes(title_text="UMIs, Ig-high / Ig-low cells (log<sub>2</sub>)", row=2, col=2)
 site = {r["sample"]: r["group"] for r in rows("meta_samples.tsv") if r["def"] == "DEF4" and r["thr"] == "1000"}
 mrow = {r["sample"]: r for r in rows("meta_samples.tsv") if r["def"] == "DEF4" and r["thr"] == "1000"}
-SITES = [("primary", "Primary tumour"), ("LN_metastasis", "Lymph node metastasis"), ("other_metastasis", "Other metastasis")]
+SITES = [("primary", "Primary<br>tumour"), ("LN_metastasis", "Lymph node<br>metastasis"), ("other_metastasis", "Other<br>metastasis")]
 for i, (g, lab) in enumerate(SITES):
     sub = [mrow[s] for s in mrow if site[s] == g]
-    for j, (k, c) in enumerate([("frac_mal", COL["epi"]), ("frac_tnk", COL["tnk"])]):
+    for j, (k, c, sym) in enumerate([("frac_mal", COL["epi"], "circle"), ("frac_tnk", COL["tnk"], "square")]):
         v = [num(r[k]) for r in sub if num(r[k]) is not None]
         x = i + (j - 0.5) * 0.36
         jx = T.jitter(len(v), 0.1)
-        fig.add_trace(go.Scatter(x=[x + d for d in jx], y=v, mode="markers", marker=dict(size=2.8, color=T.rgba(c, 0.45), line_width=0), showlegend=False), 2, 2)
+        fig.add_trace(go.Scatter(x=[x + d for d in jx], y=v, mode="markers", marker=dict(size=3, color=T.rgba(c, 0.5), line_width=0, symbol=sym), showlegend=False), 2, 1)
         m = st.mean(v)
-        fig.add_trace(go.Scatter(x=[x - 0.14, x + 0.14], y=[m, m], mode="lines", line=dict(color=c, width=T.pt(1.6)), showlegend=False), 2, 2)
-T.cats(fig, 2, 2, [f"{lab}<br>(<i>n</i> = {sum(site[s] == g for s in mrow)})" for g, lab in SITES])
-fig.update_yaxes(title_text="Ig-high fraction per sample", rangemode="tozero", row=2, col=2)
-T.note(fig, 2, 2, f"<span style='color:{COL['epi']}'>●</span> malignant   <span style='color:{COL['tnk']}'>●</span> T/NK   — mean",
+        fig.add_trace(go.Scatter(x=[x - 0.14, x + 0.14], y=[m, m], mode="lines", line=dict(color=c, width=T.pt(1.6)), showlegend=False), 2, 1)
+T.cats(fig, 2, 1, [f"{lab}<br>(<i>n</i> = {sum(site[s] == g for s in mrow)})" for g, lab in SITES])
+fig.update_yaxes(title_text="Ig-high fraction per sample", rangemode="tozero", row=2, col=1)
+T.note(fig, 2, 1, f"<span style='color:{COL['epi']}'>●</span> malignant   <span style='color:{COL['tnk']}'>■</span> T/NK   — mean",
        x=0.99, y=1.0, xanchor="right", yanchor="bottom")
 T.letters(fig, [("a", 1, 1), ("b", 1, 2), ("c", 2, 1), ("d", 2, 2)])
 T.save(fig, OUT, "fig4_luca")
@@ -199,7 +217,7 @@ cl = rows("cite_lanes.tsv")
 lanes = sorted({r["lane"] for r in cl if r["sample"] == "pbmc"}, key=int)
 pats = sorted({r["patient"] for r in cl if r["lane"] in lanes}, key=lambda q: -sum(1 for l in lanes if next(r["patient"] for r in cl if r["lane"] == l) == q))
 PCOL = {q: T.SERIES[i] for i, q in enumerate(pats)}
-fig = T.new(2, 3, T.FULL_MM, 132, margin=(14, 3, 9, 8), horizontal_spacing=0.1, vertical_spacing=0.2, column_widths=[0.36, 0.34, 0.30])
+fig = T.new(2, 3, T.FULL_MM, 150, margin=(14, 3, 10, 9), horizontal_spacing=0.1, vertical_spacing=0.2, column_widths=[0.36, 0.34, 0.30])
 last = {}
 for ln in lanes:
     g = {r["sample"]: num(r["ig_cpm"]) for r in cl if r["lane"] == ln and r["class"] == "tnk"}
@@ -208,19 +226,19 @@ for ln in lanes:
                              line=dict(color=T.rgba(PCOL[pat], 0.8), width=T.pt(0.8)), marker=dict(size=3.5, color=PCOL[pat]), showlegend=False), 1, 1)
     last.setdefault(pat, []).append(g.get("pbmc"))
 for i, q in enumerate(pats):
-    T.label(fig, 1, 1, 2.08, math.log10(st.median(last[q])), f"Patient {i + 1}<br>({len(last[q])} runs)", color=PCOL[q], xanchor="left")
+    T.label(fig, 1, 1, 2.08, math.log10(st.median(last[q])), f"Patient {i + 1}<br>({len(last[q])} runs)", color=T.text_col(PCOL[q]), xanchor="left")
 fig.update_xaxes(tickvals=[0, 1, 2], ticktext=["Tumour", "Normal lung", "Blood"], range=[-0.25, 2.75], row=1, col=1)
 fig.update_yaxes(type="log", title_text="T/NK Ig CPM (pooled cells per run)", tickvals=[2000, 3000, 5000, 10000, 20000, 30000],
                  ticktext=["2k", "3k", "5k", "10k", "20k", "30k"], row=1, col=1)
-SAMP = [("tumor", "Tumour", COL["epi"]), ("normal", "Normal lung", COL["fib"]), ("pbmc", "Blood", COL["tnk"])]
+SAMP = [("tumor", "Tumour", COL["epi"], "circle", "●"), ("normal", "Normal lung", COL["fib"], "square", "■"), ("pbmc", "Blood", COL["tnk"], "triangle-up", "▲")]
 for i, (k, lab) in enumerate([("epithelial", "Epithelial"), ("tnk", "T/NK")]):
-    for j, (s, sl_, c) in enumerate(SAMP):
+    for j, (s, sl_, c, sym, _) in enumerate(SAMP):
         v = [num(r["L_vs_lane_plasma"]) for r in cl if r["sample"] == s and r["class"] == k]
-        T.box(fig, 1, 2, i + (j - 1) * 0.28, v, c, width=0.24, size=2.6)
+        T.box(fig, 1, 2, i + (j - 1) * 0.28, v, c, width=0.24, size=3, symbol=sym)
 T.hband(fig, 1, 2)
 T.cats(fig, 1, 2, ["Epithelial", "T/NK"])
 fig.update_yaxes(title_text="<i>L</i> vs tissue plasma cells of the run", row=1, col=2)
-T.note(fig, 1, 2, "   ".join(f"<span style='color:{c}'>■</span> {lab}" for _, lab, c in SAMP), x=0.5, y=1.02, xanchor="center", yanchor="bottom")
+T.note(fig, 1, 2, "   ".join(f"<span style='color:{c}'>{g}</span> {lab}" for _, lab, c, _, g in SAMP), x=0.5, y=1.02, xanchor="center", yanchor="bottom")
 share = re.findall(r"C2 tag share lane (\d+)\tCD138 [^\t]+\tCD38 plasma ([\d.]+) T/NK ([\d.]+) epithelial ([\d.]+)", text("cite_summary.txt"))
 for j, (lab, c) in enumerate([("Plasma", COL["plasma"]), ("T/NK", COL["tnk"]), ("Epithelial", COL["epi"])]):
     T.box(fig, 1, 3, j, [float(x[1 + j]) for x in share], c, width=0.6, size=3)
@@ -236,7 +254,7 @@ for r in tp:
 labs = sorted(((num(r["logK_epi_pl"]), r["tissue_general"].replace("respiratory system", "trachea")) for r in tp), reverse=True)
 yl = []
 for y, t in labs:
-    yl.append(min(y, yl[-1] - 0.22) if yl else y)
+    yl.append(min(y, yl[-1] - 0.3) if yl else y)
     T.label(fig, 2, 1, 1.06, yl[-1], t, xanchor="left")
 pts = re.search(r"^P1 median D ([-\d.]+), D<0 in \d+% \((\d+)/(\d+)\), sign test P ([\d.e+-]+)", text("plate_summary.txt"), re.M).groups()
 T.note(fig, 2, 1, f"median difference {T.m(float(pts[0]))}<br>{pts[1]} of {pts[2]} pairs lower in plate", x=0.98, xanchor="right")
@@ -248,22 +266,22 @@ for j, pf in enumerate(["droplet", "plate"]):
     v = [num(r["logK_epi"]) for r in lu if r["plat"] == pf]
     v = T.box(fig, 2, 2, j, [x for x in v if x is not None], COL["epi"], width=0.5, size=2.6)
     T.label(fig, 2, 2, j + 0.3, st.median(v), T.m(st.median(v)), xanchor="left")
-    for k, (key, c) in enumerate([("ighigh_epi", COL["epi"]), ("ighigh_tnk", COL["tnk"])]):
+    for k, (key, c, sym) in enumerate([("ighigh_epi", COL["epi"], "circle"), ("ighigh_tnk", COL["tnk"], "square")]):
         hv = [num(r[key]) for r in lu if r["plat"] == pf and num(r[key]) is not None]
-        T.box(fig, 2, 3, j + (k - 0.5) * 0.36, hv, c, width=0.3, size=2.4)
+        T.box(fig, 2, 3, j + (k - 0.5) * 0.36, hv, c, width=0.3, size=2.8, symbol=sym)
 p2 = re.search(r"^P2 LuCA: plate units (\d+), droplet units (\d+);.*Mann-Whitney P ([\d.e+-]+)", text("plate_summary.txt"), re.M).groups()
-T.note(fig, 2, 2, f"Mann-Whitney <i>P</i> = {T.fmt_p(float(p2[2]))}", x=0.02, y=0.02, yanchor="bottom")
+T.note(fig, 2, 2, f"Mann-Whitney<br><i>P</i> = {T.fmt_p(float(p2[2]))}", x=0.98, y=0.98, xanchor="right", yanchor="top")
 T.cats(fig, 2, 2, [f"Droplet<br>(<i>n</i> = {p2[1]})", f"Plate<br>(<i>n</i> = {p2[0]})"])
 fig.update_yaxes(title_text="Malignant / plasma-cell Ig CPM (log<sub>10</sub>)", row=2, col=2)
 T.cats(fig, 2, 3, ["Droplet", "Plate"])
 fig.update_yaxes(title_text="Ig-high fraction per sample", rangemode="tozero", row=2, col=3)
-T.note(fig, 2, 3, f"<span style='color:{COL['epi']}'>■</span> malignant   <span style='color:{COL['tnk']}'>■</span> T/NK",
+T.note(fig, 2, 3, f"<span style='color:{COL['epi']}'>●</span> malignant   <span style='color:{COL['tnk']}'>■</span> T/NK",
        x=0.98, y=1.0, xanchor="right", yanchor="bottom")
 T.letters(fig, [("a", 1, 1), ("b", 1, 2), ("c", 1, 3), ("d", 2, 1), ("e", 2, 2), ("f", 2, 3)])
 T.save(fig, OUT, "fig5_cite")
 
 # ---------------- Figure 6: SCLC libraries and cell lines ----------------
-fig = T.new(1, 3, T.FULL_MM, 64, margin=(14, 3, 7, 13), horizontal_spacing=0.1, column_widths=[0.26, 0.40, 0.34])
+fig = T.new(1, 3, T.FULL_MM, 72, margin=(14, 3, 7, 16), horizontal_spacing=0.1, column_widths=[0.26, 0.40, 0.34])
 a4 = {r["sample"]: r for r in rows("sclc_libraries.tsv")}
 a5 = {r["sample"]: r for r in rows("sclc_noDERL3_libraries.tsv")}
 libs = [s for s in a4 if int(a4[s]["tumour"]) >= 20 and int(a4[s]["plasma"]) >= 10]
@@ -276,13 +294,13 @@ for s in libs:
                              showlegend=False), 1, 1)
     ends.setdefault(pt_, []).append(y[1])
 for pt_, v in ends.items():
-    T.label(fig, 1, 1, 1.06, st.mean(v), f"Patient {pt_[1]}", color=PC[pt_], xanchor="left")
+    T.label(fig, 1, 1, 1.06, st.mean(v), f"Patient {pt_[1]}", color=T.text_col(PC[pt_]), xanchor="left")
 T.hband(fig, 1, 1)
 fig.update_xaxes(tickvals=[0, 1], ticktext=["4 plasma<br>markers", "without<br><i>DERL3</i>"], range=[-0.2, 1.55], row=1, col=1)
 fig.update_yaxes(title_text="<i>L</i>, tumour vs plasma cells", row=1, col=1)
 cell = [r for r in rows("rna_lines.tsv") if num(r["ig_rna_tpm"]) is not None]
 lt = lambda v: math.log10(v + 0.01)
-GRP = [("Myeloma", "Myeloma", COL["plasma"]), ("BLymphoma", "B lymphoma", COL["B"]), ("Carcinoma", "Carcinoma", COL["epi"]), ("Other", "Other<br>lineages", "#00CC96")]
+GRP = [("Myeloma", "Myeloma", COL["plasma"]), ("BLymphoma", "B<br>lymphoma", COL["B"]), ("Carcinoma", "Carcinoma", COL["epi"]), ("Other", "Other<br>lineages", "#00CC96")]
 labs = []
 for j, (g, lab, c) in enumerate(GRP):
     v = [lt(num(r["ig_rna_tpm"])) for r in cell if r["group"] == g]
@@ -304,7 +322,7 @@ fig.add_trace(go.Histogram(x=ref, xbins=dict(start=-0.4, end=1.0, size=0.05), ma
                            showlegend=False), 1, 3)
 fig.add_vline(x=rho_ig, line=dict(color=COL["tnk"], width=T.pt(1.2)), opacity=1, row=1, col=3)
 fig.add_annotation(x=rho_ig, y=1, xref="x3", yref="y3 domain", xanchor="left", yanchor="top", xshift=3, showarrow=False, align="left",
-                   text=f"<span style='color:{COL['tnk']}'>Ig constant</span><br><i>ρ</i> = {T.m(rho_ig)}, percentile {pct:.0f}", font=dict(size=T.SIZE_TICK))
+                   text=f"<span style='color:{T.text_col(COL['tnk'])}'>Ig constant</span><br><i>ρ</i> = {T.m(rho_ig)}<br>percentile {pct:.0f}", font=dict(size=T.SIZE_TICK))
 T.note(fig, 1, 3, f"genes with matched<br>RNA variation<br>(<i>n</i> = {int(n_ref):,})", x=0.33, y=0.62, color=T.INK)
 fig.update_xaxes(title_text="Spearman <i>ρ</i>, protein vs RNA", range=[-0.4, 1.0], row=1, col=3)
 fig.update_yaxes(title_text="Genes", row=1, col=3)
@@ -314,13 +332,13 @@ T.save(fig, OUT, "fig6_lines")
 # ---------------- Figure 7: xenografts and Ig locus chromatin ----------------
 xr = [r for r in rows("xeno_samples.tsv") if r["eligible"] == "true"]
 xsum = text("pdx_summary.txt")
-fig = T.new(2, 3, T.FULL_MM, 135, margin=(14, 3, 8, 8), horizontal_spacing=0.11, vertical_spacing=0.27)
+fig = T.new(2, 3, T.FULL_MM, 160, margin=(14, 3, 12, 9), horizontal_spacing=0.11, vertical_spacing=0.27)
 lx = lambda v: math.log10(v + 0.01)
 HOST = [("Nude", lambda r: r["host"] == "nude"), ("NSG or<br>NOD/SCID", lambda r: r["host"] != "nude")]
 for i, (lab, f) in enumerate(HOST):
     sub = [r for r in xr if f(r)]
-    for j, (k, c) in enumerate([("human_Ig_CPM", COL["human"]), ("mouse_Ig_CPM", COL["mouse"])]):
-        T.box(fig, 1, 1, i + (j - 0.5) * 0.4, [lx(float(r[k])) for r in sub], c, width=0.34, size=2.8)
+    for j, (k, c, sym) in enumerate([("human_Ig_CPM", COL["human"], "circle"), ("mouse_Ig_CPM", COL["mouse"], "square")]):
+        T.box(fig, 1, 1, i + (j - 0.5) * 0.4, [lx(float(r[k])) for r in sub], c, width=0.34, size=3, symbol=sym)
 hcc = [lx(float(r["human_Ig_CPM"])) for r in xr if r["series"] == "GSE222791" and float(r["human_Ig_CPM"]) > 10]
 if hcc:
     hx = [i for i, (_, f) in enumerate(HOST) if any(f(r) for r in xr if r["series"] == "GSE222791")][0]
@@ -330,7 +348,7 @@ T.hline(fig, 1, 1, math.log10(pmed))
 T.label(fig, 1, 1, 1.55, math.log10(pmed), "patient epithelial median", color=T.INK, xanchor="right", yanchor="bottom", yshift=1)
 T.cats(fig, 1, 1, [lab for lab, _ in HOST])
 fig.update_yaxes(title_text="log<sub>10</sub>(Ig CPM + 0.01), human tumour cells", range=[-2.2, 3.2], row=1, col=1)
-T.note(fig, 1, 1, f"<span style='color:{COL['human']}'>■</span> human Ig   <span style='color:{COL['mouse']}'>■</span> mouse Ig", x=0.5, y=1.0,
+T.note(fig, 1, 1, f"<span style='color:{COL['human']}'>●</span> human Ig   <span style='color:{COL['mouse']}'>■</span> mouse Ig", x=0.5, y=1.0,
        xanchor="center", yanchor="bottom")
 nude = [r for r in xr if r["host"] == "nude" and int(r["mouse_cells"]) > 0]
 fig.add_trace(go.Scatter(x=[100 * int(r["mouse_plasma"]) / int(r["mouse_cells"]) for r in nude], y=[lx(float(r["mouse_Ig_CPM"])) for r in nude], mode="markers",
@@ -346,30 +364,34 @@ for m in re.finditer(r"^exploratory (\S+)\tlines (\d+)\tIGH-JCmu active (\d+)", 
 for m in re.finditer(r"^(B_positive_control|carcinoma|other)\tlines (\d+)\tactive Ig loci (\d+)", cs, re.M):
     chrom[m.group(1)][1] = int(m.group(3))
 CH = [("B_positive_control", "B cell<br>lines"), ("carcinoma", "Carcinoma<br>lines"), ("other", "Other<br>lines")]
-for j, (idx, nm, c) in enumerate([(1, "<i>IGK</i> and <i>IGH</i> (pre-specified)", COL["plasma"]), (2, "<i>IGH</i> J-Cμ (exploratory)", COL["B"])]):
+# exploratory bars carry a hatch as well as a different colour; counts written vertically above each bar
+for j, (idx, nm, c, pat) in enumerate([(1, "<i>IGK</i> and <i>IGH</i> (pre-specified)", COL["plasma"], ""),
+                                       (2, "<i>IGH</i> J-Cμ (exploratory)", COL["B"], "/")]):
     xs = [i + (j - 0.5) * 0.38 for i in range(3)]
     ys = [100 * chrom[k][idx] / chrom[k][0] for k, _ in CH]
-    fig.add_trace(go.Bar(x=xs, y=ys, width=0.36, marker=dict(color=c, line_width=0), showlegend=False,
-                         text=[f"{chrom[k][idx]}/{chrom[k][0]}" for k, _ in CH], textposition="outside", textfont=dict(size=T.SIZE_TICK),
-                         cliponaxis=False), 1, 3)
+    fig.add_trace(go.Bar(x=xs, y=ys, width=0.36, marker=dict(color=c, line_width=0, pattern=dict(shape=pat, fgcolor="white", size=5, solidity=0.3)),
+                         name=nm, showlegend=True, legend="legend2",
+                         text=[f"{chrom[k][idx]}/{chrom[k][0]}" for k, _ in CH], textposition="outside", textangle=-90,
+                         textfont=dict(size=T.SIZE_TICK, color=T.INK), cliponaxis=False), 1, 3)
 T.cats(fig, 1, 3, [lab for _, lab in CH])
-fig.update_yaxes(title_text="Cell lines with accessible elements (%)", range=[0, 112], row=1, col=3)
-T.note(fig, 1, 3, f"<span style='color:{COL['plasma']}'>■</span> <i>IGK</i> and <i>IGH</i> (pre-specified)<br>"
-                  f"<span style='color:{COL['B']}'>■</span> <i>IGH</i> J-Cμ (exploratory)", x=0.99, y=1.0, xanchor="right", yanchor="bottom")
+fig.update_yaxes(title_text="Cell lines with accessible elements (%)", range=[0, 135], tickvals=[0, 50, 100], row=1, col=3)
+T.legend_in(fig, 1, 3, x=1.0, y=1.0, xanchor="right", yanchor="bottom", which="legend2")
 ag = [r for r in rows("atac_groups.tsv") if r["sample"].startswith("CRC")]
 crc = sorted({r["sample"] for r in ag}, key=lambda s: int(s.split("-")[1]))
-GR = [("epithelial", "Tumour epithelial", COL["epi"]), ("T_NK", "T and NK", COL["tnk"]), ("B_lineage", "B lineage", COL["plasma"])]
-for col, el, lab in [(1, "IGH-JCmu", "<i>IGH</i> J-Cμ"), (2, "IGK-JC", "<i>IGK</i> J-C"), (3, "IGL-JC", "<i>IGL</i> J-C")]:
-    for j, (gname, nm, c) in enumerate(GR):
+GR = [("epithelial", "Tumour epithelial", COL["epi"], "circle", "●"), ("T_NK", "T and NK", COL["tnk"], "square", "■"),
+      ("B_lineage", "B lineage", COL["plasma"], "triangle-up", "▲")]
+# panel order follows the text: IGH (d), IGL (e), IGK (f)
+for col, el, lab in [(1, "IGH-JCmu", "<i>IGH</i> J-Cμ"), (2, "IGL-JC", "<i>IGL</i> J-C"), (3, "IGK-JC", "<i>IGK</i> J-C")]:
+    for j, (gname, nm, c, sym, _) in enumerate(GR):
         sub = {r["sample"]: float(r["E"]) for r in ag if r["element"] == el and r["group"] == gname}
         fig.add_trace(go.Scatter(x=[i + (j - 1) * 0.22 for i in range(len(crc))], y=[sub[s] for s in crc], mode="markers",
-                                 marker=dict(size=5, color=c, line=dict(color="white", width=0.5)), showlegend=False), 2, col)
+                                 marker=dict(size=6, color=c, symbol=sym, line=dict(color="white", width=0.5)), showlegend=False), 2, col)
     T.hline(fig, 2, col, 1, dash="dot")
     T.title(fig, 2, col, lab)
     fig.update_xaxes(tickvals=list(range(len(crc))), ticktext=[f"CRC-{s.split('-')[1]}" for s in crc], range=[-0.5, len(crc) - 0.5], row=2, col=col)
     fig.update_yaxes(type="log", tickvals=[0.3, 1, 3, 10, 30], ticktext=["0.3", "1", "3", "10", "30"], range=[math.log10(0.25), math.log10(70)], row=2, col=col)
 fig.update_yaxes(title_text="Fragments / random windows", row=2, col=1)
-T.note(fig, 2, 3, "   ".join(f"<span style='color:{c}'>●</span> {nm}" for _, nm, c in GR), x=1.0, y=1.2, xanchor="right", yanchor="bottom")
+T.note(fig, 2, 3, "   ".join(f"<span style='color:{c}'>{g}</span> {nm}" for _, nm, c, _, g in GR), x=1.0, y=1.17, xanchor="right", yanchor="bottom")
 T.letters(fig, [("a", 1, 1), ("b", 1, 2), ("c", 1, 3), ("d", 2, 1), ("e", 2, 2), ("f", 2, 3)])
 T.save(fig, OUT, "fig7_xeno_atac")
 
@@ -379,17 +401,17 @@ ig = next(r for r in g if r["gene"].startswith("Ig constant"))
 sd0, rho_ig = float(ig["rna_sd"]), float(ig["rho"])
 ref = [float(r["rho"]) for r in g if not r["gene"].startswith("Ig") and num(r["rho"]) is not None and 0.75 * sd0 <= float(r["rna_sd"]) <= 1.33 * sd0]
 allg = [float(r["rho"]) for r in g if not r["gene"].startswith("Ig") and num(r["rho"]) is not None]
-fig = T.new(1, 2, T.ONEHALF_MM, 55, margin=(14, 3, 7, 11), horizontal_spacing=0.16)
+fig = T.new(1, 2, T.FULL_MM, 66, margin=(14, 3, 9, 12), horizontal_spacing=0.13)
 for c, (v, nm) in enumerate([(allg, "All genes"), (ref, "Genes with matched RNA variation")], start=1):
     fig.add_trace(go.Histogram(x=v, xbins=dict(start=-0.6, end=1.0, size=0.04), marker=dict(color=T.rgba(COL["epi"], 0.3 if c == 1 else 0.6),
                                line=dict(color="white", width=T.pt(0.4))), showlegend=False), 1, c)
     fig.add_vline(x=rho_ig, line=dict(color=COL["tnk"], width=T.pt(1.2)), opacity=1, row=1, col=c)
     T.title(fig, 1, c, f"{nm} (<i>n</i> = {len(v):,})")
     fig.update_xaxes(title_text="Spearman <i>ρ</i>, protein vs RNA", row=1, col=c)
-fig.add_annotation(x=rho_ig, y=1, xref="x", yref="y domain", xanchor="left", yanchor="top", xshift=3, showarrow=False, align="left",
-                   text=f"<span style='color:{COL['tnk']}'>Ig constant</span><br><i>ρ</i> = {T.m(rho_ig)}", font=dict(size=T.SIZE_TICK))
+fig.add_annotation(x=rho_ig, y=1, xref="x", yref="y domain", xanchor="right", yanchor="top", xshift=-3, showarrow=False, align="right",
+                   text=f"<span style='color:{T.text_col(COL['tnk'])}'>Ig constant</span><br><i>ρ</i> = {T.m(rho_ig)}", font=dict(size=T.SIZE_TICK))
 fig.update_yaxes(title_text="Genes", row=1, col=1)
-T.letters(fig, [("a", 1, 1), ("b", 1, 2)], dy_mm=4)
+T.letters(fig, [("a", 1, 1), ("b", 1, 2)], dy_mm=4.5)
 T.save(fig, OUT, "figS1_procan")
 
 # ---------------- Figure 8: every test against the two predictions ----------------
@@ -437,7 +459,7 @@ SC = [
      f"{T.m(min(atac_lr['IGK-JC']))} to {T.m(max(atac_lr['IGK-JC']))}"),
 ]
 nr = len(SC)
-fig = T.new(nr, 1, T.FULL_MM, 8 * nr + 24, margin=(62, 22, 14, 6), vertical_spacing=0.022)
+fig = T.new(nr, 1, T.FULL_MM, 11 * nr + 24, margin=(64, 24, 15, 6), vertical_spacing=0.03)
 AMB, INT = T.rgba(COL["epi"], 0.3), T.rgba(COL["tnk"], 0.3)
 for i, (grp, lab, vals, amb, intr, rng, lg, vt) in enumerate(SC, start=1):
     tf = (lambda v: math.log10(v)) if lg else (lambda v: v)
@@ -451,7 +473,7 @@ for i, (grp, lab, vals, amb, intr, rng, lg, vt) in enumerate(SC, start=1):
     fig.add_trace(go.Scatter(x=[tf(v) for v in vals], y=[0.5] * len(vals), mode="markers",
                              marker=dict(size=6, color=T.INK, line=dict(color="white", width=0.6)), showlegend=False), i, 1)
     ticks = dict(tickvals=[-3, -2, -1, 0, 1, 2], ticktext=["0.001", "0.01", "0.1", "1", "10", "100"]) if lg else {}
-    fig.update_xaxes(range=[lo, hi], showline=True, ticklen=2, tickfont=dict(size=T.pt(5.5)), **ticks, row=i, col=1)
+    fig.update_xaxes(range=[lo, hi], showline=True, ticklen=2, tickfont=dict(size=T.SIZE_TICK), **ticks, row=i, col=1)
     fig.update_yaxes(range=[0, 1], visible=False, row=i, col=1)
     xd, yd = T.domain(fig, i, 1)
     fig.add_annotation(text=lab, xref="paper", yref="paper", x=xd[0] - 0.01, y=(yd[0] + yd[1]) / 2, xanchor="right", yanchor="middle",
@@ -460,7 +482,7 @@ for i, (grp, lab, vals, amb, intr, rng, lg, vt) in enumerate(SC, start=1):
                        showarrow=False, font=dict(size=T.SIZE_TICK))
     if grp:
         W = fig.layout.width - fig.layout.margin.l - fig.layout.margin.r
-        fig.add_annotation(text=f"<b>{grp}</b>", xref="paper", yref="paper", x=-T.mm(60) / W, y=yd[1], xanchor="left", yanchor="bottom",
+        fig.add_annotation(text=f"<b>{grp}</b>", xref="paper", yref="paper", x=-T.mm(62) / W, y=yd[1], xanchor="left", yanchor="bottom",
                            yshift=1, showarrow=False, font=dict(size=T.SIZE_TICK))
 fig.add_annotation(text=f"<span style='color:{T.rgba(COL['epi'], 0.6)}'>■</span> range predicted by ambient plasma-cell RNA   "
                         f"<span style='color:{T.rgba(COL['tnk'], 0.6)}'>■</span> range predicted by intrinsic Ig   ● observed",
@@ -468,7 +490,7 @@ fig.add_annotation(text=f"<span style='color:{T.rgba(COL['epi'], 0.6)}'>■</spa
 T.save(fig, OUT, "fig8_scorecard")
 
 # ---------------- Figure S2: Ig observed against Ig expected from plasma-marker transcripts ----------------
-fig = T.new(1, 5, T.FULL_MM, 50, margin=(14, 3, 8, 12), horizontal_spacing=0.035, shared_yaxes=True)
+fig = T.new(1, 5, T.FULL_MM, 62, margin=(14, 3, 11, 15), horizontal_spacing=0.035, shared_yaxes=True)
 for i, (k, lab) in enumerate(CLS, start=1):
     sub = [r for r in w if r["class"] == k and num(r["L"]) is not None]
     obs = [float(r["ig_umi"]) + 0.5 for r in sub]
@@ -478,13 +500,13 @@ for i, (k, lab) in enumerate(CLS, start=1):
     for d, dash in ((0, "solid"), (1, "dot"), (-1, "dot"), (2, "dash")):
         fig.add_trace(go.Scatter(x=[-0.5, 6.5], y=[-0.5 + d * math.log10(2), 6.5 + d * math.log10(2)], mode="lines",
                                  line=dict(color=COL["tnk"] if d == 2 else T.INK, width=T.LINE, dash=dash), showlegend=False), 1, i)
-    T.title(fig, 1, i, f"{lab} (<i>n</i> = {len(sub):,})")
+    T.title(fig, 1, i, f"{lab}<br>(<i>n</i> = {len(sub):,})")
     fig.update_xaxes(range=[-0.5, 6.2], tickvals=[0, 2, 4, 6], ticktext=["1", "10<sup>2</sup>", "10<sup>4</sup>", "10<sup>6</sup>"], row=1, col=i)
     fig.update_yaxes(range=[-0.5, 6.2], tickvals=[0, 2, 4, 6], ticktext=["1", "10<sup>2</sup>", "10<sup>4</sup>", "10<sup>6</sup>"], row=1, col=i)
 fig.update_yaxes(title_text="Ig UMIs observed", row=1, col=1)
 fig.add_annotation(text="Ig UMIs expected from plasma-marker UMIs at the plasma-cell ratio of the sample", xref="paper", yref="paper", x=0.5, y=0,
-                   yshift=-T.mm(8), xanchor="center", yanchor="top", showarrow=False, font=dict(size=T.SIZE_TITLE))
-T.note(fig, 1, 5, f"— <i>L</i> = 0<br>··· <i>L</i> = ±1<br><span style='color:{COL['tnk']}'>- -</span> <i>L</i> = 2", x=0.97, y=0.03, xanchor="right", yanchor="bottom")
+                   yshift=-T.mm(9), xanchor="center", yanchor="top", showarrow=False, font=dict(size=T.SIZE_TITLE))
+T.note(fig, 1, 1, f"— <i>L</i> = 0<br>··· <i>L</i> = ±1<br><span style='color:{COL['tnk']}'>- -</span> <i>L</i> = 2", x=0.04, y=0.98, xanchor="left", yanchor="top")
 T.save(fig, OUT, "figS2_dilution")
 
 # ---------------- Figure S3: accessibility tracks over the Ig J-C elements ----------------
@@ -495,8 +517,8 @@ for r in ag:
     if r["element"] == "IGH-JCmu":
         tot[r["group"]] = tot.get(r["group"], 0) + float(r["fragments"])
 EL = [("IGH-JCmu", "<i>IGH</i>"), ("IGK-JC", "<i>IGK</i>"), ("IGL-JC", "<i>IGL</i>")]
-GT = [("B_lineage", "B lineage", COL["plasma"]), ("T_NK", "T and NK", COL["tnk"]), ("epithelial", "Tumour epithelial", COL["epi"])]
-fig = T.new(4, 3, T.FULL_MM, 100, margin=(20, 3, 8, 12), horizontal_spacing=0.06, vertical_spacing=0.035, row_heights=[0.27, 0.27, 0.27, 0.19])
+GT = [("B_lineage", "B lineage", COL["plasma"]), ("T_NK", "T and NK", COL["tnk"]), ("epithelial", "Tumour<br>epithelial", COL["epi"])]
+fig = T.new(4, 3, T.FULL_MM, 120, margin=(26, 3, 12, 14), horizontal_spacing=0.07, vertical_spacing=0.035, row_heights=[0.27, 0.27, 0.27, 0.19])
 el_win = {m.group(1): (int(m.group(3)), int(m.group(4))) for m in re.finditer(r"^element (\S+) (chr\w+):(\d+)-(\d+)", asum, re.M)}
 for c, (el, ename) in enumerate(EL, start=1):
     cov = {}
@@ -523,14 +545,15 @@ for c, (el, ename) in enumerate(EL, start=1):
         fig.add_shape(type="rect", x0=a, x1=b, y0=0.35, y1=0.65, xref=f"x{9 + c}", yref=f"y{9 + c}", fillcolor=T.INK, line_width=0)
     for r in [r for r in gs if r["gene"] in ("IGHM", "IGHD", "IGKC", "IGLC1", "IGLC7")]:
         fig.add_annotation(x=(int(r["start"]) + int(r["end"])) / 2e6, y=0.7, xref=f"x{9 + c}", yref=f"y{9 + c}", text=f"<i>{r['gene']}</i>",
-                           showarrow=False, yanchor="bottom", font=dict(size=T.pt(5.5)))
+                           showarrow=False, yanchor="bottom", font=dict(size=T.SIZE_TICK))
     fig.update_yaxes(range=[0, 1.6], visible=False, row=4, col=c)
     lo_, hi_ = min(starts) / 1e6, max(starts) / 1e6
     fig.update_xaxes(range=[lo_, hi_], nticks=4, tickformat=".2f", title_text=f"{ename} region, chr{asum.split(el)[1].split()[0].split(':')[0][3:]} (Mb)",
                      row=4, col=c)
     T.title(fig, 1, c, f"{ename} J-C{'μ' if el == 'IGH-JCmu' else ''} element")
-fig.add_annotation(text="Fragments per million fragments of the group, four colorectal cancers", xref="paper", yref="paper", x=0, y=0.5,
-                   xshift=-T.mm(16), textangle=-90, showarrow=False, font=dict(size=T.SIZE_TITLE))
+fig.add_annotation(text="Fragments per million fragments of the group,<br>four colorectal cancers", xref="paper", yref="paper", x=0, y=0.5,
+                   xshift=-T.mm(21), textangle=-90, showarrow=False, font=dict(size=T.SIZE_TITLE))
+T.letters(fig, [("a", 1, 1), ("b", 1, 2), ("c", 1, 3)], dx_mm=8, dy_mm=5)
 T.save(fig, OUT, "figS3_tracks")
 
 print("figures written")

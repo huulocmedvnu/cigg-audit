@@ -2,7 +2,7 @@
 
 Plotly lays out in CSS pixels (96 per inch) and its PDF export maps 1 px to 0.75 pt, so sizes given here in mm and pt
 come out at exactly that physical size in the PDF and SVG files."""
-import math
+import math, re
 import plotly.graph_objects as go
 import plotly.io as pio
 from plotly.subplots import make_subplots
@@ -23,9 +23,10 @@ def pt(x):
 
 
 FONT = "Arial, Helvetica, Liberation Sans, sans-serif"
-SIZE_LETTER = pt(8.5)
-SIZE_TITLE = pt(7)
-SIZE_TICK = pt(6.5)
+SIZE_LETTER = pt(10)
+SIZE_TITLE = pt(8)
+SIZE_TICK = pt(8)
+SIZE_MIN = pt(8)  # smallest lettering at print size, sub- and superscripts included
 INK = "#222222"
 REF = "#666666"
 LINE = pt(0.75)
@@ -49,6 +50,31 @@ CLASS_COL = {"Epi": COL["epi"], "Tnk": COL["tnk"], "Fib": COL["fib"], "Endo": CO
 SERIES = ["#636EFA", "#EF553B", "#00CC96", "#AB63FA", "#FFA15A", "#19D3F3"]  # unordered groups (patients, profiles)
 
 
+def _lum(rgb):
+    c = [v / 255 for v in rgb]
+    c = [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+
+def contrast(hex_, bg="#FFFFFF"):
+    """WCAG contrast ratio of a colour against the background."""
+    a, b = (_lum([int(h.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]) for h in (hex_, bg))
+    return (max(a, b) + 0.05) / (min(a, b) + 0.05)
+
+
+def text_col(hex_, target=4.6):
+    """Darker shade of the same hue with a contrast of at least 4.5:1 on white, for lettering in a data colour."""
+    import colorsys
+    h = hex_.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    hh, ll, ss = colorsys.rgb_to_hls(r, g, b)
+    while True:
+        out = "#" + "".join(f"{round(v * 255):02X}" for v in colorsys.hls_to_rgb(hh, ll, ss))
+        if contrast(out) >= target or ll <= 0:
+            return out
+        ll -= 0.01
+
+
 def rgba(hex_, a):
     h = hex_.lstrip("#")
     return f"rgba({int(h[0:2], 16)},{int(h[2:4], 16)},{int(h[4:6], 16)},{a})"
@@ -58,8 +84,9 @@ def new(rows, cols, w_mm, h_mm, margin=(14, 3, 6, 12), **kw):
     """margin (left, right, top, bottom) in mm."""
     fig = make_subplots(rows=rows, cols=cols, **kw)
     l, r, t, b = (mm(x) for x in margin)
+    # whole pixels, height a multiple of 4 px: other heights make the PDF export spill onto a blank second page
     fig.update_layout(
-        width=mm(w_mm), height=mm(h_mm), margin=dict(l=l, r=r, t=t, b=b, autoexpand=False),
+        width=round(mm(w_mm)), height=4 * math.floor(mm(h_mm) / 4), margin=dict(l=l, r=r, t=t, b=b, autoexpand=False),
         template="simple_white", font=dict(family=FONT, size=SIZE_TICK, color=INK),
         showlegend=False, plot_bgcolor="white", paper_bgcolor="white",
         legend=dict(font=dict(size=SIZE_TICK), bgcolor="rgba(0,0,0,0)", itemwidth=30, tracegroupgap=0),
@@ -137,7 +164,7 @@ def quartiles(v):
     return q(0.25), q(0.5), q(0.75)
 
 
-def box(fig, row, col, x, values, color, width=0.55, points=True, size=2.6, alpha=0.55, fill=0.12, name=None, legend=False):
+def box(fig, row, col, x, values, color, width=0.55, points=True, size=2.6, alpha=0.55, fill=0.12, name=None, legend=False, symbol="circle"):
     """Box (median, IQR, 1.5 IQR whiskers) at numeric position x, with the individual values as a jittered strip."""
     v = [y for y in values if y is not None and math.isfinite(y)]
     if not v:
@@ -155,8 +182,8 @@ def box(fig, row, col, x, values, color, width=0.55, points=True, size=2.6, alph
         xs = [0.0] * len(v)
         for k, i in enumerate(o):
             xs[i] = x + jx[k]
-        fig.add_trace(go.Scatter(x=xs, y=v, mode="markers", marker=dict(size=size, color=rgba(color, alpha), line_width=0),
-                                 showlegend=False, hoverinfo="skip"), row, col)
+        fig.add_trace(go.Scatter(x=xs, y=v, mode="markers", marker=dict(size=size, color=rgba(color, alpha), line_width=0,
+                                 symbol=symbol), showlegend=False, hoverinfo="skip"), row, col)
     return v
 
 
@@ -168,8 +195,38 @@ def legend_top(fig, x=0, y=1.0, xref="paper", yanchor="bottom"):
     fig.update_layout(showlegend=True, legend=dict(orientation="h", x=x, y=y, xanchor="left", yanchor=yanchor, xref=xref))
 
 
+def _fix_scripts(t):
+    """Plotly sets sub- and superscripts at 70% of the text size; hold them at the minimum lettering size."""
+    if not isinstance(t, str):
+        return t
+    return re.sub(r"<(sub|sup)>(.*?)</\1>", lambda m_: f"<{m_.group(1)}><span style='font-size:{SIZE_MIN:.3f}px'>{m_.group(2)}</span></{m_.group(1)}>", t)
+
+
+def _fix_axis(a):
+    if a.title and a.title.text:
+        a.title.text = _fix_scripts(a.title.text)
+    if a.ticktext:
+        a.ticktext = [_fix_scripts(t) for t in a.ticktext]
+
+
+def _one_page(path):
+    """Fail loudly if the PDF export produced more than one page."""
+    with open(path, "rb") as fh:
+        n = len(re.findall(rb"/Type\s*/Page[^s]", fh.read()))
+    if n != 1:
+        raise RuntimeError(f"{path}: {n} pages")
+
+
 def save(fig, out, name):
+    for an in fig.layout.annotations:
+        an.text = _fix_scripts(an.text)
+    fig.for_each_xaxis(_fix_axis)
+    fig.for_each_yaxis(_fix_axis)
+    for tr in fig.data:
+        if getattr(tr, "text", None) is not None and not isinstance(tr.text, str):
+            tr.text = [_fix_scripts(t) for t in tr.text]
     fig.write_image(f"{out}/{name}.pdf")
+    _one_page(f"{out}/{name}.pdf")
     fig.write_image(f"{out}/{name}.svg")
     fig.write_image(f"{out}/{name}.png", scale=600 / 96)
 
@@ -190,3 +247,11 @@ def m(x, f=".2f"):
 def p_short(p):
     e = math.floor(math.log10(p))
     return f"{p / 10 ** e:.0f}×10<sup>{e}</sup>".replace("-", "−")
+
+
+def legend_in(fig, row, col, x=0.02, y=0.98, xanchor="left", yanchor="top", which="legend", **kw):
+    """Place a legend at panel-domain coordinates (x, y) of subplot (row, col); traces join it with legend=which."""
+    xd, yd = domain(fig, row, col)
+    fig.update_layout(showlegend=True, **{which: dict(x=xd[0] + x * (xd[1] - xd[0]), y=yd[0] + y * (yd[1] - yd[0]), xanchor=xanchor,
+                                                     yanchor=yanchor, bgcolor="rgba(0,0,0,0)", font=dict(size=SIZE_TICK, color=INK),
+                                                     tracegroupgap=0, itemwidth=30, **kw)})
