@@ -124,9 +124,9 @@ the t test, the Mann-Whitney test and the fixed-effects slope. Lints switched of
 | `workflow/` | numbered steps, `run_all.sh`, `verify.sh`, `check_criteria.sh`, `check_inputs.sh`, `config.sh` |
 | `config/` | data manifests (`sources.tsv`, `datasets.tsv`, `pdx_samples.tsv`, `encode_dnase_peaks.tsv`, `sclc_*`), `inputs.md5`, `criteria.tsv` |
 | `results/` | every derived table of the study, at the paths written under `$ROOT/results` (see `results/README.md`) |
-| `figures/` | figure script, its design module (`theme.py`), pinned requirements and the Figure 1 schematic |
+| `figures/` | data-figure script (`make_figures.py`), Figure 1 and Supplementary Figures 4 and 5 schematic scripts, the design module (`theme.py`) and pinned requirements |
 | `docs/` | `analysis_plan.md` (pre-specified rules and amendments), `provenance.md` (figure and table sources) |
-| `scripts/` | `select_datasets.py`, the Census query that produced `config/datasets.tsv` |
+| `scripts/` | `select_datasets.py`, the Census query that produced `config/datasets.tsv`; `plate_extract.py` and `plate_tests.py`, the plate-based versus droplet comparison (Amendment 12, results in `results/plate/`) |
 
 ## Programs (`src/bin`)
 
