@@ -1,0 +1,16 @@
+P1 Tabula Sapiens: 5 matched donor x tissue pairs
+  TSP14 exocrine gland: D -4.06  Dref 0.33  plate n_pc 183 n_epi 108  droplet n_pc 342 n_epi 3148  logK plate -6.61 droplet -2.55
+  TSP14 large intestine: D -1.76  Dref 0.30  plate n_pc 110 n_epi 523  droplet n_pc 358 n_epi 595  logK plate -4.66 droplet -2.90
+  TSP14 small intestine: D -2.30  Dref 0.29  plate n_pc 167 n_epi 582  droplet n_pc 322 n_epi 1158  logK plate -4.90 droplet -2.59
+  TSP2 lung: D -1.79  Dref 0.08  plate n_pc 10 n_epi 406  droplet n_pc 86 n_epi 8444  logK plate -4.83 droplet -3.04
+  TSP6 respiratory system: D -2.57  Dref 0.51  plate n_pc 20 n_epi 80  droplet n_pc 252 n_epi 944  logK plate -4.97 droplet -2.40
+P1 median D -2.30, D<0 in 100% (5/5), sign test P 0.0312, median |Dref| 0.30
+P1 VERDICT: PLATFORM-DEPENDENT
+P1 exploratory T/NK: median D_tnk -3.38 (n 3)
+P2 LuCA: plate units 9, droplet units 57; median log10 K_mal plate -4.52, droplet -2.78, difference -1.74; Mann-Whitney P 2.62e-05
+P2 plate log10(K_mal/K_tnk): median -1.03 (n 9)
+P2 VERDICT: PLATFORM-DEPENDENT
+Exploratory ts plate: units 5, median Ig-high frac epi 0.0000, T/NK 0.0000, median ref CPM epi 5144
+Exploratory ts droplet: units 15, median Ig-high frac epi 0.0166, T/NK 0.0241, median ref CPM epi 2408
+Exploratory luca plate: units 9, median Ig-high frac epi 0.0000, T/NK 0.0175, median ref CPM epi 7032
+Exploratory luca droplet: units 57, median Ig-high frac epi 0.2662, T/NK 0.2108, median ref CPM epi 3618
