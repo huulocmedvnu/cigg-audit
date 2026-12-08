@@ -50,15 +50,16 @@ w = rows("widened_sample_class.tsv")
 p = rows("primary_samples.tsv")
 wsum = text("widened_summary.txt")
 fig = T.new(2, 2, T.FULL_MM, 150, margin=(14, 3, 7, 19), horizontal_spacing=0.13, vertical_spacing=0.2)
+ncls = []
 for i, (k, lab) in enumerate(CLS):
     v = [num(r["L"]) for r in w if r["class"] == k]
     v = [x for x in v if x is not None]
-    T.box(fig, 1, 1, i, v, CLASS_COL[k], points=False, width=0.55, fill=0.18)
-    T.label(fig, 1, 1, i, -5.0, f"<i>n</i> = {len(v):,}", color=T.INK, xanchor="center")
+    T.box(fig, 1, 1, i, v, CLASS_COL[k], width=0.55, fill=0.18, size=1.4, alpha=0.25)
+    ncls.append(len(v))
 T.hband(fig, 1, 1)
 T.hline(fig, 1, 1, 0, dash="dot")
-T.cats(fig, 1, 1, [lab for _, lab in CLS])
-fig.update_yaxes(title_text="<i>L</i>, class vs plasma cells (log<sub>2</sub>)", range=[-5.6, 5.6], dtick=2, row=1, col=1)
+T.cats(fig, 1, 1, [f"{lab}<br>({n:,})" for (_, lab), n in zip(CLS, ncls)])
+fig.update_yaxes(title_text="<i>L</i>, class vs plasma cells (log<sub>2</sub>)", range=[-6, 6], dtick=2, row=1, col=1)
 T.note(fig, 1, 1, "ambient range |<i>L</i>| ≤ 1", x=0.99, y=0.99, xanchor="right", color=T.INK)
 e = [(num(r["A"]), num(r["cpm"]), r["dataset"]) for r in w if r["class"] == "Epi" and (num(r["A"]) or 0) > 0 and num(r["cpm"]) is not None]
 xs = [math.log10(a) for a, _, _ in e]
@@ -77,26 +78,26 @@ groups = [("All", lambda r: True), ("Cancer", lambda r: r["cancer"] == "true"), 
 names, own, ch = [], [], []
 for g, f in groups:
     s = [r for r in p if f(r) and int(r["n_compared"]) > 1]
-    names.append(f"{g} ({len(s)})")
+    names.append(f"{g.replace('Non-cancer', 'Non-<br>cancer')}<br>({len(s):,})")
     own.append(100 * sum(r["rank_own"] == "1" for r in s) / len(s))
     ch.append(100 * sum(1 / int(r["n_compared"]) for r in s) / len(s))
 xi = list(range(len(names)))
 fig.add_trace(go.Bar(x=[x - 0.19 for x in xi], y=own, width=0.36, marker=dict(color=COL["epi"], line_width=0), name="Own sample ranks first"), 2, 1)
-fig.add_trace(go.Bar(x=[x + 0.19 for x in xi], y=ch, width=0.36, marker=dict(color=COL["light"], line_width=0), name="Expected by chance"), 2, 1)
+fig.add_trace(go.Bar(x=[x + 0.19 for x in xi], y=ch, width=0.36, marker=dict(color=T.rgba(COL["epi"], 0.3), line_width=0), name="Expected by chance"), 2, 1)
 for x, a, b in zip(xi, own, ch):
     T.label(fig, 2, 1, x - 0.19, a, f"{a / b:.1f}×", xanchor="center", yanchor="bottom", yshift=1)
-T.cats(fig, 2, 1, names, angle=-40)
+T.cats(fig, 2, 1, names)
 fig.update_yaxes(title_text="Samples (%)", range=[0, max(own) * 1.22], row=2, col=1)
-T.note(fig, 2, 1, f"<span style='color:{COL['epi']}'>■</span> own sample ranks first   <span style='color:#BBBBBB'>■</span> chance", x=0.99, y=1.0,
+T.note(fig, 2, 1, f"<span style='color:{COL['epi']}'>■</span> own sample ranks first   <span style='color:{T.rgba(COL['epi'], 0.4)}'>■</span> chance", x=0.99, y=1.0,
        xanchor="right", yanchor="bottom")
 free = {m.group(1): float(m.group(2)) for m in re.finditer(r"^plasma-free (\w+)\tn \d+\tmedian CPM ([\d.]+)", wsum, re.M)}
 for i, (k, lab) in enumerate(CLS):
     v = [lg10(num(r["cpm"])) for r in w if r["class"] == k and num(r["cpm"]) is not None]
-    T.box(fig, 2, 2, i, v, CLASS_COL[k], points=False, width=0.5, fill=0.18)
+    v = T.box(fig, 2, 2, i, v, CLASS_COL[k], width=0.5, fill=0.18, size=1.4, alpha=0.25)
     med = st.median(v)
     fig.add_trace(go.Scatter(x=[i], y=[lg10(free[k])], mode="markers", marker=dict(symbol="diamond", size=7, color="white",
                                                                                     line=dict(color=T.INK, width=T.pt(1))), showlegend=False), 2, 2)
-    T.label(fig, 2, 2, i + 0.3, (med + lg10(free[k])) / 2, f"{10 ** med / free[k]:.0f}×", xanchor="left", color=T.INK)
+    T.label(fig, 2, 2, i, max(v) + 0.25, f"{10 ** med / free[k]:.0f}×", xanchor="center", yanchor="bottom", color=T.INK)
 T.cats(fig, 2, 2, [lab for _, lab in CLS])
 fig.update_yaxes(title_text="Ig CPM (log<sub>10</sub>)", row=2, col=2)
 T.note(fig, 2, 2, "box: samples with ≥ 20 plasma cells<br>◇ median of plasma-free samples", x=0.99, y=1.0, xanchor="right", yanchor="bottom")
@@ -107,7 +108,8 @@ T.save(fig, OUT, "fig2_atlas")
 txt = text("atlas_checks.txt")
 p1 = re.findall(r"P1 (\w+)\tm ([\d.]+)\tCPM added \d+\tmedian_L ([-\d.]+)\tfrac L>1 [\d.]+\town_match ([\d.]+)% \(chance ([\d.]+)%\)\tslope ([-\d.]+) \[([-\d.]+), ([-\d.]+)\]", txt)
 fig = T.new(2, 2, T.FULL_MM, 145, margin=(14, 3, 7, 16), horizontal_spacing=0.13, vertical_spacing=0.2)
-PROF = [("monoclonal", "Monoclonal", T.SERIES[0]), ("foreign", "Foreign polyclonal", T.SERIES[1])]
+PCOL = ["#00CC96", "#FFA15A"]
+PROF = [("monoclonal", "Monoclonal", PCOL[0]), ("foreign", "Foreign polyclonal", PCOL[1])]
 for prof, lab, c in PROF:
     s = [x for x in p1 if x[0] == prof]
     xs = [0.1 if float(x[1]) == 0 else float(x[1]) for x in s]
@@ -118,7 +120,7 @@ for prof, lab, c in PROF:
     fig.add_trace(go.Scatter(x=xs, y=[float(x[5]) for x in s], mode="lines+markers", line=dict(color=c, width=T.pt(1)), marker=mk, showlegend=False), 1, 2)
     fig.add_trace(go.Scatter(x=xs, y=[float(x[3]) for x in s], mode="lines+markers", line=dict(color=c, width=T.pt(1)), marker=mk, showlegend=False), 2, 1)
 mono = [x for x in p1 if x[0] == "monoclonal"]
-T.note(fig, 1, 1, f"<span style='color:{T.SERIES[0]}'>●</span> monoclonal profile<br><span style='color:{T.SERIES[1]}'>●</span> foreign polyclonal profile")
+T.note(fig, 1, 1, f"<span style='color:{PCOL[0]}'>●</span> monoclonal profile<br><span style='color:{PCOL[1]}'>●</span> foreign polyclonal profile")
 T.hline(fig, 1, 1, 2)
 T.label(fig, 1, 1, math.log10(0.1), 2, "intrinsic Ig, <i>L</i> = 2", color=T.INK, yanchor="bottom", yshift=1)
 T.hline(fig, 1, 2, 0.5)
@@ -138,15 +140,15 @@ top = []
 for i, (k, lab) in enumerate(CLS):
     for j, sus in enumerate(["cell", "nucleus"]):
         v = [num(r["D"]) for r in n1 if r["class"] == k and r["suspension"] == sus]
-        v = T.box(fig, 2, 2, i + (j - 0.5) * 0.36, v, [COL["grey"], CLASS_COL[k]][j], width=0.32, size=1.5, alpha=[0.18, 0.4][j], fill=[0.08, 0.2][j])
+        v = T.box(fig, 2, 2, i + (j - 0.5) * 0.36, v, CLASS_COL[k], width=0.32, size=1.5, alpha=[0.12, 0.45][j], fill=[0.0, 0.3][j])
         top.append(max(v))
 ymax = max(top)
 for i, (k, lab) in enumerate(CLS):
     c, pv = ctr[k]
-    T.label(fig, 2, 2, i, ymax + 0.6, f"+{c:.2f}<br><i>P</i> {T.p_short(pv)}", xanchor="center", yanchor="bottom")
+    T.label(fig, 2, 2, i, ymax + 0.6, f"+{c:.2f}<br><i>P</i> = {T.p_short(pv)}", xanchor="center", yanchor="bottom")
 T.cats(fig, 2, 2, [lab for _, lab in CLS])
 fig.update_yaxes(title_text="Class vs plasma Ig CPM (log<sub>2</sub>)", range=[None, ymax + 4.2], row=2, col=2)
-T.note(fig, 2, 2, "left: cell   right: nucleus suspensions", x=0.01, y=0.0, yanchor="bottom", color=T.INK)
+T.note(fig, 2, 2, "open box: cell suspensions   filled box: nucleus suspensions", x=0.01, y=0.0, yanchor="bottom", color=T.INK)
 T.letters(fig, [("a", 1, 1), ("b", 1, 2), ("c", 2, 1), ("d", 2, 2)])
 T.save(fig, OUT, "fig3_sensitivity")
 
@@ -261,7 +263,7 @@ T.letters(fig, [("a", 1, 1), ("b", 1, 2), ("c", 1, 3), ("d", 2, 1), ("e", 2, 2),
 T.save(fig, OUT, "fig5_cite")
 
 # ---------------- Figure 6: SCLC libraries and cell lines ----------------
-fig = T.new(1, 3, T.FULL_MM, 72, margin=(14, 3, 7, 17), horizontal_spacing=0.1, column_widths=[0.26, 0.40, 0.34])
+fig = T.new(1, 3, T.FULL_MM, 64, margin=(14, 3, 7, 13), horizontal_spacing=0.1, column_widths=[0.26, 0.40, 0.34])
 a4 = {r["sample"]: r for r in rows("sclc_libraries.tsv")}
 a5 = {r["sample"]: r for r in rows("sclc_noDERL3_libraries.tsv")}
 libs = [s for s in a4 if int(a4[s]["tumour"]) >= 20 and int(a4[s]["plasma"]) >= 10]
@@ -280,16 +282,16 @@ fig.update_xaxes(tickvals=[0, 1], ticktext=["4 plasma<br>markers", "without<br><
 fig.update_yaxes(title_text="<i>L</i>, tumour vs plasma cells", row=1, col=1)
 cell = [r for r in rows("rna_lines.tsv") if num(r["ig_rna_tpm"]) is not None]
 lt = lambda v: math.log10(v + 0.01)
-GRP = [("Myeloma", "Myeloma", COL["plasma"]), ("BLymphoma", "B lymphoma", COL["B"]), ("Carcinoma", "Carcinoma", COL["epi"]), ("Other", "Other", COL["grey"])]
+GRP = [("Myeloma", "Myeloma", COL["plasma"]), ("BLymphoma", "B lymphoma", COL["B"]), ("Carcinoma", "Carcinoma", COL["epi"]), ("Other", "Other<br>lineages", "#00CC96")]
 labs = []
 for j, (g, lab, c) in enumerate(GRP):
     v = [lt(num(r["ig_rna_tpm"])) for r in cell if r["group"] == g]
     T.box(fig, 1, 2, j, v, c, width=0.6, size=1.6, alpha=0.35)
-    labs.append(f"{lab}<br>({len(v)})")
+    labs.append(f"{lab}<br>({len(v):,})")
     if g == "Myeloma":
         mm_med = st.median([num(r["ig_rna_tpm"]) for r in cell if r["group"] == g])
 T.hline(fig, 1, 2, lt(0.01 * mm_med))
-T.note(fig, 1, 2, "- - 1% of myeloma median", x=0.99, y=0.99, xanchor="right", color=T.INK)
+T.note(fig, 1, 2, "dashed line: 1% of myeloma median", x=0.99, y=0.99, xanchor="right", color=T.INK)
 T.cats(fig, 1, 2, labs)
 fig.update_yaxes(title_text="Ig constant RNA, log<sub>10</sub>(TPM + 0.01)", range=[-2.4, 6.5], row=1, col=2)
 g = [r for r in rows("rna_protein_genes.tsv") if r["set"] == "CCLE_TMT"]
@@ -298,7 +300,7 @@ sd0, rho_ig = float(ig["rna_sd"]), float(ig["rho"])
 ref = [float(r["rho"]) for r in g if not r["gene"].startswith("Ig") and num(r["rho"]) is not None and 0.75 * sd0 <= float(r["rna_sd"]) <= 1.33 * sd0]
 n_ref = re.search(r"CCLE_TMT: RNA-SD-matched genes n (\d+)", text("rna_protein_reference.txt")).group(1)
 pct = 100 * sum(x < rho_ig for x in ref) / len(ref)
-fig.add_trace(go.Histogram(x=ref, xbins=dict(start=-0.4, end=1.0, size=0.05), marker=dict(color=COL["light"], line=dict(color="white", width=T.pt(0.5))),
+fig.add_trace(go.Histogram(x=ref, xbins=dict(start=-0.4, end=1.0, size=0.05), marker=dict(color=T.rgba(COL["epi"], 0.45), line=dict(color="white", width=T.pt(0.5))),
                            showlegend=False), 1, 3)
 fig.add_vline(x=rho_ig, line=dict(color=COL["tnk"], width=T.pt(1.2)), opacity=1, row=1, col=3)
 fig.add_annotation(x=rho_ig, y=1, xref="x3", yref="y3 domain", xanchor="left", yanchor="top", xshift=3, showarrow=False, align="left",
@@ -361,14 +363,13 @@ for col, el, lab in [(1, "IGH-JCmu", "<i>IGH</i> J-Cμ"), (2, "IGK-JC", "<i>IGK<
     for j, (gname, nm, c) in enumerate(GR):
         sub = {r["sample"]: float(r["E"]) for r in ag if r["element"] == el and r["group"] == gname}
         fig.add_trace(go.Scatter(x=[i + (j - 1) * 0.22 for i in range(len(crc))], y=[sub[s] for s in crc], mode="markers",
-                                 marker=dict(size=5, color=c, line=dict(color="white", width=0.5)), name=nm, showlegend=(col == 1)), 2, col)
+                                 marker=dict(size=5, color=c, line=dict(color="white", width=0.5)), showlegend=False), 2, col)
     T.hline(fig, 2, col, 1, dash="dot")
     T.title(fig, 2, col, lab)
     fig.update_xaxes(tickvals=list(range(len(crc))), ticktext=[f"CRC-{s.split('-')[1]}" for s in crc], range=[-0.5, len(crc) - 0.5], row=2, col=col)
     fig.update_yaxes(type="log", tickvals=[0.3, 1, 3, 10, 30], ticktext=["0.3", "1", "3", "10", "30"], range=[math.log10(0.25), math.log10(70)], row=2, col=col)
 fig.update_yaxes(title_text="Fragments / random windows", row=2, col=1)
-xd, yd = T.domain(fig, 2, 1)
-fig.update_layout(showlegend=True, legend=dict(orientation="h", x=0.5, xanchor="center", y=yd[1] + 0.07, yanchor="bottom", itemwidth=30))
+T.note(fig, 2, 3, "   ".join(f"<span style='color:{c}'>●</span> {nm}" for _, nm, c in GR), x=1.0, y=1.2, xanchor="right", yanchor="bottom")
 T.letters(fig, [("a", 1, 1), ("b", 1, 2), ("c", 1, 3), ("d", 2, 1), ("e", 2, 2), ("f", 2, 3)])
 T.save(fig, OUT, "fig7_xeno_atac")
 
@@ -380,7 +381,7 @@ ref = [float(r["rho"]) for r in g if not r["gene"].startswith("Ig") and num(r["r
 allg = [float(r["rho"]) for r in g if not r["gene"].startswith("Ig") and num(r["rho"]) is not None]
 fig = T.new(1, 2, T.ONEHALF_MM, 55, margin=(14, 3, 7, 11), horizontal_spacing=0.16)
 for c, (v, nm) in enumerate([(allg, "All genes"), (ref, "Genes with matched RNA variation")], start=1):
-    fig.add_trace(go.Histogram(x=v, xbins=dict(start=-0.6, end=1.0, size=0.04), marker=dict(color=COL["light"] if c == 1 else COL["grey"],
+    fig.add_trace(go.Histogram(x=v, xbins=dict(start=-0.6, end=1.0, size=0.04), marker=dict(color=T.rgba(COL["epi"], 0.3 if c == 1 else 0.6),
                                line=dict(color="white", width=T.pt(0.4))), showlegend=False), 1, c)
     fig.add_vline(x=rho_ig, line=dict(color=COL["tnk"], width=T.pt(1.2)), opacity=1, row=1, col=c)
     T.title(fig, 1, c, f"{nm} (<i>n</i> = {len(v):,})")
