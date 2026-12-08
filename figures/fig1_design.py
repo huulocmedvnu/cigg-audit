@@ -140,7 +140,6 @@ text(8, ya + 30, "a", FL, "bold")
 BH = 440
 rect(50, ya, 840, BH, PLASMA, 0.05, LINE, rx=14)
 text(74, ya + 44, "Ambient plasma-cell RNA", weight="bold", fill=T_PLASMA)
-text(74, ya + 80, "cell-free RNA of the same suspension")
 # lysed plasma cell
 circle(185, ya + 240, 78, PLASMA, 0.12, PLASMA, 3, dash="14 8")
 circle(173, ya + 235, 28, PLASMA, 0.6)
@@ -155,25 +154,20 @@ circle(710, ya + 250, 62, EPI, 0.22, EPI, 3)
 circle(710, ya + 250, 24, EPI, 0.7)
 for (wx, wy, c) in ((630, 170, PLASMA), (730, 158, PLASMA), (760, 330, MARK)):
     wave(wx, ya + wy, c)
-text(710, ya + 396, "droplet with an epithelial cell", anchor="middle")
+text(710, ya + 396, "droplet", anchor="middle")
 # intrinsic
 rect(920, ya, 830, BH, EPI, 0.05, LINE, rx=14)
-text(944, ya + 44, "Ig made by the non-B cell", weight="bold", fill=T_EPI)
-text(944, ya + 80, "transcribed from its own Ig locus")
-circle(1065, ya + 245, 105, EPI, 0.18, EPI, 3)
-circle(1065, ya + 245, 48, "white", 1, EPI, 2.5)
-line(1032, ya + 245, 1098, ya + 245, GREY, 4)
-rect(1050, ya + 236, 30, 18, PLASMA, 0.95)
-for (wx, wy) in ((1100, 200), (1095, 285), (995, 320)):
+text(944, ya + 44, "Intrinsic Ig", weight="bold", fill=T_EPI)
+circle(1335, ya + 245, 105, EPI, 0.18, EPI, 3)
+circle(1335, ya + 245, 48, "white", 1, EPI, 2.5)
+line(1302, ya + 245, 1368, ya + 245, GREY, 4)
+rect(1320, ya + 236, 30, 18, PLASMA, 0.95)
+for (wx, wy) in ((1370, 200), (1365, 285), (1265, 320)):
     wave(wx, ya + wy, PLASMA)
-text(1065, ya + 396, "open Ig locus", anchor="middle")
-text(1210, ya + 150, "Expected marks", weight="bold")
-for i, s in enumerate(("Ig without plasma-marker RNA", "repertoire of its own", "independent of plasma-cell load",
-                       "Ig in cultured lines and xenografts", "accessible Ig J-C elements")):
-    text(1210, ya + 192 + i * 40, s)
+text(1335, ya + 396, "open Ig locus", anchor="middle")
 yk = ya + BH + 46
 wave(270, yk - 8, PLASMA); text(342, yk, "Ig transcript")
-wave(560, yk - 8, MARK); text(632, yk, "plasma-marker transcript (JCHAIN, MZB1, DERL3, TNFRSF17)")
+wave(560, yk - 8, MARK); text(632, yk, "plasma-marker transcript")
 
 # ------------------------------------------------------------------ panel b
 yb = yk + 60
@@ -215,7 +209,7 @@ ROWS = [
     ("Ig locus chromatin", "DNase-seq lines,|tumour scATAC",
      (lambda x, y: g_track(x, y, False), "closed J-C"), (lambda x, y: g_track(x, y, True), "accessible J-C")),
     ("Sensitivity|(positive control)", "Ig added in silico",
-     (lambda x, y: g_rise(x, y), f"{IL} rises with|added Ig"), None),
+     (lambda x, y: g_rise(x, y), "rises with|added Ig"), None),
 ]
 RHb = 112
 y0 = hy + 56
@@ -228,7 +222,6 @@ for k, (test, data, amb, intr) in enumerate(ROWS):
     lines(XD, yc, data)
     for col, spec, c in ((XA, amb, T_EPI), (XI, intr, T_TNK)):
         if spec is None:
-            lines(col, yc, "calibrates the first|three tests", style="italic")
             continue
         spec[0](col, y + 12)
         lines(col + RX, yc, spec[1], fill=c)

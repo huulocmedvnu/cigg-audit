@@ -15,30 +15,41 @@ BLUE, RED, GREEN, PURPLE, ORANGE, CYAN = "#636EFA", "#EF553B", "#00CC96", "#AB63
 PLASMA, EPI, TNK, MARK = PURPLE, BLUE, RED, ORANGE
 FONT = "Arial, Helvetica, sans-serif"
 FS, FL = 29, 36  # text and panel-letter sizes (8.2 pt and 10.2 pt)
-C1, C2 = 40, 520
+C1, C2 = 40, 520  # drawing coordinates are written from C2 and mapped onto the full width by mx()
+C2N = 110  # left edge of the drawings on the canvas
+SX = (W - 40 - C2N) / (W - 40 - C2)
+
+
+def mx(x):
+    """horizontal position on the canvas: drawing coordinates (>= C2 - 40) are spread over the width right of the panel letter"""
+    return x if x < C2 - 40 else C2N + (x - C2) * SX
 svg = []
 add = svg.append
 
 
 def text(x, y, s, size=FS, weight="normal", anchor="start", fill=INK, style="normal"):
+    x = mx(x)
     fill = text_col(fill)  # lettering in a data colour takes a darker shade of the hue (contrast >= 4.5:1)
     add(f"<text x='{x:.1f}' y='{y:.1f}' font-family='{FONT}' font-size='{size}' font-weight='{weight}' "
         f"font-style='{style}' text-anchor='{anchor}' fill='{fill}'>{s}</text>")
 
 
 def line(x1, y1, x2, y2, col=INK, w=3, dash=None, head=False):
+    x1, x2 = mx(x1), mx(x2)
     d = f" stroke-dasharray='{dash}'" if dash else ""
     h = " marker-end='url(#ah)'" if head else ""
     add(f"<line x1='{x1:.1f}' y1='{y1:.1f}' x2='{x2:.1f}' y2='{y2:.1f}' stroke='{col}' stroke-width='{w}'{d}{h}/>")
 
 
 def rect(x, y, w, h, fill, op=1.0, stroke=None, dash=None, sw=2.5, rx=0):
+    x, w = mx(x), mx(x + w) - mx(x)
     s = f" stroke='{stroke}' stroke-width='{sw}'" if stroke else ""
     d = f" stroke-dasharray='{dash}'" if dash else ""
     add(f"<rect x='{x:.1f}' y='{y:.1f}' width='{w:.1f}' height='{h:.1f}' rx='{rx}' fill='{fill}' fill-opacity='{op}'{s}{d}/>")
 
 
 def circle(cx, cy, r, fill, op=1.0, stroke=None, sw=2.5, dash=None):
+    cx = mx(cx)
     s = f" stroke='{stroke}' stroke-width='{sw}'" if stroke else ""
     d = f" stroke-dasharray='{dash}'" if dash else ""
     add(f"<circle cx='{cx:.1f}' cy='{cy:.1f}' r='{r:.1f}' fill='{fill}' fill-opacity='{op}'{s}{d}/>")
@@ -101,12 +112,10 @@ def frames(RH):
     return Y
 
 
-def row_frame(Y, RH, k, col, letter, lines_):
+def row_frame(Y, RH, k, col, letter):
     y = Y[k]
     rect(C1 - 20, y + 12, 8, RH[k] - 34, col)
     text(C1, y + 46, letter, FL, "bold")
-    for i, s in enumerate(lines_):
-        text(C1, y + 90 + i * 36, s)
     if k:
         line(C1, y, W - 40, y, LINE, 2)
     return y
@@ -114,7 +123,6 @@ def row_frame(Y, RH, k, col, letter, lines_):
 
 def finish(Y, name):
     y_end = Y[-1] + 10
-    line(C2 - 30, 30, C2 - 30, y_end - 10, LINE, 3)
     add("</svg>")
     Hf = y_end + 10
     out = "\n".join(svg).replace("@HMM@", f"{Hf / 10:.1f}").replace("@H@", str(Hf))
@@ -132,7 +140,7 @@ RH = [380, 380, 380, 380]
 Y = frames(RH)
 
 # ---- a marker ratio
-y = row_frame(Y, RH, 0, PLASMA, "a", ["UMIs pooled per class", "and sample", "Ig over plasma-marker", "UMIs, against the same", "ratio in plasma cells"])
+y = row_frame(Y, RH, 0, PLASMA, "a")
 for i in range(3):
     cell(C2 + 30 + i * 46, y + 84, 19, PLASMA)
 text(C2 + 76, y + 134, "plasma cells", FS, anchor="middle", fill=PLASMA)
@@ -152,16 +160,14 @@ ox = X0 + 300
 text(ox + 17, y + 44, "ambient", FS, "bold", "middle", fill=EPI)
 text(ox + 17, y + 78, "Ig", FS, "bold", "middle", fill=EPI)
 frac(ox, y + 236, 60, 12, lab="same|ratio", lab_col=EPI)
-text(ox + 187, y + 44, "Ig made", FS, "bold", "middle", fill=TNK)
-text(ox + 187, y + 78, "by the cell", FS, "bold", "middle", fill=TNK)
+text(ox + 187, y + 44, "intrinsic", FS, "bold", "middle", fill=TNK)
+text(ox + 187, y + 78, "Ig", FS, "bold", "middle", fill=TNK)
 frac(ox + 170, y + 236, 60, 12, extra=70, lab="higher|ratio", lab_col=TNK)
 text(ox + 214, y + 150, "added Ig", FS, fill=EPI)
 axis_L(C2 + 950, y + 200, 260, -2, 4, [(0, EPI, "ambient"), (3, TNK, "intrinsic")], ticks=(-2, 0, 2, 4))
-text(C2 + 950, y + 270, "log<tspan baseline-shift='sub' font-size='29'>2</tspan> of the", FS)
-text(C2 + 950, y + 304, "ratio of ratios", FS)
 
 # ---- b load slope
-y = row_frame(Y, RH, 1, GREEN, "b", ["Share of all sample UMIs", "that are plasma-cell Ig", "Epithelial Ig CPM against", "the load, within each", "dataset"])
+y = row_frame(Y, RH, 1, GREEN, "b")
 for k, npl in enumerate((1, 3, 6)):
     x0 = C2 + 20 + k * 150
     rnd = random.Random(k + 2)
@@ -173,12 +179,11 @@ for k, npl in enumerate((1, 3, 6)):
 text(C2 + 20, y + 200, "sample 1", FS); text(C2 + 170, y + 200, "sample 2", FS); text(C2 + 320, y + 200, "sample 3", FS)
 line(C2 + 20, y + 236, C2 + 458, y + 236, GREY, 4, head=True)
 text(C2 + 20, y + 274, "more plasma-cell Ig", FS)
-text(C2 + 20, y + 308, "in the suspension", FS)
 # scatter
 px, py, pw, ph = C2 + 560, y + 60, 300, 250
 line(px, py + ph, px + pw, py + ph, INK, 2.5); line(px, py, px, py + ph, INK, 2.5)
 text(px + pw / 2, py + ph + 40, "plasma-cell Ig load (log)", FS, anchor="middle")
-add(f"<text transform='translate({px - 22},{py + ph / 2}) rotate(-90)' font-family='{FONT}' font-size='29' text-anchor='middle' fill='{INK}'>epithelial Ig CPM (log)</text>")
+add(f"<text transform='translate({mx(px) - 22},{py + ph / 2}) rotate(-90)' font-family='{FONT}' font-size='29' text-anchor='middle' fill='{INK}'>epithelial Ig CPM (log)</text>")
 for k, (col, off) in enumerate(((BLUE, -10), (GREEN, 30), (ORANGE, 70))):
     rnd = random.Random(10 + k)
     xs = [30 + 70 * i + rnd.uniform(-15, 15) for i in range(4)]
@@ -186,13 +191,11 @@ for k, (col, off) in enumerate(((BLUE, -10), (GREEN, 30), (ORANGE, 70))):
         yv = ph - 25 - 0.55 * xv - off + rnd.uniform(-16, 16)
         circle(px + xv, py + yv, 8, col, 0.85)
     line(px + 20, py + ph - 25 - 0.55 * 20 - off, px + 260, py + ph - 25 - 0.55 * 260 - off, col, 3)
-text(px + pw + 20, py + 60, "one line per dataset,", FS)
-text(px + pw + 20, py + 90, "common slope", FS)
 text(px + pw + 20, py + 150, "ambient: slope near 1", FS, fill=EPI)
 text(px + pw + 20, py + 180, "intrinsic: slope near 0", FS, fill=TNK)
 
 # ---- c repertoire rank
-y = row_frame(Y, RH, 2, ORANGE, "c", ["Ig constant and variable", "gene UMIs (square root)", "Cosine similarity of the", "epithelial vector with plasma", "cells of every sample of", "the dataset"])
+y = row_frame(Y, RH, 2, ORANGE, "c")
 G = 8
 prof = {1: [0.9, 0.3, 0.6, 0.2, 0.8, 0.4, 0.1, 0.5], 2: [0.3, 0.9, 0.2, 0.7, 0.3, 0.6, 0.8, 0.2],
         3: [0.6, 0.2, 0.9, 0.5, 0.2, 0.9, 0.3, 0.4], 4: [0.2, 0.6, 0.4, 0.9, 0.6, 0.2, 0.5, 0.9]}
@@ -220,14 +223,13 @@ for r, (k, s_) in enumerate(((1, 0.93), (3, 0.81), (4, 0.62), (2, 0.55))):
     yy = y + 66 + r * 44
     rect(C2 + 720, yy, s_ * 260, 30, PLASMA, 0.9 if k == 1 else 0.35)
     text(C2 + 720 + s_ * 260 + 12, yy + 23, f"sample {k}", FS, weight="bold" if k == 1 else "normal")
-text(C2 + 720, y + 270, "own sample first: own match", FS, "bold")
-text(C2 + 720, y + 305, "own-match rate against chance,", FS)
-text(C2 + 720, y + 335, "1 / samples compared (here 1/4)", FS)
+text(C2 + 720, y + 270, "own sample first", FS, "bold")
+text(C2 + 720, y + 305, "chance = 1/4", FS)
 
 # ---- d positive control
 ck = open(os.path.join(D, "atlas_checks.txt")).read()
 PL = {float(m): float(v) for m, v in re.findall(r"^P1 monoclonal\tm ([\d.]+)\t.*?median_L ([-\d.]+)", ck, re.M)}
-y = row_frame(Y, RH, 3, BLUE, "d", ["Ig without plasma markers", "added in silico to the", "epithelial cells of every", "sample, in multiples of", "the median epithelial Ig"])
+y = row_frame(Y, RH, 3, BLUE, "d")
 MS = (0, 1, 3, 10)
 for k, m in enumerate(MS):
     x0 = C2 + 30 + k * 130
@@ -236,16 +238,15 @@ for k, m in enumerate(MS):
 text(C2 + 30, y + 340, "added Ig", FS, fill=EPI)
 arrow(C2 + 560, y + 220, C2 + 620)
 sx = axis_L(C2 + 680, y + 230, 560, -2, 4, [(PL[m], EPI if PL[m] < 2 else TNK, "none" if m == 0 else f"{m:g} ×") for m in MS])
-text(C2 + 680, y + 300, "median <tspan font-style='italic'>L</tspan> over samples at each multiple", FS)
 finish(Y, "figS4_measures")
 
 # ======================================================================= Figure S5
 start()
-RH = [440, 360, 370, 350]
+RH = [400, 360, 350, 350]
 Y = frames(RH)
 
 # ---- a UMI-matched Ig-high rate
-y = row_frame(Y, RH, 0, TNK, "a", ["Malignant and T/NK cells of", "one sample split at the", "quartiles of their UMIs", "Ig-high: Ig CPM ≥ 1,000", "Ratio of Ig-high rates per", "quartile, weighted mean"])
+y = row_frame(Y, RH, 0, TNK, "a")
 rnd = random.Random(5)
 qx = C2 + 10
 HI = [(0, 4), (1, 3, 6), (2, 5), (0, 7)]
@@ -266,37 +267,32 @@ circle(mx_ + 12, y + 72, 10, EPI, 0.85, EPI, 2); text(mx_ + 32, y + 80, "Ig-high
 circle(mx_ + 12, y + 106, 10, TNK, 0.85, TNK, 2); text(mx_ + 32, y + 114, "Ig-high T/NK", FS, fill=TNK)
 circle(mx_ + 12, y + 140, 10, GREY, 0.25); text(mx_ + 32, y + 148, "Ig-low", FS)
 X0 = C2 + 920
-text(X0, y + 48, "Ig-high rate per", FS, "bold")
-text(X0, y + 82, "quartile", FS, "bold")
+text(X0, y + 48, "Ig-high rate", FS, "bold")
 for q in range(4):
     a, b = (0.3, 0.25, 0.2, 0.15)[q], (0.28, 0.27, 0.19, 0.16)[q]
     rect(X0 + q * 75, y + 230 - a * 400, 26, a * 400, EPI, 0.85)
     rect(X0 + q * 75 + 28, y + 230 - b * 400, 26, b * 400, TNK, 0.85)
     text(X0 + q * 75 + 27, y + 262, f"{q + 1}", FS, anchor="middle")
 line(X0 - 6, y + 230, X0 + 300, y + 230, INK, 2)
-for i, t in enumerate(("log ratio of the two", "rates per quartile,", "mean weighted by the", "smaller class count")):
-    text(X0, y + 306 + i * 34, t)
 
 # ---- b doublet measure
-y = row_frame(Y, RH, 1, PURPLE, "b", ["Ig UMIs of each Ig-high", "malignant cell against", "10% of the median Ig", "UMIs of a plasma cell of", "the same sample"])
+y = row_frame(Y, RH, 1, PURPLE, "b")
 bx, by0 = C2 + 60, y + 270
 rect(bx, by0 - 200, 60, 200, PLASMA, 0.9)
 text(bx + 30, by0 + 34, "plasma cell", FS, anchor="middle", fill=PLASMA)
 line(bx - 20, by0 - 20, bx + 760, by0 - 20, INK, 2.5, "10 7")
-text(bx + 770, by0 - 12, "10% of a plasma cell", FS)
+text(bx + 770, by0 - 12, "10% of plasma-cell Ig", FS)
 for k, h in enumerate((4, 7, 3, 9, 5, 6)):
     rect(bx + 140 + k * 46, by0 - h, 30, h, EPI, 0.9)
-text(bx + 140, by0 + 34, "Ig-high malignant cells,", FS, fill=EPI)
-text(bx + 140, by0 + 62, "ambient: few UMIs", FS, fill=EPI)
+text(bx + 140, by0 + 34, "Ig-high malignant", FS, fill=EPI)
+# text(bx + 140, by0 + 62, "ambient: few UMIs", FS, fill=EPI)
 rect(bx + 520, by0 - 170, 30, 170, PLASMA, 0.9); rect(bx + 520, by0 - 190, 30, 20, EPI, 0.9)
 rect(bx + 566, by0 - 150, 30, 150, PLASMA, 0.9); rect(bx + 566, by0 - 168, 30, 18, EPI, 0.9)
-text(bx + 520, by0 + 34, "doublet: a whole plasma cell", FS, fill=PLASMA)
+text(bx + 520, by0 + 34, "doublet: plasma cell", FS, fill=PLASMA)
 line(bx - 20, by0, bx + 760, by0, INK, 2.5)
-text(bx + 770, by0 - 90, "fraction of Ig-high cells", FS, "bold")
-text(bx + 770, by0 - 60, "above the line", FS, "bold")
 
 # ---- c pooled runs
-y = row_frame(Y, RH, 2, GREEN, "c", ["Tumour, normal lung and", "blood of one patient", "labelled, pooled and", "encapsulated together", "Blood T/NK Ig against", "tumour T/NK Ig of the run"])
+y = row_frame(Y, RH, 2, GREEN, "c")
 SRC = (("tumour", EPI), ("normal lung", GREEN), ("blood", TNK))
 for k, (lab, col) in enumerate(SRC):
     x0 = C2 + 10 + k * 135
@@ -312,18 +308,17 @@ for i in range(9):
     circle(C2 + 530 + (i % 3) * 70, y + 95 + (i // 3) * 42, 13, col, 0.6)
 for i in range(26):
     circle(C2 + 505 + rnd.random() * 200, y + 72 + rnd.random() * 128, 3, PLASMA, 0.8)
-text(C2 + 605, y + 240, "one droplet run,", FS, anchor="middle")
-text(C2 + 605, y + 268, "one suspension", FS, anchor="middle")
-text(C2 + 605, y + 310, "dots: cell-free plasma-cell RNA", FS, anchor="middle", fill=PLASMA)
+text(C2 + 605, y + 240, "one droplet run", FS, anchor="middle")
+# text(C2 + 605, y + 282, "dots: cell-free plasma-cell RNA", FS, anchor="middle", fill=PLASMA)
 arrow(C2 + 740, y + 130, C2 + 790)
-text(C2 + 820, y + 50, "T/NK Ig CPM by origin", FS, "bold")
+text(C2 + 820, y + 50, "T/NK Ig CPM", FS, "bold")
 for k, (lab, col, h) in enumerate((("tumour", EPI, 120), ("blood", TNK, 116))):
     rect(C2 + 840 + k * 150, y + 210 - h, 70, h, col, 0.85)
     text(C2 + 875 + k * 150, y + 244, lab, anchor="middle", fill=col)
 line(C2 + 820, y + 210, C2 + 1080, y + 210, INK, 2)
 
 # ---- d plate versus droplet
-y = row_frame(Y, RH, 3, ORANGE, "d", ["Same donor and tissue,", "two library types", "Ratio of epithelial to", "plasma-cell Ig CPM in", "each, then the difference", "(log<tspan baseline-shift='sub' font-size='29'>10</tspan>)"])
+y = row_frame(Y, RH, 3, ORANGE, "d")
 rect(C2 + 20, y + 60, 230, 160, PLASMA, 0.08, GREY, rx=16)
 rnd = random.Random(4)
 for i in range(6):
@@ -350,6 +345,6 @@ for k, (lab, eh) in enumerate((("droplet", 50), ("plate", 4))):
 text(X0 + 97, y + 182, "vs", FS, "bold", "middle")
 rect(X0 + 270, y + 78, 24, 24, EPI, 0.9); text(X0 + 304, y + 100, "epithelial Ig CPM", FS)
 rect(X0 + 270, y + 118, 24, 24, PLASMA, 0.9); text(X0 + 304, y + 140, "plasma-cell Ig CPM", FS)
-text(X0 + 270, y + 206, "ambient: lower in plate", FS, fill=EPI)
-text(X0 + 270, y + 240, "intrinsic: equal", FS, fill=TNK)
+# text(X0 + 270, y + 206, "ambient: lower in plate", FS, fill=EPI)
+# text(X0 + 270, y + 240, "intrinsic: equal", FS, fill=TNK)
 finish(Y, "figS5_singlecell")
