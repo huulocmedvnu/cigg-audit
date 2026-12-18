@@ -249,10 +249,11 @@ labs = sorted(((num(r["logK_epi_pl"]), r["tissue_general"].replace("respiratory 
 yl = []
 for y, t in labs:
     yl.append(min(y, yl[-1] - 0.3) if yl else y)
-    T.label(fig, 2, 1, 1.06, yl[-1], t, xanchor="left")
+    fig.add_trace(go.Scatter(x=[1.04, 1.16], y=[y, yl[-1]], mode="lines", line=dict(color=T.REF, width=T.LINE), showlegend=False), 2, 1)
+    T.label(fig, 2, 1, 1.18, yl[-1], t, xanchor="left")
 pts = re.search(r"^P1 median D ([-\d.]+), D<0 in \d+% \((\d+)/(\d+)\), sign test P ([\d.e+-]+)", text("plate_summary.txt"), re.M).groups()
 T.cats(fig, 2, 1, ["Droplet", "Plate"])
-fig.update_xaxes(range=[-0.3, 1.9], row=2, col=1)
+fig.update_xaxes(range=[-0.3, 2.05], row=2, col=1)
 fig.update_yaxes(title_text="Epithelial / plasma-cell Ig CPM (log<sub>10</sub>)", row=2, col=1)
 lu = [r for r in rows("plate_luca_units.tsv") if int(r["n_pc"]) >= 10 and int(r["n_epi"]) >= 20]
 for j, pf in enumerate(["droplet", "plate"]):
@@ -358,7 +359,7 @@ for j, (idx, nm, c, pat) in enumerate([(1, "<i>IGK</i> and <i>IGH</i> (pre-speci
     fig.add_trace(go.Bar(x=xs, y=ys, width=0.36, marker=dict(color=c, line_width=0, pattern=dict(shape=pat, fgcolor="white", size=5, solidity=0.3)),
                          name=nm, showlegend=True, legend="legend2",
                          text=[f"{chrom[k][idx]}/{chrom[k][0]}" for k, _ in CH], textposition="outside", textangle=-90,
-                         textfont=dict(size=T.SIZE_TICK, color=T.INK), cliponaxis=False), 1, 3)
+                         textfont=dict(size=T.SIZE_TICK, color=T.INK), constraintext="none", cliponaxis=False), 1, 3)
 T.cats(fig, 1, 3, [lab for _, lab in CH])
 fig.update_yaxes(title_text="Cell lines with accessible elements (%)", range=[0, 135], tickvals=[0, 50, 100], row=1, col=3)
 T.legend_in(fig, 1, 3, x=1.0, y=1.0, xanchor="right", yanchor="bottom", which="legend2")
@@ -412,6 +413,7 @@ c1 = re.search(r"^C1 lanes (\d+)\town-match \d+ \((\d+)%\)\tmedian log2 ratio ([
 sclc_L = [float(x) for x in re.findall(r"^patient P\d\t.*L_tumour ([-\d.]+)", text("sclc_summary.txt"), re.M)]
 r1 = re.search(r"myeloma n \d+ median ([\d.]+);.*carcinoma n \d+ median ([\d.]+)", text("cellline_summary.txt")).groups()
 ig_pct = float(re.search(r"^CCLE_TMT: RNA-SD-matched genes .*Ig percentile ([\d.]+)", text("rna_protein_reference.txt"), re.M).group(1))
+ig_pct_dia = float(re.search(r"^ProCan: RNA-SD-matched genes .*Ig percentile ([\d.]+)", text("rna_protein_reference.txt"), re.M).group(1))
 h_med = float(re.search(r"median human Ig CPM in human tumour cells, all eligible ([\d.]+)", xsum).group(1))
 asum = text("atac_summary.txt")
 blocks = re.split(r"^== ", asum, flags=re.M)
@@ -420,16 +422,16 @@ INF = 1e9
 p2diff = float(re.search(r"^P2 LuCA: .*difference ([-\d.]+);", text("plate_summary.txt"), re.M).group(1))
 # (group, label, observed values, ambient interval, intrinsic interval or None, axis range, log axis, value text)
 SC = [
-    ("Droplet atlases", "<i>L</i>, epithelial cells", [epi_L], (-1, 1), (2, INF), (-3, 4), False, T.m(epi_L)),
+    ("Atlases", "<i>L</i>, epithelial cells", [epi_L], (-1, 1), (2, INF), (-3, 4), False, T.m(epi_L)),
     ("", "<i>L</i>, five non-B classes", list(cls_L.values()), (-1, 1), (2, INF), (-3, 4), False, f"{T.m(min(cls_L.values()))} to {T.m(max(cls_L.values()))}"),
     ("", "Load slope, five classes", [v[0] for v in cls_b.values()], (0.5, 1.5), None, (0, 1.6), False,
      f"{min(v[0] for v in cls_b.values()):.2f} to {max(v[0] for v in cls_b.values()):.2f}"),
     ("", "Repertoire own-match (%)", [own_pct], (70, 100), (0, 2 * chance_pct), (0, 100), False, f"{own_pct:.1f}"),
-    ("", "Nucleus minus cell, log<sub>2</sub>", list(nuc.values()), (1, INF), None, (-1, 3), False, f"{min(nuc.values()):.2f} to {max(nuc.values()):.2f}"),
+    ("", "Nucleus minus cell, log<sub>2</sub>", list(nuc.values()), (1, INF), (-0.5, 0.5), (-1, 3), False, f"{min(nuc.values()):.2f} to {max(nuc.values()):.2f}"),
     ("LuCA", "Ig-high fraction vs load, <i>ρ</i>", [float(lsum[1])], (0.5, 1), None, (-0.2, 1), False, f"{float(lsum[1]):.2f}"),
-    ("", "Malignant vs T/NK Ig-high, log<sub>2</sub>", [float(lsum[3])], (-1, 1), None, (-3, 3), False, T.m(float(lsum[3]))),
+    ("", "Malignant vs T/NK Ig-high, log<sub>2</sub>", [float(lsum[3])], (-1, 1), (2, INF), (-3, 3), False, T.m(float(lsum[3]))),
     ("", "Lymph node effect explained (%)", [shrink], (50, 100), None, (0, 100), False, f"{shrink:.0f}"),
-    ("Pooled runs, plate libraries, SCLC", "Blood vs tumour T/NK Ig, log<sub>2</sub>", [float(c1[2])], (-1, 1), None, (-3, 3), False, T.m(float(c1[2]))),
+    ("Pooled runs, plate libraries, SCLC", "Blood vs tumour T/NK Ig, log<sub>2</sub>", [float(c1[2])], (-1, 1), (-INF, -2), (-3, 3), False, T.m(float(c1[2]))),
     ("", "Blood T/NK repertoire own-match (%)", [float(c1[1])], (80, 100), None, (0, 100), False, f"{c1[1]}"),
     ("", "Plate minus droplet, matched pairs, log<sub>10</sub>", [num(r["D"]) for r in tp], (-INF, -1), (-0.3, 0.3), (-5, 1), False,
      f"{T.m(min(num(r['D']) for r in tp))} to {T.m(max(num(r['D']) for r in tp))}"),
@@ -437,7 +439,7 @@ SC = [
     ("", "<i>L</i>, SCLC tumour cells", sclc_L, (-1, 1), (2, INF), (-3, 4), False, f"{T.m(min(sclc_L))} to {T.m(max(sclc_L))}"),
     ("Without plasma-cell RNA", "Carcinoma line Ig RNA (% of myeloma)", [100 * float(r1[1]) / float(r1[0])], (0, 1), None, (-3, 2.3), True,
      f"{100 * float(r1[1]) / float(r1[0]):.3f}"),
-    ("", "Ig RNA-protein <i>ρ</i>, percentile", [ig_pct], (0, 5), None, (0, 100), False, f"{ig_pct:.0f}"),
+    ("", "Ig RNA-protein <i>ρ</i>, percentile", [ig_pct, ig_pct_dia], (0, 5), None, (0, 100), False, f"{ig_pct:.0f} and {ig_pct_dia:.0f}"),
     ("", "Xenograft human Ig CPM", [h_med], (0, 29), (147, INF), (-2, 3.3), True, f"{h_med:.2f}"),
     ("", "<i>IGH</i> J-Cμ, epithelial vs T/NK, log<sub>2</sub>", atac_lr["IGH-JCmu"], (-INF, 0.5), (1, INF), (-4, 4), False,
      f"{T.m(min(atac_lr['IGH-JCmu']))} to {T.m(max(atac_lr['IGH-JCmu']))}"),

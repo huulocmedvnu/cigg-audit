@@ -194,16 +194,16 @@ text(XA, hy + 35, "Ambient plasma-cell RNA", weight="bold", fill=T_EPI)
 text(XI, hy + 35, "Intrinsic Ig", weight="bold", fill=T_TNK)
 IL = "<tspan font-style='italic'>L</tspan>"
 ROWS = [
-    (f"Plasma-marker ratio {IL}", "74 atlases, LuCA,|SCLC, CITE-seq",
+    (f"Plasma-marker ratio {IL}", "72 atlases, LuCA,|SCLC, CITE-seq",
      (lambda x, y: g_axis(x, y, 0), f"{IL} near 0"), (lambda x, y: g_axis(x, y, 3), f"{IL} above 2")),
-    ("Repertoire|fingerprint", "74 atlases, SCLC,|CITE-seq",
+    ("Repertoire|fingerprint", "72 atlases, SCLC,|CITE-seq",
      (lambda x, y: g_rep(x, y, True), "matches own|sample"), (lambda x, y: g_rep(x, y, False), "no match")),
-    ("Plasma-cell load", "74 atlases, LuCA",
+    ("Plasma-cell load", "72 atlases, LuCA",
      (lambda x, y: g_slope(x, y, True), "rises with load"), (lambda x, y: g_slope(x, y, False), "flat")),
     ("Cells that cannot|make Ig", "T/NK cells, LuCA,|pooled blood",
      (lambda x, y: g_pair(x, y, [50, 48], [EPI, TNK], ["tumour", "T/NK"]), "equal in both"),
      (lambda x, y: g_pair(x, y, [50, 3], [EPI, TNK], ["tumour", "T/NK"]), "malignant|cells only")),
-    ("Nucleus vs cell|suspensions", "11 nucleus,|63 cell atlases",
+    ("Nucleus vs cell|suspensions", "11 nucleus,|61 cell atlases",
      (lambda x, y: g_pair(x, y, [22, 52], ["#B6BCFD", EPI], ["cell", "nucleus"]), "higher in nuclei"),
      (lambda x, y: g_pair(x, y, [34, 34], ["#B6BCFD", EPI], ["cell", "nucleus"]), "no difference")),
     ("Plate vs droplet|libraries", "Tabula Sapiens,|LuCA",

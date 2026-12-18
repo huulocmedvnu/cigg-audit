@@ -5,7 +5,7 @@ droplet single-cell data*.
 
 Immunoglobulin (Ig) transcripts in malignant and other non-B cells of droplet single-cell RNA-seq are tested against
 ambient RNA released by the plasma cells of the same sample: their plasma-marker ratio, repertoire and dependence
-on plasma-cell load in 74 CELLxGENE atlases, single cells of the lung cancer atlas LuCA, hashtag-pooled CITE-seq
+on plasma-cell load in 72 CELLxGENE atlases, single cells of the lung cancer atlas LuCA, hashtag-pooled CITE-seq
 runs and the original small cell lung cancer libraries. Ig production by carcinoma cells is then tested without
 plasma-cell RNA, in cancer cell lines (RNA and two proteomic datasets), in xenografts whose stroma is of mouse
 origin and at the chromatin of the Ig loci (ENCODE DNase-seq, colorectal cancer scATAC-seq).
@@ -86,7 +86,7 @@ item manifest and integrity check. In short:
 
 | Source | Use |
 |---|---|
-| CELLxGENE Census release 2025-11-08, 74 droplet datasets (`config/datasets.tsv`) | atlas tests |
+| CELLxGENE Census release 2025-11-08, 74 datasets (`config/datasets.tsv`), 72 with Ig counts | atlas tests |
 | LuCA extended atlas (Salcher et al. 2022), one of the 74 | single-cell tests of the Ig-high malignant state |
 | PRJNA903556 (Wu et al. 2023), 10 scRNA-seq libraries | reanalysis of the small cell lung cancer claim |
 | GSE154826 (Leader et al. 2021), 20 hashtag-pooled CITE-seq runs | pooled blood and tumour cells, antibody tags, empty droplets |

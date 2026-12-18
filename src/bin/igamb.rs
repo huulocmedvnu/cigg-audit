@@ -74,6 +74,12 @@ fn main() -> Result<()> {
             e.2 |= mal;
             e.0.cls.entry(cl).or_default().add(&agg);
         }
+        // datasets distributed without Ig counts cannot inform any Ig measure
+        if by.values().all(|e| e.0.cls.values().all(|x| x.sum(IGC) == 0)) {
+            nds -= 1;
+            eprintln!("no Ig counts, dataset left out: {id}");
+            continue;
+        }
         for (_, (mut s, tc, mal)) in by {
             let best = tc.iter().max_by_key(|x| x.1).unwrap().0.clone();
             s.tissue = best.0;
@@ -165,7 +171,7 @@ fn main() -> Result<()> {
     for (c, v) in &free {
         writeln!(
             sm,
-            "plasma-free {c}\tn {}\tmedian CPM {:.1}",
+            "plasma-free {c}\tn {}\tmedian CPM {:.3}",
             v.len(),
             cigg::median(v.clone())
         )?;
