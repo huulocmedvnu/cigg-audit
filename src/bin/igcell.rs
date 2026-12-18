@@ -1,7 +1,7 @@
 //! igcell: stream a CELLxGENE h5ad once; dense per-cell counts of a small gene panel plus total UMI, and every
 //! obs column. usage: igcell <file.h5ad> <out_prefix> [chunk=50000]
 //! writes <out>.obs.tsv.gz (all obs columns, matrix order), <out>.genes.txt, <out>.cells.bin
-//!        (per cell: u32 N, then u16 count per panel gene, little endian)
+//!        (per cell: u32 N, then u32 count per panel gene, little endian)
 use anyhow::{bail, Context, Result};
 use cigg::fastcsr::{prefetch_csr, row_ranges};
 use flate2::{write::GzEncoder, Compression};
@@ -141,17 +141,17 @@ fn main() -> Result<()> {
     for item in prefetch_csr(path, mpath, indptr.clone(), row_ranges(nc, chunk, 1)) {
         let (_r0, p, ix, v) = item?;
         let n = p.len() - 1;
-        let rec: Vec<(u32, Vec<u16>)> = (0..n)
+        let rec: Vec<(u32, Vec<u32>)> = (0..n)
             .into_par_iter()
             .map(|c| {
                 let (lo, hi) = (p[c], p[c + 1]);
-                let mut cnt = vec![0u16; np];
+                let mut cnt = vec![0u32; np];
                 let mut tot = 0f64;
                 for q in lo..hi {
                     tot += v[q] as f64;
                     let k = pidx[ix[q] as usize];
                     if k != u16::MAX {
-                        cnt[k as usize] = (v[q].round() as u32).min(65535) as u16;
+                        cnt[k as usize] = v[q].round() as u32;
                     }
                 }
                 (tot.round() as u32, cnt)

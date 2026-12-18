@@ -338,3 +338,26 @@ P2 (secondary, LuCA tumour units, unpaired): units with >= 10 plasma and >= 20 m
 K_mal in plate units vs droplet units (Mann-Whitney), and within plate units log10(K_mal / K_T/NK).
 Same thresholds on the difference of medians (<= -1 dependent; within [-0.3, 0.3] independent).
 Exploratory: the same readouts for T/NK in both sets; Ig-high (CPM >= 1000) fractions by platform.
+
+## Corrections (version 1.2.2; criteria unchanged)
+All results of version 1.2.1 had been seen before these corrections.
+Cell classes. Versions up to 1.2.1 matched cell_type labels by partial name, which misplaced plasmacytoid dendritic
+cells (plasma), mast cells, myofibroblasts, tuft cells and trophoblasts (T/NK), alveolar macrophages, alveolar
+fibroblasts, alveolar capillary endothelial cells and intraepithelial lymphocytes (epithelial) and club cells (B), and
+counted malignant cells of lymphoma, glioma and melanoma as epithelial. Every label of the Census release is now
+assigned to one class (config/label_classes.tsv, `classify` in src/lib.rs, scripts/cell_classes.py). The epithelial
+class holds all epithelial types and the malignant cells of carcinomas. "Units" above names fewer types; that list is
+kept as a sensitivity analysis (results/exploratory/plan_labels). With the unchanged eligibility rule (>= 50 plasma,
+>= 500 epithelial cells), 60 datasets of the whole release qualify, 58 of them with Ig counts.
+LuCA per-gene counts (Amendments 3 and 5 D). Per-cell counts were capped at 65,535, which truncated Smart-seq2
+plasma cells. They are now stored in full.
+Positive control (Amendment 5). The dataset that supplies the foreign profile is always one with Ig counts, and the load
+slope adds only the constant-region part of the dose, as L does.
+Blood T/NK repertoire (C1 of Amendment 6). The comparator is the one planned, the lanes of the other patient with
+blood samples. The lanes of all other patients are an exploratory line.
+Cell-line chromatin (Amendment 9). 8988T, HuH-7.5 and RCC are grouped with the carcinoma lines.
+Outcomes that changed: lymph node comparison (46% to 75%, met), C1 (8 of 11 to 11 of 11, met), four-gene definition at
+3,000 CPM (met), single-gene definition IGHG4 at 1,000 CPM (inconclusive) and nucleus versus cell (P = 4.4e-3 against the threshold of 0.001, inconclusive).
+Exploratory additions: site model in 10x samples only with sample-level resampling, stricter assignment rules in the
+CITE-seq lanes (results/exploratory/cite_*), atlases with the two datasets without Ig counts.
+The H thresholds of Amendment 10 stay at 29 and 147 CPM.

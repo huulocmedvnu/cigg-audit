@@ -245,7 +245,7 @@ for r in tp:
     a, b = num(r["logK_epi_dr"]), num(r["logK_epi_pl"])
     fig.add_trace(go.Scatter(x=[0, 1], y=[a, b], mode="lines+markers", line=dict(color=T.rgba(COL["epi"], 0.7), width=T.pt(0.8)),
                              marker=dict(size=4, color=COL["epi"]), showlegend=False), 2, 1)
-labs = sorted(((num(r["logK_epi_pl"]), r["tissue_general"].replace("respiratory system", "trachea")) for r in tp), reverse=True)
+labs = sorted(((num(r["logK_epi_pl"]), r["tissue_general"].replace("respiratory system", "trachea").replace("bladder organ", "bladder")) for r in tp), reverse=True)
 yl = []
 for y, t in labs:
     yl.append(min(y, yl[-1] - 0.3) if yl else y)
@@ -406,7 +406,8 @@ ws = text("widened_summary.txt")
 cls_L = {m.group(1): float(m.group(2)) for m in re.finditer(r"^(\w+)\tn \d+\tmedian_L ([-\d.]+)", ws, re.M)}
 cls_b = {m.group(1): [float(m.group(i)) for i in (2, 3, 4)] for m in re.finditer(r"^(\w+)\t.*slope ([-\d.]+) \[([-\d.]+), ([-\d.]+)\]", ws, re.M)}
 pall = re.search(r"^ALL\tn \d+\town_match \d+ \(([\d.]+)%\)\tchance ([\d.]+)%\tP \S+\tmedian_L ([-\d.]+)", text("primary_summary.txt"), re.M).groups()
-own_pct, chance_pct, epi_L = (float(x) for x in pall)
+own_pct, chance_pct = float(pall[0]), float(pall[1])
+epi_L = float(re.search(r"^P1 monoclonal\tm 0\tCPM added 0\tmedian_L ([-\d.]+)", txt, re.M).group(1))  # all evaluable samples
 nuc = {m.group(1): float(m.group(2)) for m in re.finditer(r"^N1 (\w+)\tnucleus.*?contrast ([-\d.]+)\t", txt, re.M)}
 shrink = float(re.search(r"^M1 LN_metastasis vs primary: .*\(shrink (\d+)%\)", text("meta_summary.txt"), re.M).group(1))
 c1 = re.search(r"^C1 lanes (\d+)\town-match \d+ \((\d+)%\)\tmedian log2 ratio ([-\d.]+)", text("cite_summary.txt"), re.M).groups()
@@ -427,7 +428,7 @@ SC = [
     ("", "Load slope, five classes", [v[0] for v in cls_b.values()], (0.5, 1.5), None, (0, 1.6), False,
      f"{min(v[0] for v in cls_b.values()):.2f} to {max(v[0] for v in cls_b.values()):.2f}"),
     ("", "Repertoire own-match (%)", [own_pct], (70, 100), (0, 2 * chance_pct), (0, 100), False, f"{own_pct:.1f}"),
-    ("", "Nucleus minus cell, log<sub>2</sub>", list(nuc.values()), (1, INF), (-0.5, 0.5), (-1, 3), False, f"{min(nuc.values()):.2f} to {max(nuc.values()):.2f}"),
+    ("", "Nucleus minus cell, epithelial, log<sub>2</sub>", [nuc["Epi"]], (1, INF), (-0.5, 0.5), (-1, 3), False, f"{nuc['Epi']:.2f}"),
     ("LuCA", "Ig-high fraction vs load, <i>ρ</i>", [float(lsum[1])], (0.5, 1), None, (-0.2, 1), False, f"{float(lsum[1]):.2f}"),
     ("", "Malignant vs T/NK Ig-high, log<sub>2</sub>", [float(lsum[3])], (-1, 1), (2, INF), (-3, 3), False, T.m(float(lsum[3]))),
     ("", "Lymph node effect explained (%)", [shrink], (50, 100), None, (0, 100), False, f"{shrink:.0f}"),
@@ -464,7 +465,7 @@ for i, (grp, lab, vals, amb, intr, rng, lg, vt) in enumerate(SC, start=1):
                                  showlegend=name not in shown, hoverinfo="skip"), i, 1)
             shown.add(name)
     fig.add_trace(go.Scatter(x=[tf(v) for v in vals], y=[0.5] * len(vals), mode="markers",
-                             marker=dict(size=6, color=T.INK, line=dict(color="white", width=0.6)), name="observed", legendrank=3,
+                             marker=dict(size=6, color=T.INK, line=dict(color="white", width=0.6)), name="observed", legendrank=3, cliponaxis=False,
                              showlegend=i == 1), i, 1)
     ticks = dict(tickvals=[-3, -2, -1, 0, 1, 2], ticktext=["0.001", "0.01", "0.1", "1", "10", "100"]) if lg else {}
     fig.update_xaxes(range=[lo, hi], showline=True, ticklen=2, tickfont=dict(size=T.SIZE_TICK), **ticks, row=i, col=1)

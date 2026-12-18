@@ -32,14 +32,14 @@ fn main() -> Result<()> {
         .collect();
     let mut raw = Vec::new();
     std::fs::File::open(format!("{pre}.cells.bin"))?.read_to_end(&mut raw)?;
-    let rs = 4 + 2 * np;
+    let rs = 4 + 4 * np;
     let (n, ig): (Vec<u32>, Vec<f64>) = raw
         .chunks_exact(rs)
         .map(|r| {
             let n = u32::from_le_bytes(r[0..4].try_into().unwrap());
             let ig: f64 = igk
                 .iter()
-                .map(|&k| u16::from_le_bytes([r[4 + 2 * k], r[5 + 2 * k]]) as f64)
+                .map(|&k| u32::from_le_bytes(r[4 + 4 * k..8 + 4 * k].try_into().unwrap()) as f64)
                 .sum();
             (n, ig)
         })
@@ -85,7 +85,7 @@ fn main() -> Result<()> {
         if x[c_ct] == "malignant cell" {
             s.mal.push(i);
         } else {
-            match classify(x[c_ct]) {
+            match classify(x[c_ct], "") {
                 Class::Tnk => s.tnk.push(i),
                 Class::Plasma => s.pc.push(i),
                 _ => {}

@@ -101,6 +101,10 @@ impl Peaks {
     }
 }
 
+/// Carcinoma lines of ENCODE without an entry of the same name in the Cell Model Passports:
+/// pancreatic (8988T), hepatocellular (HuH-7.5, a HuH-7 subclone) and renal cell carcinoma (RCC)
+const CARCINOMA_UNLISTED: &[&str] = &["8988T", "HuH-7.5", "RCC"];
+
 fn main() -> Result<()> {
     let a: Vec<String> = std::env::args().collect();
     let (gtf, cfg, pdir, mlist, rna_path, odir) = (&a[1], &a[2], &a[3], &a[4], &a[5], &a[6]);
@@ -284,6 +288,8 @@ fn main() -> Result<()> {
         let hit = cmp.get(&key).or_else(|| cmp.get(&key2)).cloned();
         let group = if slims.contains("B cell") {
             "B_positive_control".to_string()
+        } else if CARCINOMA_UNLISTED.contains(&line) {
+            "carcinoma".to_string()
         } else if hit
             .as_ref()
             .map(|h| h.1.contains("Carcinoma"))

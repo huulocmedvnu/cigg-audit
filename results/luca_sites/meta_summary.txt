@@ -1,28 +1,31 @@
 sample groups (origin | tissue -> samples): {"nan | lung": 2, "normal | lymph node": 10, "normal_adjacent | lung": 105, "tumor_metastasis | adrenal tissue": 3, "tumor_metastasis | brain": 11, "tumor_metastasis | liver": 5, "tumor_metastasis | lymph node": 18, "tumor_metastasis | pleural effusion": 12, "tumor_primary | lung": 222}
-evaluable samples 101
-G1 DEF4 thr 300	n 101	rho 0.771	median R -0.10	median L 0.30	median frac mal 0.054 T NaN	CD274 Ig-high/low log2 mal 0.23 T/NK 0.39	AMBIENT-EXPLAINED
-G1 DEF4 thr 1000	n 101	rho 0.678	median R 0.11	median L 0.39	median frac mal 0.006 T NaN	CD274 Ig-high/low log2 mal 0.63 T/NK 0.45	AMBIENT-EXPLAINED
-G1 DEF4 thr 3000	n 101	rho 0.498	median R 0.65	median L 0.65	median frac mal 0.000 T NaN	CD274 Ig-high/low log2 mal -0.27 T/NK 0.52	INCONCLUSIVE
-G1 IGHG4 thr 300	n 101	rho 0.653	median R 0.21	median L 0.37	median frac mal 0.012 T NaN	CD274 Ig-high/low log2 mal 0.28 T/NK 0.56	AMBIENT-EXPLAINED
-G1 IGHG4 thr 1000	n 101	rho 0.551	median R 0.76	median L 0.84	median frac mal 0.000 T NaN	CD274 Ig-high/low log2 mal 0.66 T/NK 0.78	AMBIENT-EXPLAINED
-G1 IGHG4 thr 3000	n 101	rho 0.318	median R 1.08	median L 1.57	median frac mal 0.000 T NaN	CD274 Ig-high/low log2 mal -0.04 T/NK 1.20	INCONCLUSIVE
-G1 IGHG1 thr 300	n 101	rho 0.728	median R -0.15	median L 0.34	median frac mal 0.009 T NaN	CD274 Ig-high/low log2 mal 0.60 T/NK 0.62	AMBIENT-EXPLAINED
-G1 IGHG1 thr 1000	n 101	rho 0.560	median R 0.51	median L 1.06	median frac mal 0.000 T NaN	CD274 Ig-high/low log2 mal 0.52 T/NK 1.30	INCONCLUSIVE
-G1 IGHG1 thr 3000	n 101	rho 0.296	median R 0.90	median L 2.26	median frac mal 0.000 T NaN	CD274 Ig-high/low log2 mal 1.20 T/NK 1.84	INCONCLUSIVE
-G1 IGHA1 thr 300	n 101	rho 0.684	median R -0.08	median L 0.23	median frac mal 0.020 T NaN	CD274 Ig-high/low log2 mal 0.56 T/NK 0.42	AMBIENT-EXPLAINED
-G1 IGHA1 thr 1000	n 101	rho 0.631	median R 0.16	median L 0.35	median frac mal 0.000 T NaN	CD274 Ig-high/low log2 mal 0.67 T/NK 0.74	AMBIENT-EXPLAINED
-G1 IGHA1 thr 3000	n 101	rho 0.463	median R 0.87	median L 0.20	median frac mal 0.000 T NaN	CD274 Ig-high/low log2 mal -0.08 T/NK 0.54	INCONCLUSIVE
-G1 IGHG2 thr 300	n 101	rho 0.652	median R -0.02	median L 0.77	median frac mal 0.002 T NaN	CD274 Ig-high/low log2 mal 2.55 T/NK 1.29	AMBIENT-EXPLAINED
-G1 IGHG2 thr 1000	n 101	rho 0.269	median R 1.01	median L 1.08	median frac mal 0.000 T NaN	CD274 Ig-high/low log2 mal 4.10 T/NK 1.33	INCONCLUSIVE
-G1 IGHG2 thr 3000	n 101	rho 0.171	median R 1.14	median L NaN	median frac mal 0.000 T NaN	CD274 Ig-high/low log2 mal NaN T/NK NaN	INCONCLUSIVE
-G1 IGKC thr 300	n 101	rho 0.786	median R -0.04	median L 0.48	median frac mal 0.208 T NaN	CD274 Ig-high/low log2 mal 0.23 T/NK 0.47	AMBIENT-EXPLAINED
-G1 IGKC thr 1000	n 101	rho 0.750	median R -0.25	median L 0.46	median frac mal 0.040 T NaN	CD274 Ig-high/low log2 mal 0.72 T/NK 0.42	AMBIENT-EXPLAINED
-G1 IGKC thr 3000	n 101	rho 0.718	median R -0.01	median L 0.41	median frac mal 0.003 T NaN	CD274 Ig-high/low log2 mal -0.38 T/NK 0.33	AMBIENT-EXPLAINED
-M1 group LN_metastasis	samples 7	mean frac mal 0.007	mean frac T/NK 0.010	mean A 1.49e-2
-M1 group normal	samples 2	mean frac mal 0.000	mean frac T/NK 0.012	mean A 2.44e-3
-M1 group other_metastasis	samples 7	mean frac mal 0.045	mean frac T/NK 0.072	mean A 6.93e-2
-M1 group primary	samples 85	mean frac mal 0.121	mean frac T/NK 0.165	mean A 6.03e-2
-M1 LN_metastasis vs primary: logOR unadjusted -1.791, adjusted 0.961 (shrink 46%)
-M1 other_metastasis vs primary: logOR unadjusted -2.743, adjusted -0.419 (shrink 85%)
-M1 normal vs primary: logOR unadjusted -18.243, adjusted -15.243 (shrink 16%)
-M1 covariates: log10 A 0.499, logit T/NK Ig-high 0.968
+evaluable samples 90
+G1 DEF4 thr 300	n 90	rho 0.645	median R -0.24	median L 0.28	median frac mal 0.071 T NaN	CD274 Ig-high/low log2 mal 0.17 T/NK 0.27	AMBIENT-EXPLAINED
+G1 DEF4 thr 1000	n 90	rho 0.583	median R 0.09	median L 0.39	median frac mal 0.010 T NaN	CD274 Ig-high/low log2 mal 0.64 T/NK 0.42	AMBIENT-EXPLAINED
+G1 DEF4 thr 3000	n 90	rho 0.515	median R 0.63	median L 0.65	median frac mal 0.000 T NaN	CD274 Ig-high/low log2 mal -0.27 T/NK 0.57	AMBIENT-EXPLAINED
+G1 IGHG4 thr 300	n 90	rho 0.559	median R 0.20	median L 0.33	median frac mal 0.015 T NaN	CD274 Ig-high/low log2 mal -0.27 T/NK 0.72	AMBIENT-EXPLAINED
+G1 IGHG4 thr 1000	n 90	rho 0.462	median R 0.74	median L 0.83	median frac mal 0.000 T NaN	CD274 Ig-high/low log2 mal 0.75 T/NK 0.78	INCONCLUSIVE
+G1 IGHG4 thr 3000	n 90	rho 0.310	median R 1.11	median L 1.56	median frac mal 0.000 T NaN	CD274 Ig-high/low log2 mal -0.04 T/NK 1.55	INCONCLUSIVE
+G1 IGHG1 thr 300	n 90	rho 0.608	median R -0.16	median L 0.34	median frac mal 0.014 T NaN	CD274 Ig-high/low log2 mal 0.58 T/NK 0.71	AMBIENT-EXPLAINED
+G1 IGHG1 thr 1000	n 90	rho 0.502	median R 0.52	median L 1.06	median frac mal 0.000 T NaN	CD274 Ig-high/low log2 mal 0.64 T/NK 1.43	INCONCLUSIVE
+G1 IGHG1 thr 3000	n 90	rho 0.307	median R 0.92	median L 1.19	median frac mal 0.000 T NaN	CD274 Ig-high/low log2 mal 1.20 T/NK 1.81	INCONCLUSIVE
+G1 IGHA1 thr 300	n 90	rho 0.532	median R -0.10	median L 0.23	median frac mal 0.024 T NaN	CD274 Ig-high/low log2 mal 0.30 T/NK 0.43	AMBIENT-EXPLAINED
+G1 IGHA1 thr 1000	n 90	rho 0.509	median R 0.24	median L 0.34	median frac mal 0.003 T NaN	CD274 Ig-high/low log2 mal 0.67 T/NK 0.69	AMBIENT-EXPLAINED
+G1 IGHA1 thr 3000	n 90	rho 0.452	median R 0.76	median L 0.20	median frac mal 0.000 T NaN	CD274 Ig-high/low log2 mal -0.08 T/NK 0.68	INCONCLUSIVE
+G1 IGHG2 thr 300	n 90	rho 0.542	median R -0.10	median L 0.75	median frac mal 0.004 T NaN	CD274 Ig-high/low log2 mal 2.55 T/NK 1.48	AMBIENT-EXPLAINED
+G1 IGHG2 thr 1000	n 90	rho 0.231	median R 0.94	median L -0.40	median frac mal 0.000 T NaN	CD274 Ig-high/low log2 mal 4.11 T/NK 2.03	INCONCLUSIVE
+G1 IGHG2 thr 3000	n 90	rho 0.226	median R 1.16	median L NaN	median frac mal 0.000 T NaN	CD274 Ig-high/low log2 mal NaN T/NK NaN	INCONCLUSIVE
+G1 IGKC thr 300	n 90	rho 0.553	median R -0.03	median L 0.47	median frac mal 0.241 T NaN	CD274 Ig-high/low log2 mal 0.31 T/NK 0.40	AMBIENT-EXPLAINED
+G1 IGKC thr 1000	n 90	rho 0.561	median R -0.21	median L 0.46	median frac mal 0.052 T NaN	CD274 Ig-high/low log2 mal 0.74 T/NK 0.45	AMBIENT-EXPLAINED
+G1 IGKC thr 3000	n 90	rho 0.613	median R -0.01	median L 0.39	median frac mal 0.005 T NaN	CD274 Ig-high/low log2 mal -0.38 T/NK 0.30	AMBIENT-EXPLAINED
+M1 group LN_metastasis	samples 6	mean frac mal 0.008	mean frac T/NK 0.012	mean A 3.34e-2
+M1 group normal	samples 2	mean frac mal 0.000	mean frac T/NK 0.011	mean A 2.44e-3
+M1 group other_metastasis	samples 6	mean frac mal 0.052	mean frac T/NK 0.085	mean A 8.08e-2
+M1 group primary	samples 76	mean frac mal 0.135	mean frac T/NK 0.182	mean A 7.50e-2
+M1 LN_metastasis vs primary: logOR unadjusted -1.882, adjusted 0.478 (shrink 75%)
+M1 other_metastasis vs primary: logOR unadjusted -2.909, adjusted -0.471 (shrink 84%)
+M1 normal vs primary: logOR unadjusted -18.409, adjusted -15.253 (shrink 17%)
+M1 covariates: log10 A 0.474, logit T/NK Ig-high 0.949
+M1 sensitivity all platforms: samples 90 (lymph node 6), Ig-high malignant cells per lymph node sample ["0/206", "0/103", "1/271", "0/123", "23/639", "2/241"], logOR unadjusted -1.882 [-5.09, -0.80], adjusted 0.478 [-2.22, 1.74], shrink 75%
+M1 sensitivity 10x only: samples 52 (lymph node 4), Ig-high malignant cells per lymph node sample ["0/206", "0/103", "1/271", "0/123"], logOR unadjusted -4.916 [-inf, -3.66], adjusted -1.382 [-inf, 2.40], shrink 72%
+lymph node samples: ["Kim_Lee_2020_P1010|Kim_Lee_2020_EBUS_10 10x 3' v2", "Kim_Lee_2020_P1012|Kim_Lee_2020_EBUS_12 10x 3' v2", "Kim_Lee_2020_P1013|Kim_Lee_2020_EBUS_13 10x 3' v2", "Kim_Lee_2020_P1019|Kim_Lee_2020_EBUS_19 10x 3' v2", "Maynard_Bivona_2020_TH171|Maynard_Bivona_2020_LT_S63 Smart-seq2", "Maynard_Bivona_2020_TH248|Maynard_Bivona_2020_LT_S69 Smart-seq2"]

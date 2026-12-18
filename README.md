@@ -5,7 +5,7 @@ droplet single-cell data*.
 
 Immunoglobulin (Ig) transcripts in malignant and other non-B cells of droplet single-cell RNA-seq are tested against
 ambient RNA released by the plasma cells of the same sample: their plasma-marker ratio, repertoire and dependence
-on plasma-cell load in 72 CELLxGENE atlases, single cells of the lung cancer atlas LuCA, hashtag-pooled CITE-seq
+on plasma-cell load in 58 CELLxGENE atlases, single cells of the lung cancer atlas LuCA, hashtag-pooled CITE-seq
 runs and the original small cell lung cancer libraries. Ig production by carcinoma cells is then tested without
 plasma-cell RNA, in cancer cell lines (RNA and two proteomic datasets), in xenografts whose stroma is of mouse
 origin and at the chromatin of the Ig loci (ENCODE DNase-seq, colorectal cancer scATAC-seq).
@@ -52,7 +52,8 @@ make all` reruns selected steps once the inputs of earlier steps exist.
 | 7 | `07_celllines.sh` | `cellfit`, `cellref` | 1.2 GB | 37 s after download | 9 GB |
 | 8 | `08_chromatin.sh` | `chromfit` | 0.4 GB | 22 s after download | 0.1 GB |
 | 9 | `09_xeno_atac.sh` | `pdxfit`, `atacfit` | about 17 GB | 11 min after download | 0.1 GB |
-| 11 | `11_review_checks.sh` | `pdxgenes`, `lineig`, `citesoup`, `lucaumi`, `igamb`, `cellcount` | none | 36 s | 6.6 GB |
+| 11 | `11_review_checks.sh` | `pdxgenes`, `lineig`, `citesoup`, `lucaumi`, `igfit`, `igamb`, `igcheck`, `citefit`, `cellcount` | none | 36 s | 6.6 GB |
+| 12 | `12_plate.sh` | `plate_extract.py`, `plate_tests.py` | not measured | not measured | not measured |
 | 10 | `10_figures.sh` | `figures/make_figures.py` | none | 5 s | 0.1 GB |
 
 \*Measured on the reference server (2 x Intel Xeon Platinum 8168, 96 threads, 125 GB RAM, NVMe) with inputs already
@@ -69,8 +70,8 @@ downloaded and `RAYON_NUM_THREADS=16`.
   needs `H5Dchunk_iter`, available from 1.14) and sra-tools 3.4.1. Also `curl`, `bash`, `md5sum`, `bc`, GNU `time`.
 - Building outside step 0 needs the HDF5 prefix, for example
   `HDF5_DIR=$TOOLS/mamba/envs/h5 RUSTFLAGS="-C link-args=-Wl,-rpath,$TOOLS/mamba/envs/h5/lib" make check`.
-- Figures: Python 3 with `figures/requirements.txt` and `rsvg-convert`. Python draws figures only and performs no
-  analysis. `scripts/select_datasets.py` queried the CELLxGENE Census API once to list the datasets; its output,
+- Figures: Python 3 with `figures/requirements.txt` and `rsvg-convert`. Python draws the figures and runs the
+  plate-based versus droplet comparison (`workflow/12_plate.sh`). `scripts/select_datasets.py` queried the CELLxGENE Census API once to list the datasets; its output,
   `config/datasets.tsv`, is committed.
 
 ## Configuration
@@ -86,8 +87,8 @@ item manifest and integrity check. In short:
 
 | Source | Use |
 |---|---|
-| CELLxGENE Census release 2025-11-08, 74 datasets (`config/datasets.tsv`), 72 with Ig counts | atlas tests |
-| LuCA extended atlas (Salcher et al. 2022), one of the 74 | single-cell tests of the Ig-high malignant state |
+| CELLxGENE Census release 2025-11-08, 60 datasets (`config/datasets.tsv`), 58 with Ig counts | atlas tests |
+| LuCA extended atlas (Salcher et al. 2022), one of the 60 | single-cell tests of the Ig-high malignant state |
 | PRJNA903556 (Wu et al. 2023), 10 scRNA-seq libraries | reanalysis of the small cell lung cancer claim |
 | GSE154826 (Leader et al. 2021), 20 hashtag-pooled CITE-seq runs | pooled blood and tumour cells, antibody tags, empty droplets |
 | Cell Model Passports RNA-seq (Sanger and Broad lines, organoids excluded), ProCan-DepMapSanger and CCLE proteomics | cancer cell lines |
@@ -126,7 +127,7 @@ the t test, the Mann-Whitney test and the fixed-effects slope. Lints switched of
 | `results/` | every derived table of the study, at the paths written under `$ROOT/results` (see `results/README.md`) |
 | `figures/` | data-figure script (`make_figures.py`), Figure 1 and Supplementary Figures 4 and 5 schematic scripts, the design module (`theme.py`) and pinned requirements |
 | `docs/` | `analysis_plan.md` (pre-specified rules and amendments), `provenance.md` (figure and table sources) |
-| `scripts/` | `select_datasets.py`, the Census query that produced `config/datasets.tsv`; `plate_extract.py` and `plate_tests.py`, the plate-based versus droplet comparison (Amendment 12, results in `results/plate/`) |
+| `scripts/` | `select_datasets.py`, the Census query that produced `config/datasets.tsv`; `cell_classes.py`, the label-to-class rules shared by the Python scripts; `shared_barcodes.py`, the overlap of cell barcodes between xenograft libraries; `plate_extract.py` and `plate_tests.py`, the plate-based versus droplet comparison (Amendment 12, results in `results/plate/`) |
 
 ## Programs (`src/bin`)
 
@@ -137,7 +138,7 @@ the t test, the Mann-Whitney test and the fixed-effects slope. Lints switched of
 | `igfit` | 2 | epithelial $L$ and repertoire own-match in the atlases |
 | `igamb` | 2, 11 | $L$ and load slope of five non-B classes, plasma-free samples, plasma markers left out in turn |
 | `igluca` | 3 | Ig-high malignant fraction against plasma-cell load, malignant against T/NK at matched depth |
-| `igmeta` | 3 | published four-gene definition, CD274 contrast, site model |
+| `igmeta` | 3 | four-gene definition, CD274 contrast, site model |
 | `mkpanel` | 4 | gene panel and query regions of the SCLC libraries |
 | `samig` | 4 | per-barcode UMI counts of the panel genes from aligned reads |
 | `sclcfit` | 4, 5 | $L$, repertoire, ASCL1 contrast and DERL3 share in the SCLC libraries |

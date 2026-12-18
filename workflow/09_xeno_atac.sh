@@ -20,6 +20,7 @@ tail -n +2 $REPO/config/pdx_samples.tsv | while IFS=$'\t' read se sa pr ho fb mb
   done
 done
 nice -n $NICE $BIN/pdxfit $REPO/config/pdx_samples.tsv $X $ROOT/results/xeno
+nice -n $NICE python3 $REPO/scripts/shared_barcodes.py $REPO/config/pdx_samples.tsv $X $ROOT/results/xeno/shared_barcodes.tsv
 # A
 A=$ROOT/atac; mkdir -p $A/frag
 GD=https://drive.usercontent.google.com/download

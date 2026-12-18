@@ -1,0 +1,909 @@
+cell_type	disease	class
+Axl+ dendritic cell, human		mye
+B cell		b
+B-1 B cell		b
+B-1a B cell		b
+B-1b B cell		b
+B-2 B cell		b
+BEST4+ colonocyte		epi
+BEST4+ enterocyte		epi
+Be cell		b
+Bergmann glial cell		other
+CD14-low, CD16-positive monocyte		mye
+CD14-positive monocyte		mye
+CD14-positive, CD16-low monocyte		mye
+CD14-positive, CD16-negative classical monocyte		mye
+CD14-positive, CD16-positive monocyte		mye
+CD141-positive myeloid dendritic cell		mye
+CD16-negative, CD56-bright natural killer cell, human		tnk
+CD16-positive, CD56-dim natural killer cell, human		tnk
+CD1c-positive myeloid dendritic cell		mye
+CD22-positive, CD38-low small pre-B cell		b
+CD34-negative, CD117-positive innate lymphoid cell, human		other
+CD34-positive, CD38-negative hematopoietic stem cell		other
+CD34-positive, CD56-positive, CD117-positive common innate lymphoid precursor, human		other
+CD4-negative, CD8-negative, alpha-beta intraepithelial T cell		tnk
+CD4-positive helper T cell		tnk
+CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T cell		tnk
+CD4-positive, CD25-positive, alpha-beta regulatory T cell		tnk
+CD4-positive, alpha-beta T cell		tnk
+CD4-positive, alpha-beta cytotoxic T cell		tnk
+CD4-positive, alpha-beta memory T cell		tnk
+CD4-positive, alpha-beta thymocyte		tnk
+CD8-alpha alpha positive, gamma-delta intraepithelial T cell		tnk
+CD8-alpha-alpha-positive, alpha-beta intraepithelial T cell		tnk
+CD8-alpha-beta-positive, alpha-beta intraepithelial T cell		tnk
+CD8-positive, CD28-negative, alpha-beta regulatory T cell		tnk
+CD8-positive, alpha-beta T cell		tnk
+CD8-positive, alpha-beta cytotoxic T cell		tnk
+CD8-positive, alpha-beta memory T cell		tnk
+CD8-positive, alpha-beta memory T cell, CD45RO-positive		tnk
+CD8-positive, alpha-beta regulatory T cell		tnk
+CD8-positive, alpha-beta thymocyte		tnk
+CD8aa(I) thymocyte		tnk
+Cajal-Retzius cell		other
+GABAergic amacrine cell		other
+GABAergic interneuron		other
+GABAergic neuron		other
+GIP cell		epi
+H1 horizontal cell		other
+H2 horizontal cell		other
+Hofbauer cell		mye
+ILC1, human		other
+IgA plasma cell		pc
+IgA plasmablast		pc
+IgG memory B cell		b
+IgG plasma cell		pc
+IgG plasmablast		pc
+IgG-negative class switched memory B cell		b
+IgM plasma cell		pc
+Kupffer cell		mye
+L2/3 intratelencephalic projecting glutamatergic neuron		other
+L2/3-6 intratelencephalic projecting glutamatergic neuron		other
+L3 intratelencephalic projecting glutamatergic neuron		other
+L4 intratelencephalic projecting glutamatergic neuron		other
+L4/5 intratelencephalic projecting glutamatergic neuron		other
+L5 extratelencephalic projecting glutamatergic cortical neuron		other
+L5 intratelencephalic projecting glutamatergic neuron		other
+L5/6 near-projecting glutamatergic neuron		other
+L5/6 near-projecting glutamatergic neuron of the primary motor cortex		other
+L6 corticothalamic-projecting glutamatergic cortical neuron		other
+L6 intratelencephalic projecting glutamatergic neuron		other
+L6 intratelencephalic projecting glutamatergic neuron of the primary motor cortex		other
+L6b glutamatergic cortical neuron		other
+L6b glutamatergic neuron of the primary motor cortex		other
+Langerhans cell		mye
+Leydig cell		other
+M cell of gut		epi
+MHC-II-positive classical monocyte		mye
+Merkel cell		epi
+Mueller cell		other
+NKp44-negative group 3 innate lymphoid cell, human		other
+NKp44-positive group 3 innate lymphoid cell, human		other
+OFF midget ganglion cell		other
+OFF parasol ganglion cell		other
+OFF-bipolar cell		other
+OFFx cell		other
+ON midget ganglion cell		other
+ON parasol ganglion cell		other
+ON-bipolar cell		other
+ON-blue cone bipolar cell		other
+P/D1 enteroendocrine cell		epi
+PP cell		epi
+Purkinje cell		other
+S cone cell		other
+Schwann cell		other
+Schwann cell precursor		other
+Sertoli cell		other
+T cell		tnk
+T follicular helper cell		tnk
+T follicular regulatory cell		tnk
+T-helper 1 cell		tnk
+T-helper 17 cell		tnk
+T-helper 2 cell		tnk
+T-helper 22 cell		tnk
+TAC3-positive striatal interneuron		other
+TREM2-positive macrophage		mye
+Tc1 cell		tnk
+VIP GABAergic cortical interneuron		other
+abnormal cell		other
+acinar cell		epi
+acinar cell of salivary gland		epi
+activated CD4-positive, alpha-beta T cell		tnk
+activated CD4-positive, alpha-beta T cell, human		tnk
+activated CD8-positive, alpha-beta T cell		tnk
+activated CD8-positive, alpha-beta T cell, human		tnk
+activated type II NK T cell		tnk
+adipocyte		other
+adipocyte of breast		other
+adipocyte of epicardial fat of left ventricle		other
+adipocyte of omentum tissue		other
+adventitial cell		other
+adventitial fibroblast		fib
+afferent neuron		other
+airway submucosal gland collecting duct epithelial cell		epi
+airway submucosal gland duct basal cell		epi
+alpha-beta T cell		tnk
+alternatively activated macrophage		mye
+alveolar adventitial fibroblast		fib
+alveolar capillary type 1 endothelial cell		endo
+alveolar capillary type 2 endothelial cell		endo
+alveolar macrophage		mye
+alveolar type 1 fibroblast cell		fib
+amacrine cell		other
+angiogenic pericyte		other
+anterior lens cell		other
+antibody secreting cell		pc
+arachnoid barrier cell		other
+articular chondrocyte		other
+astrocyte		other
+astrocyte of the cerebral cortex		other
+basal cell		epi
+basal cell of epidermis		epi
+basal cell of epithelium of bronchus		epi
+basal cell of epithelium of lobular bronchiole		epi
+basal cell of epithelium of trachea		epi
+basal cell of prostate epithelium		epi
+basal cell of urothelium		epi
+basal epithelial cell of prostatic duct		epi
+basal epithelial cell of tracheobronchial tree		epi
+basal-myoepithelial cell of mammary gland		epi
+basophil		mye
+basophil mast progenitor cell		mye
+basophilic erythroblast		other
+bipolar neuron		other
+bladder urothelial cell		epi
+blood cell		other
+blood vessel endothelial cell		endo
+blood vessel smooth muscle cell		other
+bone marrow cell		other
+brain vascular cell		other
+brainstem motor neuron		other
+bronchial epithelial cell		epi
+bronchial goblet cell		epi
+bronchial smooth muscle cell		other
+bronchiolar smooth muscle cell		other
+bronchus fibroblast of lung		fib
+brush cell of trachea		epi
+brush cell of tracheobronchial tree		epi
+capillary endothelial cell		endo
+cardiac blood vessel endothelial cell		endo
+cardiac endothelial cell		endo
+cardiac mesenchymal cell		other
+cardiac muscle cell		other
+cardiac muscle myoblast		other
+cardiac neuron		other
+caudal ganglionic eminence derived cortical interneuron		other
+cell		other
+cell in vitro		other
+cell of skeletal muscle		other
+central memory CD4-positive, alpha-beta T cell		tnk
+central memory CD8-positive, alpha-beta T cell		tnk
+central nervous system macrophage		mye
+central nervous system neuron		other
+centrilobular region hepatocyte		epi
+centroblast		b
+centrocyte		b
+cerebellar granule cell		other
+cerebellar granule cell precursor		other
+cerebellar neuron		other
+cerebellum glutamatergic neuron		other
+cerebral cortex GABAergic interneuron		other
+cerebral cortex endothelial cell		endo
+cerebral cortex neuron		other
+cerebral cortex pyramidal neuron		other
+chandelier cell		other
+chandelier pvalb GABAergic cortical interneuron		other
+cholangiocyte		epi
+chondroblast		other
+chondrocyte		other
+chorionic trophoblast cell		other
+choroid plexus epithelial cell		epi
+choroid plexus macrophage		mye
+chromaffin cell		other
+ciliary muscle cell		other
+ciliated cell		epi
+ciliated epithelial cell		epi
+class switched memory B cell		b
+classical monocyte		mye
+club cell		epi
+club-like cell of the urethral epithelium		epi
+collagen secreting cell		other
+colon endothelial cell		endo
+colon epithelial cell		epi
+colon goblet cell		epi
+colon macrophage		mye
+colonocyte		epi
+columnar/cuboidal epithelial cell		epi
+committed oligodendrocyte precursor		other
+common dendritic progenitor		mye
+common lymphoid progenitor		other
+common myeloid progenitor		mye
+cone retinal bipolar cell		other
+conjunctival epithelial cell		epi
+connective tissue cell		other
+contractile cell		other
+conventional dendritic cell		mye
+cord blood hematopoietic stem cell		other
+corneal endothelial cell		endo
+corneal epithelial cell		epi
+cortical cell of adrenal gland		other
+cortical interneuron		other
+cortical thymic epithelial cell		epi
+corticomedullary thymic epithelial cell		epi
+corticothalamic-projecting glutamatergic cortical neuron		other
+cycling T cell		tnk
+cycling basal cell		epi
+cycling macrophage		mye
+cycling myeloid cell		mye
+cycling plasma cell		pc
+cycling pulmonary alveolar type 2 cell		epi
+cycling stromal cell		fib
+cytotoxic T cell		tnk
+decidual cell		other
+decidual natural killer cell, human		tnk
+dendritic cell		mye
+dendritic cell, human		mye
+dermis microvascular lymphatic vessel endothelial cell		endo
+deuterosomal cell		epi
+diffuse bipolar 1 cell		other
+diffuse bipolar 2 cell		other
+diffuse bipolar 3a cell		other
+diffuse bipolar 3b cell		other
+diffuse bipolar 4 cell		other
+diffuse bipolar 4a cell		other
+diffuse bipolar 4b cell		other
+diffuse bipolar 5 cell		other
+diffuse bipolar 6 cell		other
+direct pathway medium spiny neuron		other
+dopaminergic neuron		other
+double negative T regulatory cell		tnk
+double negative thymocyte		tnk
+double-positive, alpha-beta thymocyte		tnk
+duct epithelial cell		epi
+early T lineage precursor		tnk
+early colonocyte		epi
+early lymphoid progenitor		other
+early pro-B cell		b
+early promyelocyte		mye
+effector CD4-positive, alpha-beta T cell		tnk
+effector CD8-positive, alpha-beta T cell		tnk
+effector memory CD4-positive, alpha-beta T cell		tnk
+effector memory CD4-positive, alpha-beta T cell, terminally differentiated		tnk
+effector memory CD8-positive, alpha-beta T cell		tnk
+effector memory CD8-positive, alpha-beta T cell, terminally differentiated		tnk
+elicited macrophage		mye
+embryonic blood vessel endothelial progenitor cell		endo
+embryonic fibroblast		fib
+embryonic stem cell		other
+endocardial cell		other
+endocrine cell		other
+endodermal cell		other
+endosteal cell		other
+endothelial cell		endo
+endothelial cell of arteriole		endo
+endothelial cell of artery		endo
+endothelial cell of hepatic sinusoid		endo
+endothelial cell of lymphatic vessel		endo
+endothelial cell of pericentral hepatic sinusoid		endo
+endothelial cell of periportal hepatic sinusoid		endo
+endothelial cell of placenta		endo
+endothelial cell of respiratory system lymphatic vessel		endo
+endothelial cell of sinusoid		endo
+endothelial cell of uterus		endo
+endothelial cell of vascular tree		endo
+endothelial cell of venule		endo
+endothelial stalk cell		endo
+endothelial tip cell		endo
+enteric neuron		other
+enteric smooth muscle cell		other
+enterochromaffin-like cell		epi
+enterocyte		epi
+enterocyte of epithelium of large intestine		epi
+enterocyte of epithelium of small intestine		epi
+enterocyte of epithelium proper of duodenum		epi
+enterocyte of epithelium proper of ileum		epi
+enterocyte of epithelium proper of jejunum		epi
+enterocyte of epithelium proper of small intestine		epi
+enteroendocrine cell		epi
+enteroendocrine cell of colon		epi
+enteroendocrine cell of small intestine		epi
+enteroglial cell		other
+enucleate erythrocyte		other
+enucleated reticulocyte		other
+eosinophil		mye
+ependymal cell		other
+epicardial adipocyte		other
+epidermal Langerhans cell		mye
+epidermal cell		epi
+epithelial cell		epi
+epithelial cell of distal tubule		epi
+epithelial cell of early distal convoluted tubule		epi
+epithelial cell of esophagus		epi
+epithelial cell of exocrine pancreas		epi
+epithelial cell of lower respiratory tract		epi
+epithelial cell of lung		epi
+epithelial cell of nephron		epi
+epithelial cell of pancreas		epi
+epithelial cell of prostate		epi
+epithelial cell of proximal tubule		epi
+epithelial cell of proximal tubule segment 1		epi
+epithelial cell of proximal tubule segment 3		epi
+epithelial cell of small intestine		epi
+epithelial cell of stomach		epi
+epithelial cell of stratum germinativum of esophagus		epi
+epithelial cell of sweat gland		epi
+epithelial cell of thymus		epi
+epithelial cell of urethra		epi
+epithelial cell of uterus		epi
+epithelial fate stem cell		epi
+erythroblast		other
+erythrocyte		other
+erythroid lineage cell		other
+erythroid progenitor cell		other
+erythroid progenitor cell, mammalian		other
+eurydendroid cell		other
+exhausted T cell		tnk
+extracellular matrix secreting cell		other
+extratelencephalic-projecting glutamatergic cortical neuron		other
+extravillous trophoblast		other
+eye photoreceptor cell		other
+fallopian tube secretory epithelial cell		epi
+fast muscle cell		other
+fenestrated endothelial cell		endo
+fetal cardiomyocyte		other
+fetal pre-type II pulmonary alveolar epithelial cell		epi
+fibro/adipogenic progenitor cell		other
+fibroblast		fib
+fibroblast of breast		fib
+fibroblast of cardiac tissue		fib
+fibroblast of choroid plexus		fib
+fibroblast of connective tissue of glandular part of prostate		fib
+fibroblast of connective tissue of nonglandular part of prostate		fib
+fibroblast of connective tissue of prostate		fib
+fibroblast of dermis		fib
+fibroblast of gingiva		fib
+fibroblast of lung		fib
+fibroblast of mammary gland		fib
+fibroblast of the aortic adventitia		fib
+fibroblastic reticular cell		fib
+fibrocyte		other
+flat midget bipolar cell		other
+follicular B cell		b
+follicular dendritic cell		other
+forebrain neuroblast		other
+forebrain radial glial cell		other
+foveolar cell of stomach		epi
+fraction A pre-pro B cell		b
+gamma-delta T cell		tnk
+ganglion interneuron		other
+gastrointestinal tract (lamina propria) macrophage		mye
+germ cell		other
+germinal center B cell		b
+giant bipolar cell		other
+glandular cell of esophagus		epi
+glandular secretory epithelial cell		epi
+glial cell		other
+glioblast		other
+glioblast (sensu Vertebrata)		other
+glomerular capillary endothelial cell		endo
+glomerular endothelial cell		endo
+glomerular mesangial cell		other
+glutamatergic neuron		other
+glycinergic amacrine cell		other
+glycinergic neuron		other
+goblet cell		epi
+granular cell of epidermis		epi
+granule cell		other
+granulocyte		mye
+granulocyte monocyte progenitor cell		mye
+granulosa cell		other
+granzyme K-associated CD8 T cell		tnk
+group 1 innate lymphoid cell		other
+group 2 innate lymphoid cell		other
+group 2 innate lymphoid cell, human		other
+group 3 innate lymphoid cell		other
+group 3 innate lymphoid cell, human		other
+gut absorptive cell		epi
+gut endothelial cell		endo
+hair follicular keratinocyte		epi
+helper T cell		tnk
+hematopoietic cell		other
+hematopoietic multipotent progenitor cell		other
+hematopoietic oligopotent progenitor cell		other
+hematopoietic precursor cell		other
+hematopoietic stem cell		other
+hepatic pit cell		tnk
+hepatic stellate cell		other
+hepatoblast		epi
+hepatocyte		epi
+hippocampal astrocyte		other
+hippocampal granule cell		other
+hippocampal interneuron		other
+hippocampal pyramidal neuron		other
+hypertrophic chondrocyte		other
+hypothalamus cell		other
+immature B cell		b
+immature NK T cell		tnk
+immature Schwann cell		other
+immature T cell		tnk
+immature alpha-beta T cell		tnk
+immature astrocyte		other
+immature innate lymphoid cell		other
+immature microglial cell		mye
+immature natural killer cell		tnk
+immature neutrophil		mye
+immature pericyte		other
+indirect pathway medium spiny neuron		other
+inflammatory cell		other
+inflammatory macrophage		mye
+inhibitory interneuron		other
+inhibitory motor neuron		other
+innate lymphoid cell		other
+intercalated cell of salivary gland		epi
+intermediate cell of urothelium		epi
+intermediate mesodermal cell		other
+intermediate monocyte		mye
+interneuron		other
+interstitial cell		other
+interstitial cell of Cajal		other
+interstitial cell of ovary		other
+intestinal crypt stem cell		epi
+intestinal crypt stem cell of colon		epi
+intestinal crypt stem cell of small intestine		epi
+intestinal enteroendocrine cell		epi
+intestinal epithelial cell		epi
+intestinal tuft cell		epi
+intestine goblet cell		epi
+intraepithelial lymphocyte		tnk
+intrahepatic cholangiocyte		epi
+intratelencephalic-projecting glutamatergic cortical neuron		other
+invaginating midget bipolar cell		other
+ionocyte		epi
+keratinizing barrier epithelial cell		epi
+keratinocyte		epi
+keratocyte		other
+kidney capillary endothelial cell		endo
+kidney cell		other
+kidney collecting duct alpha-intercalated cell		epi
+kidney collecting duct cell		epi
+kidney collecting duct intercalated cell		epi
+kidney collecting duct principal cell		epi
+kidney connecting tubule epithelial cell		epi
+kidney connecting tubule principal cell		epi
+kidney cortex collecting duct epithelial cell		epi
+kidney distal convoluted tubule epithelial cell		epi
+kidney epithelial cell		epi
+kidney interstitial alternatively activated macrophage		mye
+kidney interstitial cell		other
+kidney interstitial fibroblast		fib
+kidney loop of Henle ascending limb epithelial cell		epi
+kidney loop of Henle cortical thick ascending limb epithelial cell		epi
+kidney loop of Henle descending limb epithelial cell		epi
+kidney loop of Henle epithelial cell		epi
+kidney loop of Henle thick ascending limb epithelial cell		epi
+kidney loop of Henle thin ascending limb epithelial cell		epi
+kidney loop of Henle thin descending limb epithelial cell		epi
+kidney outer medulla collecting duct intercalated cell		epi
+kidney pelvis urothelial cell		epi
+kidney proximal convoluted tubule epithelial cell		epi
+kidney resident macrophage		mye
+lactocyte		epi
+lamp5 GABAergic cortical interneuron		other
+large intestine goblet cell		epi
+large pre-B-II cell		b
+late pro-B cell		b
+late promyelocyte		mye
+lateral mesodermal cell		other
+lens epithelial cell		epi
+lens fiber cell		other
+leptomeningeal cell		other
+leukocyte		other
+liver dendritic cell		mye
+luminal adaptive secretory precursor cell of mammary gland		epi
+luminal cell of prostate epithelium		epi
+luminal endometrial multiciliated epithelial cell		epi
+luminal epithelial cell of mammary gland		epi
+luminal hormone-sensing cell of mammary gland		epi
+lung endothelial cell		endo
+lung goblet cell		epi
+lung interstitial macrophage		mye
+lung macrophage		mye
+lung megakaryocyte		other
+lung microvascular endothelial cell		endo
+lung multiciliated epithelial cell		epi
+lung perichondrial fibroblast		fib
+lung pericyte		other
+lung resident memory CD4-positive, alpha-beta T cell		tnk
+lung resident memory CD8-positive, alpha-beta T cell		tnk
+lung secretory cell		epi
+lymphocyte		other
+lymphocyte of B lineage		b
+lymphoid lineage restricted progenitor cell		other
+macroglial cell		other
+macrophage		mye
+macrophage dendritic cell progenitor		mye
+macula densa epithelial cell		epi
+male germ cell		other
+malignant cell	COVID-19	other
+malignant cell	HER2 positive breast carcinoma	epi
+malignant cell	basal cell carcinoma	epi
+malignant cell	breast cancer	epi
+malignant cell	breast mucinous carcinoma	epi
+malignant cell	colorectal cancer	epi
+malignant cell	colorectal carcinoma || metastatic malignant neoplasm	epi
+malignant cell	diffuse large B-cell lymphoma	other
+malignant cell	estrogen-receptor positive breast cancer	epi
+malignant cell	follicular lymphoma	other
+malignant cell	glioblastoma	other
+malignant cell	invasive ductal breast carcinoma	epi
+malignant cell	invasive lobular breast carcinoma	epi
+malignant cell	invasive tubular breast carcinoma || invasive lobular breast carcinoma	epi
+malignant cell	liver cancer	epi
+malignant cell	luminal A breast carcinoma	epi
+malignant cell	luminal B breast carcinoma	epi
+malignant cell	lung adenocarcinoma	epi
+malignant cell	lung cancer	epi
+malignant cell	melanoma	other
+malignant cell	metastatic melanoma	other
+malignant cell	non-small cell lung carcinoma	epi
+malignant cell	nonpapillary renal cell carcinoma	epi
+malignant cell	normal	other
+malignant cell	ovarian cancer	epi
+malignant cell	primary cutaneous diffuse large B-cell lymphoma, Leg type	other
+malignant cell	squamous cell lung carcinoma	epi
+malignant cell	triple-negative breast carcinoma	epi
+malignant cell	uveal melanoma	other
+mammary gland epithelial cell		epi
+mast cell		mye
+mature B cell		b
+mature NK T cell		tnk
+mature T cell		tnk
+mature alpha-beta T cell		tnk
+mature astrocyte		other
+mature conventional dendritic cell		mye
+mature gamma-delta T cell		tnk
+mature microglial cell		mye
+mature neutrophil		mye
+mechanoreceptor cell		other
+medial ganglionic eminence derived GABAergic cortical interneuron		other
+medial ganglionic eminence derived interneuron		other
+medium spiny neuron		other
+medullary thymic epithelial cell		epi
+medullary thymic epithelial cell type 1		epi
+medullary thymic epithelial cell type 2		epi
+medullary thymic epithelial cell type 3		epi
+megakaryocyte		other
+megakaryocyte progenitor cell		other
+megakaryocyte-erythroid progenitor cell		other
+melanocyte		other
+melanocyte of skin		other
+memory B cell		b
+memory CCR4-positive regulatory T cell		tnk
+memory T cell		tnk
+memory regulatory T cell		tnk
+meningeal macrophage		mye
+mesangial cell		other
+mesenchymal cell		other
+mesenchymal lymphangioblast		other
+mesenchymal stem cell		other
+mesenchymal stem cell of adipose tissue		other
+mesenchyme condensation cell		other
+mesodermal cell		other
+mesonephric nephron tubule epithelial cell		epi
+mesothelial cell		other
+mesothelial cell of dura mater		other
+mesothelial cell of epicardium		other
+mesothelial cell of pleura		other
+mesothelial fibroblast		fib
+metallothionein-positive alveolar macrophage		mye
+metamyelocyte		mye
+microcirculation associated smooth muscle cell		other
+microfold cell of epithelium of small intestine		epi
+microglial cell		mye
+midbrain dopaminergic neuron		other
+midget ganglion cell of retina		other
+midzonal region hepatocyte		epi
+migratory enteric neural crest cell		other
+monocyte		mye
+monocyte-derived dendritic cell		mye
+mononuclear leukocyte		other
+mononuclear phagocyte		mye
+motor neuron		other
+mucosa-associated lymphoid tissue macrophage		mye
+mucosal invariant T cell		tnk
+mucous cell of stomach		epi
+mucous neck cell of gastric gland		epi
+mucus secreting cell		epi
+mucus secreting cell of bronchus submucosal gland		epi
+mucus secreting cell of tracheobronchial tree submucosal gland		epi
+multiciliated columnar cell of tracheobronchial tree		epi
+multiciliated epithelial cell		epi
+multiciliated epithelial cell of the bronchus		epi
+mural cell		other
+muscle cell		other
+muscle fibroblast		fib
+muscle precursor cell		other
+myelinating Schwann cell		other
+myelocyte		mye
+myeloid cell		mye
+myeloid dendritic cell		mye
+myeloid dendritic cell, human		mye
+myeloid leukocyte		mye
+myeloid lineage restricted progenitor cell		mye
+myo-medullary thymic epithelial cell		epi
+myoblast		other
+myoepithelial cell		epi
+myoepithelial cell of bronchus submucosal gland		epi
+myofibroblast cell		fib
+myometrial cell		other
+naive B cell		b
+naive T cell		tnk
+naive regulatory T cell		tnk
+naive thymus-derived CD4-positive, alpha-beta T cell		tnk
+naive thymus-derived CD8-positive, alpha-beta T cell		tnk
+nasal mucosa goblet cell		epi
+natural T-regulatory cell		tnk
+natural killer cell		tnk
+near-projecting glutamatergic cortical neuron		other
+neoplastic cell	blastoma	other
+neoplastic cell	colon sessile serrated adenoma/polyp	other
+neoplastic cell	colorectal cancer	epi
+neoplastic cell	colorectal neoplasm	other
+neoplastic cell	glioblastoma	other
+neoplastic cell	hyperplastic polyp	other
+neoplastic cell	normal	other
+neoplastic cell	tubular adenoma	other
+neoplastic cell	tubulovillous adenoma	other
+neural cell		other
+neural crest cell		other
+neural crest derived neuron		other
+neural progenitor cell		other
+neural stem cell		other
+neurectodermal cell		other
+neuro-medullary thymic epithelial cell		epi
+neuroblast (sensu Nematoda and Protostomia)		other
+neuroblast (sensu Vertebrata)		other
+neuroendocrine cell		epi
+neuroendocrine cell of epithelium of lobar bronchus		epi
+neuroepithelial stem cell		other
+neuron		other
+neuron associated cell		other
+neuron associated cell (sensu Vertebrata)		other
+neuron of the forebrain		other
+neuronal receptor cell		other
+neuronal-restricted precursor		other
+neuroplacodal cell		other
+neutrophil		mye
+neutrophil progenitor cell		mye
+non-classical monocyte		mye
+non-myelinating Schwann cell		other
+non-pigmented ciliary epithelial cell		epi
+noradrenergic cell		other
+odontoblast		other
+oligodendrocyte		other
+oligodendrocyte precursor cell		other
+oocyte		other
+oral mucosa squamous cell		epi
+orthochromatic erythroblast		other
+osteoblast		other
+osteoclast		other
+ovarian surface epithelial cell		epi
+pancreatic A cell		epi
+pancreatic D cell		epi
+pancreatic PP cell		epi
+pancreatic acinar cell		epi
+pancreatic ductal cell		epi
+pancreatic endocrine cell		epi
+pancreatic epsilon cell		epi
+pancreatic stellate cell		other
+paneth cell		epi
+paneth cell of colon		epi
+paneth cell of epithelium of small intestine		epi
+papillary tips cell		epi
+parasol ganglion cell of retina		other
+paraxial cell		other
+parietal cell		epi
+parietal epithelial cell		epi
+peg cell		epi
+peptic cell		epi
+pericyte		other
+peridermal cell		other
+perineurial cell		other
+peripheral blood mononuclear cell		other
+peripheral nervous system neuron		other
+periportal region hepatocyte		epi
+peritubular capillary endothelial cell		endo
+peritubular myoid cell		other
+perivascular cell		other
+perivascular macrophage		mye
+photoreceptor cell		other
+pigmented ciliary epithelial cell		epi
+pigmented epithelial cell		epi
+pinealocyte		other
+placental villous trophoblast		other
+plasma cell		pc
+plasmablast		pc
+plasmacytoid dendritic cell		mye
+plasmacytoid dendritic cell, human		mye
+platelet		other
+pluripotent stem cell		other
+podocyte		epi
+polychromatophilic erythroblast		other
+pre-B-I cell		b
+pre-conventional dendritic cell		mye
+pre-natural killer cell		tnk
+preadipocyte		other
+precursor B cell		b
+precursor cell		other
+premigratory neural crest cell		other
+preosteoblast		other
+primary cultured cell		other
+primary sensory neuron (sensu Teleostei)		other
+primitive red blood cell		other
+primordial germ cell		other
+pro-B cell		b
+pro-T cell		tnk
+proerythroblast		other
+professional antigen presenting cell		other
+progenitor cell		other
+progenitor cell of endocrine pancreas		epi
+progenitor cell of mammary luminal epithelium		epi
+promonocyte		mye
+promyelocyte		mye
+prostate gland microvascular endothelial cell		endo
+prostate neuroendocrine cell		epi
+prostate stromal cell		fib
+pulmonary alveolar epithelial cell		epi
+pulmonary alveolar type 1 cell		epi
+pulmonary alveolar type 2 cell		epi
+pulmonary artery endothelial cell		endo
+pulmonary capillary endothelial cell		endo
+pulmonary interstitial fibroblast		fib
+pulmonary ionocyte		epi
+pulmonary neuroendocrine cell		epi
+pvalb GABAergic cortical interneuron		other
+pyramidal neuron		other
+radial glial cell		other
+regular atrial cardiac myocyte		other
+regular ventricular cardiac myocyte		other
+regulatory T cell		tnk
+renal alpha-intercalated cell		epi
+renal beta-intercalated cell		epi
+renal intercalated cell		epi
+renal interstitial pericyte		other
+renal principal cell		epi
+respiratory basal cell		epi
+respiratory tract epithelial cell		epi
+respiratory tract goblet cell		epi
+respiratory tract hillock cell		epi
+respiratory tract multiciliated cell		epi
+respiratory tract suprabasal cell		epi
+reticular cell		other
+reticulocyte		other
+retina horizontal cell		other
+retinal astrocyte		other
+retinal bipolar neuron		other
+retinal blood vessel endothelial cell		endo
+retinal cell		other
+retinal cone cell		other
+retinal ganglion cell		other
+retinal pigment epithelial cell		epi
+retinal progenitor cell		other
+retinal rod cell		other
+rod bipolar cell		other
+salivary gland cell		epi
+salivary gland glandular cell		epi
+sebaceous gland cell		epi
+sebocyte		epi
+secondary crest myofibroblast		fib
+secondary lens fiber		other
+secondary lymphoid organ macrophage		mye
+secretory cell		epi
+sensory neuron		other
+sensory neuron of dorsal root ganglion		other
+seromucus secreting cell		epi
+serotonergic neuron		other
+serous cell of epithelium of bronchus		epi
+serous cell of epithelium of lobular bronchiole		epi
+serous cell of epithelium of trachea		epi
+serous secreting cell		epi
+serous secreting cell of bronchus submucosal gland		epi
+skeletal muscle fiber		other
+skeletal muscle fibroblast		fib
+skeletal muscle myoblast		other
+skeletal muscle satellite cell		other
+skeletal muscle satellite stem cell		other
+skin fibroblast		fib
+slow muscle cell		other
+small intestine goblet cell		epi
+small pre-B-II cell		b
+smooth muscle cell		other
+smooth muscle cell of prostate		other
+smooth muscle cell of sphincter of pupil		other
+smooth muscle cell of the brain vasculature		other
+smooth muscle cell of the pulmonary artery		other
+smooth muscle myoblast		other
+sncg GABAergic cortical interneuron		other
+somatic stem cell		other
+spermatid		other
+spermatocyte		other
+spermatogonium		other
+spinal cord radial glial cell		other
+spinous cell of epidermis		epi
+splanchnic mesodermal cell		other
+squamous epithelial cell		epi
+sst GABAergic cortical interneuron		other
+sst chodl GABAergic cortical interneuron		other
+starburst amacrine cell		other
+stellate neuron		other
+stem cell		other
+stem cell of epidermis		epi
+stratified epithelial cell		epi
+stratified squamous epithelial cell		epi
+striated cell of salivary gland		epi
+stromal cell		fib
+stromal cell of bone marrow		fib
+stromal cell of endometrium		fib
+stromal cell of lamina propria of small intestine		fib
+stromal cell of ovary		fib
+stromal cell of pancreas		fib
+subcutaneous adipocyte		other
+supporting cell		other
+supporting cell of vestibular epithelium		other
+suprabasal keratinocyte		epi
+sympathetic neuron		other
+syncytiotrophoblast cell		other
+taste receptor cell		epi
+tendon cell		other
+thalamic excitatory neuron		other
+theca cell		other
+thymic fibroblast type 1		fib
+thymic fibroblast type 2		fib
+thymocyte		tnk
+thyroid follicular cell		epi
+tip cell		other
+tissue-resident macrophage		mye
+tongue muscle cell		other
+tonsil germinal center B cell		b
+trabecular meshwork cell		other
+tracheal goblet cell		epi
+tracheobronchial goblet cell		epi
+tracheobronchial serous cell		epi
+tracheobronchial smooth muscle cell		other
+transit amplifying cell		other
+transit amplifying cell of colon		epi
+transit amplifying cell of small intestine		epi
+transitional stage B cell		b
+trophoblast giant cell		other
+tuft cell		epi
+tuft cell of colon		epi
+tuft cell of small intestine		epi
+type A enteroendocrine cell		epi
+type B pancreatic cell		epi
+type D enteroendocrine cell		epi
+type EC enteroendocrine cell		epi
+type G enteroendocrine cell		epi
+type I NK T cell		tnk
+type I enteroendocrine cell		epi
+type I muscle cell		other
+type II muscle cell		other
+type L enteroendocrine cell		epi
+type N enteroendocrine cell		epi
+type X enteroendocrine cell		epi
+umbrella cell of urothelium		epi
+unipolar brush cell		other
+unknown		other
+unswitched memory B cell		b
+urothelial cell		epi
+uterine smooth muscle cell		other
+vasa recta ascending limb cell		endo
+vasa recta descending limb cell		endo
+vascular associated smooth muscle cell		other
+vascular leptomeningeal cell		other
+vascular lymphangioblast		other
+vein endothelial cell		endo
+vein endothelial cell of respiratory system		endo
+ventricular cardiac muscle cell		other
+vestibular dark cell		other
+visceromotor neuron		other

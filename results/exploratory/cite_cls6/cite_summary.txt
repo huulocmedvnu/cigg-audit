@@ -1,0 +1,50 @@
+lanes 20
+C3 L epithelial normal	n 15	median 0.07	range [-0.89, 0.25]
+C3 L epithelial pbmc	n 11	median 0.08	range [-0.56, 0.45]
+C3 L epithelial tumor	n 15	median -0.09	range [-0.69, 0.18]
+C3 L tnk normal	n 20	median -0.05	range [-1.28, 0.78]
+C3 L tnk pbmc	n 11	median 0.09	range [-0.17, 0.68]
+C3 L tnk tumor	n 19	median -0.06	range [-1.45, 0.40]
+C1 lane 342 patient 706	PBMC T/NK 432 cells, Ig CPM 3755; tumour T/NK 310 cells, Ig CPM 3175; log2 ratio 0.24	PBMC T/NK fingerprint own 0.980 best other 0.963 rank 1/5	tumour T/NK own 0.983 best other 0.979	PBMC plasma cells 4
+C1 lane 343 patient 706	PBMC T/NK 545 cells, Ig CPM 2605; tumour T/NK 322 cells, Ig CPM 2772; log2 ratio -0.09	PBMC T/NK fingerprint own 0.978 best other 0.964 rank 1/5	tumour T/NK own 0.975 best other 0.980	PBMC plasma cells 3
+C1 lane 344 patient 706	PBMC T/NK 488 cells, Ig CPM 2970; tumour T/NK 350 cells, Ig CPM 3289; log2 ratio -0.15	PBMC T/NK fingerprint own 0.974 best other 0.966 rank 1/5	tumour T/NK own 0.968 best other 0.981	PBMC plasma cells 1
+C1 lane 345 patient 706	PBMC T/NK 529 cells, Ig CPM 2686; tumour T/NK 356 cells, Ig CPM 2518; log2 ratio 0.09	PBMC T/NK fingerprint own 0.985 best other 0.973 rank 1/5	tumour T/NK own 0.983 best other 0.985	PBMC plasma cells 2
+C1 lane 346 patient 706	PBMC T/NK 491 cells, Ig CPM 3728; tumour T/NK 330 cells, Ig CPM 3327; log2 ratio 0.16	PBMC T/NK fingerprint own 0.983 best other 0.976 rank 1/5	tumour T/NK own 0.983 best other 0.988	PBMC plasma cells 3
+C1 lane 347 patient 706	PBMC T/NK 427 cells, Ig CPM 2946; tumour T/NK 362 cells, Ig CPM 2899; log2 ratio 0.02	PBMC T/NK fingerprint own 0.979 best other 0.969 rank 1/5	tumour T/NK own 0.982 best other 0.986	PBMC plasma cells 2
+C1 lane 348 patient 706	PBMC T/NK 531 cells, Ig CPM 2763; tumour T/NK 382 cells, Ig CPM 2543; log2 ratio 0.12	PBMC T/NK fingerprint own 0.983 best other 0.976 rank 1/5	tumour T/NK own 0.977 best other 0.981	PBMC plasma cells 0
+C1 lane 90 patient 695	PBMC T/NK 485 cells, Ig CPM 21359; tumour T/NK 135 cells, Ig CPM 18995; log2 ratio 0.17	PBMC T/NK fingerprint own 0.984 best other 0.958 rank 1/8	tumour T/NK own 0.982 best other 0.977	PBMC plasma cells 195
+C1 lane 91 patient 695	PBMC T/NK 409 cells, Ig CPM 22725; tumour T/NK 99 cells, Ig CPM 21420; log2 ratio 0.09	PBMC T/NK fingerprint own 0.983 best other 0.951 rank 1/8	tumour T/NK own 0.983 best other 0.975	PBMC plasma cells 240
+C1 lane 92 patient 695	PBMC T/NK 400 cells, Ig CPM 30740; tumour T/NK 100 cells, Ig CPM 28572; log2 ratio 0.11	PBMC T/NK fingerprint own 0.983 best other 0.953 rank 1/8	tumour T/NK own 0.981 best other 0.975	PBMC plasma cells 646
+C1 lane 93 patient 695	PBMC T/NK 407 cells, Ig CPM 24957; tumour T/NK 102 cells, Ig CPM 24286; log2 ratio 0.04	PBMC T/NK fingerprint own 0.983 best other 0.951 rank 1/8	tumour T/NK own 0.982 best other 0.972	PBMC plasma cells 330
+C1 lanes 11	own-match 11 (100%)	median log2 ratio 0.09	VERDICT LANE-SHARED
+C1 exploratory own-match against every lane of every other patient 7/11
+C2 tag share lane 342	CD138 plasma 0.0007 T/NK 0.0015 epithelial 0.0011	CD38 plasma 0.0974 T/NK 0.0021 epithelial 0.0025
+C2 tag share lane 343	CD138 plasma 0.0007 T/NK 0.0014 epithelial 0.0011	CD38 plasma 0.0954 T/NK 0.0021 epithelial 0.0021
+C2 tag share lane 344	CD138 plasma 0.0007 T/NK 0.0015 epithelial 0.0011	CD38 plasma 0.0896 T/NK 0.0021 epithelial 0.0021
+C2 tag share lane 345	CD138 plasma 0.0007 T/NK 0.0014 epithelial 0.0010	CD38 plasma 0.0931 T/NK 0.0020 epithelial 0.0021
+C2 tag share lane 346	CD138 plasma 0.0006 T/NK 0.0015 epithelial 0.0011	CD38 plasma 0.0901 T/NK 0.0020 epithelial 0.0022
+C2 tag share lane 347	CD138 plasma 0.0007 T/NK 0.0015 epithelial 0.0011	CD38 plasma 0.0942 T/NK 0.0021 epithelial 0.0020
+C2 tag share lane 348	CD138 plasma 0.0007 T/NK 0.0014 epithelial 0.0010	CD38 plasma 0.0963 T/NK 0.0021 epithelial 0.0021
+C2 tag share lane 48	CD138 plasma 0.0043 T/NK 0.0123 epithelial 0.0106	CD38 plasma 0.5755 T/NK 0.0310 epithelial 0.0315
+C2 tag share lane 51	CD138 plasma NaN T/NK NaN epithelial NaN	CD38 plasma 0.7380 T/NK 0.0295 epithelial 0.0474
+C2 tag share lane 52	CD138 plasma NaN T/NK NaN epithelial NaN	CD38 plasma 0.7166 T/NK 0.0407 epithelial 0.0671
+C2 tag share lane 53	CD138 plasma NaN T/NK NaN epithelial NaN	CD38 plasma 0.7782 T/NK 0.1130 epithelial 0.0199
+C2 tag share lane 54	CD138 plasma NaN T/NK NaN epithelial NaN	CD38 plasma 0.7373 T/NK 0.0347 epithelial 0.0012
+C2 tag share lane 55	CD138 plasma NaN T/NK NaN epithelial NaN	CD38 plasma 0.7084 T/NK 0.0359 epithelial 0.0041
+C2 tag share lane 56	CD138 plasma 0.0034 T/NK 0.0050 epithelial 0.0053	CD38 plasma 0.3166 T/NK 0.0156 epithelial 0.0214
+C2 tag share lane 88	CD138 plasma 0.0009 T/NK 0.0016 epithelial 0.0014	CD38 plasma 0.4775 T/NK 0.0132 epithelial 0.0245
+C2 tag share lane 89	CD138 plasma 0.0010 T/NK 0.0018 epithelial 0.0027	CD38 plasma 0.4617 T/NK 0.0161 epithelial 0.0230
+C2 tag share lane 90	CD138 plasma 0.0017 T/NK 0.0032 epithelial 0.0024	CD38 plasma 0.0504 T/NK 0.0086 epithelial 0.0060
+C2 tag share lane 91	CD138 plasma 0.0017 T/NK 0.0033 epithelial 0.0024	CD38 plasma 0.0439 T/NK 0.0091 epithelial 0.0055
+C2 tag share lane 92	CD138 plasma 0.0018 T/NK 0.0032 epithelial 0.0023	CD38 plasma 0.0300 T/NK 0.0082 epithelial 0.0049
+C2 tag share lane 93	CD138 plasma 0.0018 T/NK 0.0032 epithelial 0.0025	CD38 plasma 0.0394 T/NK 0.0089 epithelial 0.0054
+C2 epithelial CD138	units 2	median f 8.596
+C2 epithelial CD38	units 12	median f 0.006
+C2 epithelial CD27	units 12	median f 0.165
+C2 tnk CD38	units 21	median f 0.004
+C2 tnk CD27	units 21	median f -0.020
+C2 VERDICT DOUBLET
+C4 exploratory epithelial IGHG4-high vs low, log2 IgG4 tag share	units 25	median 0.07
+C4 exploratory epithelial IGHG4-high vs low, log2 PDL1 tag share	units 25	median 0.07
+C4 exploratory tnk IGHG4-high vs low, log2 IgG4 tag share	units 8	median 0.22
+C4 exploratory tnk IGHG4-high vs low, log2 PDL1 tag share	units 8	median 0.16

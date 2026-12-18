@@ -18,7 +18,7 @@ authors:
   - family-names: Nguyen
     given-names: Cong Khanh
     affiliation: "University of Medicine and Pharmacy at Ho Chi Minh City, Ho Chi Minh City, Viet Nam"
-version: 1.2.1
+version: 1.2.2
 license: MIT
 repository-code: "https://github.com/huulocmedvnu/cigg-audit"
 keywords:
@@ -29,7 +29,7 @@ keywords:
   - reproducibility
 preferred-citation:
   type: article
-  title: "Ambient plasma-cell RNA explains cancer-cell immunoglobulin transcripts in droplet single-cell data"
+  title: "Ambient plasma cell transcripts as the source of immunoglobulin in cancer cells from droplet sequencing"
   authors:
     - family-names: Tran
       given-names: Thai Huu Loc

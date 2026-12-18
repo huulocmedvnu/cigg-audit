@@ -1,16 +1,19 @@
-P1 Tabula Sapiens: 5 matched donor x tissue pairs
-  TSP14 exocrine gland: D -4.06  Dref 0.33  plate n_pc 183 n_epi 108  droplet n_pc 342 n_epi 3148  logK plate -6.61 droplet -2.55
-  TSP14 large intestine: D -1.76  Dref 0.30  plate n_pc 110 n_epi 523  droplet n_pc 358 n_epi 595  logK plate -4.66 droplet -2.90
-  TSP14 small intestine: D -2.30  Dref 0.29  plate n_pc 167 n_epi 582  droplet n_pc 322 n_epi 1158  logK plate -4.90 droplet -2.59
-  TSP2 lung: D -1.79  Dref 0.08  plate n_pc 10 n_epi 406  droplet n_pc 86 n_epi 8444  logK plate -4.83 droplet -3.04
-  TSP6 respiratory system: D -2.57  Dref 0.51  plate n_pc 20 n_epi 80  droplet n_pc 252 n_epi 944  logK plate -4.97 droplet -2.40
-P1 median D -2.30, D<0 in 100% (5/5), sign test P 0.0312, median |Dref| 0.30
+P1 Tabula Sapiens: 8 matched donor x tissue pairs
+  TSP1 bladder organ: D -4.38  Dref 0.18  plate n_pc 85 n_epi 156  droplet n_pc 600 n_epi 2573  logK plate -6.86 droplet -2.48
+  TSP14 exocrine gland: D -2.74  Dref 0.25  plate n_pc 183 n_epi 287  droplet n_pc 342 n_epi 10621  logK plate -5.40 droplet -2.66
+  TSP14 large intestine: D -1.98  Dref 0.58  plate n_pc 110 n_epi 690  droplet n_pc 358 n_epi 655  logK plate -4.87 droplet -2.89
+  TSP14 liver: D -2.72  Dref 1.72  plate n_pc 28 n_epi 51  droplet n_pc 19 n_epi 5465  logK plate -6.70 droplet -3.99
+  TSP14 small intestine: D -2.32  Dref 0.30  plate n_pc 167 n_epi 611  droplet n_pc 322 n_epi 1533  logK plate -4.91 droplet -2.60
+  TSP2 bladder organ: D -3.62  Dref 0.49  plate n_pc 10 n_epi 97  droplet n_pc 462 n_epi 972  logK plate -6.27 droplet -2.66
+  TSP2 lung: D -1.95  Dref 0.07  plate n_pc 10 n_epi 393  droplet n_pc 86 n_epi 8291  logK plate -4.98 droplet -3.04
+  TSP6 respiratory system: D -2.94  Dref 0.48  plate n_pc 20 n_epi 135  droplet n_pc 251 n_epi 1511  logK plate -5.09 droplet -2.16
+P1 median D -2.73, D<0 in 100% (8/8), sign test P 0.00391, median |Dref| 0.39
 P1 VERDICT: PLATFORM-DEPENDENT
-P1 exploratory T/NK: median D_tnk -3.38 (n 3)
-P2 LuCA: plate units 9, droplet units 57; median log10 K_mal plate -4.52, droplet -2.78, difference -1.74; Mann-Whitney P 2.62e-05
+P1 exploratory T/NK: median D_tnk -2.61 (n 6)
+P2 LuCA: plate units 9, droplet units 54; median log10 K_mal plate -4.56, droplet -2.85, difference -1.71; Mann-Whitney P 4.22e-05
 P2 plate log10(K_mal/K_tnk): median -1.03 (n 9)
 P2 VERDICT: PLATFORM-DEPENDENT
-Exploratory ts plate: units 5, median Ig-high frac epi 0.0000, T/NK 0.0000, median ref CPM epi 5144
-Exploratory ts droplet: units 15, median Ig-high frac epi 0.0166, T/NK 0.0241, median ref CPM epi 2408
+Exploratory ts plate: units 8, median Ig-high frac epi 0.0000, T/NK 0.0000, median ref CPM epi 6873
+Exploratory ts droplet: units 16, median Ig-high frac epi 0.0149, T/NK 0.0335, median ref CPM epi 2389
 Exploratory luca plate: units 9, median Ig-high frac epi 0.0000, T/NK 0.0175, median ref CPM epi 7032
-Exploratory luca droplet: units 57, median Ig-high frac epi 0.2662, T/NK 0.2108, median ref CPM epi 3618
+Exploratory luca droplet: units 54, median Ig-high frac epi 0.3250, T/NK 0.2364, median ref CPM epi 3600

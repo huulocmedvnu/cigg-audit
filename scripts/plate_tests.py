@@ -4,23 +4,20 @@ import numpy as np
 import pandas as pd
 from scipy.stats import mannwhitneyu, binomtest
 
+from cell_classes import classify_label
+
 src, dst = sys.argv[1], sys.argv[2]
-EPI = "epithel|keratinocyte|hepatocyte|enterocyte|malignant|alveolar|basal cell|club cell|goblet|ductal|luminal|tubule"
 
 
-def classify(ct):
-    ct = ct.astype(str)
-    c = pd.Series("other", index=ct.index)
-    c[ct.str.contains(EPI)] = "epi"
-    c[ct.str.contains("T cell|natural killer|thymocyte")] = "tnk"
-    c[ct.str.contains("B cell")] = "b"
-    c[ct.str.contains("plasma")] = "pc"
-    return c
+def classify(df):
+    key = list(zip(df.cell_type.astype(str), df.disease.astype(str)))
+    cls = {k: classify_label(*k) for k in set(key)}
+    return [cls[k] for k in key]
 
 
 def units(df, epi_class="epi"):
     df = df.copy()
-    df["cls"] = classify(df.cell_type)
+    df["cls"] = classify(df)
     if epi_class == "mal":
         df.loc[df.cls == "epi", "cls"] = "other"
         df.loc[df.cell_type.astype(str) == "malignant cell", "cls"] = "epi"

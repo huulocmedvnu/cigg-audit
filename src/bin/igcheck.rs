@@ -60,7 +60,7 @@ fn main() -> Result<()> {
                 x[0].parse()?,
                 (
                     x[4].to_string(),
-                    classify(x[1]),
+                    classify(x[1], x[3]),
                     coarse_tissue(x[2]),
                     x[3].to_string(),
                     x[6].contains("nucle"),
@@ -182,10 +182,15 @@ fn main() -> Result<()> {
     }
     norm(&mut mono);
     per_ds.values_mut().for_each(norm);
-    let dsl: Vec<String> = per_ds.keys().cloned().collect();
+    // datasets without Ig counts have no profile to borrow
+    let dsl: Vec<String> = per_ds
+        .iter()
+        .filter(|(_, v)| v.iter().any(|&x| x > 0.0))
+        .map(|(k, _)| k.clone())
+        .collect();
     let foreign = |ds: &str| -> &Vec<f64> {
-        let i = dsl.iter().position(|x| x == ds).unwrap();
-        &per_ds[&dsl[(i + 1) % dsl.len()]]
+        let i = dsl.iter().position(|x| x.as_str() > ds).unwrap_or(0);
+        &per_ds[&dsl[i]]
     };
     let mono_top: Vec<&str> = (0..keys.len())
         .filter(|&k| mono[k] > 0.0)
@@ -257,7 +262,10 @@ fn main() -> Result<()> {
                 if amb <= 0.0 {
                     continue;
                 }
-                let cpm = ep.sum(IGC) as f64 * 1e6 / ep.umi as f64 + c;
+                // constant-region part of the added Ig, as in L
+                let p = if prof_is_mono { &mono } else { foreign(&s.ds) };
+                let pc_share: f64 = (0..keys.len()).filter(|&k| is_c[k]).map(|k| p[k]).sum();
+                let cpm = ep.sum(IGC) as f64 * 1e6 / ep.umi as f64 + c * pc_share;
                 pts.push((s.ds.clone(), amb.log10(), (cpm + 0.1).log10()));
             }
             let (b, se, _, _) = cigg::fe_slope(&pts);

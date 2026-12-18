@@ -1,24 +1,24 @@
 without JCHAIN
-Endo	n 1065	median_L -0.72	frac_|L|<=1 0.45	slope 0.59 [0.53, 0.65]	n 1052 datasets 61
-Epi	n 1282	median_L -1.03	frac_|L|<=1 0.40	slope 0.64 [0.59, 0.69]	n 1262 datasets 69
-Fib	n 880	median_L -1.05	frac_|L|<=1 0.38	slope 0.59 [0.53, 0.66]	n 869 datasets 58
-Mye	n 1655	median_L -0.51	frac_|L|<=1 0.49	slope 0.59 [0.55, 0.64]	n 1635 datasets 71
-Tnk	n 1717	median_L -1.33	frac_|L|<=1 0.36	slope 0.58 [0.54, 0.61]	n 1696 datasets 72
+Endo	n 872	median_L -0.72	frac_|L|<=1 0.49	slope 0.65 [0.58, 0.72]	n 867 datasets 54
+Epi	n 982	median_L -1.20	frac_|L|<=1 0.39	slope 0.72 [0.65, 0.78]	n 976 datasets 56
+Fib	n 781	median_L -1.11	frac_|L|<=1 0.40	slope 0.66 [0.58, 0.73]	n 777 datasets 51
+Mye	n 1200	median_L -1.17	frac_|L|<=1 0.38	slope 0.59 [0.53, 0.65]	n 1194 datasets 57
+Tnk	n 1185	median_L -1.38	frac_|L|<=1 0.38	slope 0.62 [0.57, 0.67]	n 1179 datasets 57
 without MZB1
-Endo	n 1065	median_L 0.10	frac_|L|<=1 0.59	slope 0.59 [0.53, 0.65]	n 1052 datasets 61
-Epi	n 1282	median_L 0.06	frac_|L|<=1 0.59	slope 0.64 [0.59, 0.69]	n 1262 datasets 69
-Fib	n 880	median_L -0.09	frac_|L|<=1 0.55	slope 0.59 [0.53, 0.66]	n 869 datasets 58
-Mye	n 1655	median_L 0.14	frac_|L|<=1 0.59	slope 0.59 [0.55, 0.64]	n 1635 datasets 71
-Tnk	n 1717	median_L 0.14	frac_|L|<=1 0.64	slope 0.58 [0.54, 0.61]	n 1696 datasets 72
+Endo	n 872	median_L 0.06	frac_|L|<=1 0.65	slope 0.65 [0.58, 0.72]	n 867 datasets 54
+Epi	n 982	median_L -0.04	frac_|L|<=1 0.66	slope 0.72 [0.65, 0.78]	n 976 datasets 56
+Fib	n 781	median_L -0.11	frac_|L|<=1 0.60	slope 0.66 [0.58, 0.73]	n 777 datasets 51
+Mye	n 1200	median_L -0.28	frac_|L|<=1 0.57	slope 0.59 [0.53, 0.65]	n 1194 datasets 57
+Tnk	n 1185	median_L 0.13	frac_|L|<=1 0.70	slope 0.62 [0.57, 0.67]	n 1179 datasets 57
 without DERL3
-Endo	n 1065	median_L 0.14	frac_|L|<=1 0.61	slope 0.59 [0.53, 0.65]	n 1052 datasets 61
-Epi	n 1282	median_L 0.18	frac_|L|<=1 0.61	slope 0.64 [0.59, 0.69]	n 1262 datasets 69
-Fib	n 880	median_L 0.07	frac_|L|<=1 0.59	slope 0.59 [0.53, 0.66]	n 869 datasets 58
-Mye	n 1655	median_L 0.22	frac_|L|<=1 0.60	slope 0.59 [0.55, 0.64]	n 1635 datasets 71
-Tnk	n 1717	median_L -0.15	frac_|L|<=1 0.62	slope 0.58 [0.54, 0.61]	n 1696 datasets 72
+Endo	n 872	median_L 0.09	frac_|L|<=1 0.67	slope 0.65 [0.58, 0.72]	n 867 datasets 54
+Epi	n 982	median_L 0.16	frac_|L|<=1 0.69	slope 0.72 [0.65, 0.78]	n 976 datasets 56
+Fib	n 781	median_L 0.05	frac_|L|<=1 0.65	slope 0.66 [0.58, 0.73]	n 777 datasets 51
+Mye	n 1200	median_L -0.20	frac_|L|<=1 0.59	slope 0.59 [0.53, 0.65]	n 1194 datasets 57
+Tnk	n 1185	median_L -0.13	frac_|L|<=1 0.66	slope 0.62 [0.57, 0.67]	n 1179 datasets 57
 without TNFRSF17
-Endo	n 1065	median_L 0.03	frac_|L|<=1 0.61	slope 0.59 [0.53, 0.65]	n 1052 datasets 61
-Epi	n 1282	median_L -0.01	frac_|L|<=1 0.59	slope 0.64 [0.59, 0.69]	n 1262 datasets 69
-Fib	n 880	median_L -0.08	frac_|L|<=1 0.58	slope 0.59 [0.53, 0.66]	n 869 datasets 58
-Mye	n 1655	median_L 0.12	frac_|L|<=1 0.60	slope 0.59 [0.55, 0.64]	n 1635 datasets 71
-Tnk	n 1717	median_L -0.19	frac_|L|<=1 0.62	slope 0.58 [0.54, 0.61]	n 1696 datasets 72
+Endo	n 872	median_L -0.00	frac_|L|<=1 0.66	slope 0.65 [0.58, 0.72]	n 867 datasets 54
+Epi	n 982	median_L -0.09	frac_|L|<=1 0.65	slope 0.72 [0.65, 0.78]	n 976 datasets 56
+Fib	n 781	median_L -0.10	frac_|L|<=1 0.62	slope 0.66 [0.58, 0.73]	n 777 datasets 51
+Mye	n 1200	median_L -0.31	frac_|L|<=1 0.58	slope 0.59 [0.53, 0.65]	n 1194 datasets 57
+Tnk	n 1185	median_L -0.17	frac_|L|<=1 0.67	slope 0.62 [0.57, 0.67]	n 1179 datasets 57

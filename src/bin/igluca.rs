@@ -37,7 +37,13 @@ fn main() -> Result<()> {
         let mal = x[1] == "malignant cell";
         gmeta.insert(
             x[0].parse()?,
-            (classify(x[1]), mal, x[2].into(), x[3].into(), x[4].into()),
+            (
+                classify(x[1], x[3]),
+                mal,
+                x[2].into(),
+                x[3].into(),
+                x[4].into(),
+            ),
         );
     }
     let mut buf = Vec::new();

@@ -21,7 +21,7 @@ fn main() -> Result<()> {
     let mut raw = Vec::new();
     std::fs::File::open(format!("{pre}.cells.bin"))?.read_to_end(&mut raw)?;
     let n: Vec<u32> = raw
-        .chunks_exact(4 + 2 * np)
+        .chunks_exact(4 + 4 * np)
         .map(|r| u32::from_le_bytes(r[0..4].try_into().unwrap()))
         .collect();
     let gz = flate2::read::GzDecoder::new(std::fs::File::open(format!("{pre}.obs.tsv.gz"))?);
@@ -63,7 +63,7 @@ fn main() -> Result<()> {
         if x[c_ct] == "malignant cell" {
             s.0.push(u);
         } else {
-            match classify(x[c_ct]) {
+            match classify(x[c_ct], "") {
                 Class::Tnk => s.1.push(u),
                 Class::Plasma => s.2 += 1,
                 _ => {}

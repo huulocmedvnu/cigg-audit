@@ -1,5 +1,5 @@
 cell_line	group	model_id	experiments	active_ig_loci	chance	ig_rna_tpm
-8988T	other		1	false	0.005	NaN
+8988T	carcinoma		1	false	0.005	NaN
 A172	other	SIDM00799	1	false	0.026	2.96
 A549	carcinoma	SIDM00903	14	false	0.003	0.26
 A673	other	SIDM00848	2	false	0.017	74.37
@@ -72,7 +72,7 @@ HTR-8/SVneo	other		1	false	0.005	NaN
 HeLa-S3	carcinoma	SIDM00846	4	false	0.011	0.00
 HepG2	carcinoma	SIDM00904	2	false	0.013	0.15
 HuH-7	carcinoma	SIDM00585	1	false	0.006	0.29
-HuH-7.5	other		1	false	0.002	NaN
+HuH-7.5	carcinoma		1	false	0.002	NaN
 IMR-90	other		2	false	0.034	NaN
 Ishikawa	carcinoma	SIDM00038	4	false	0.012	NaN
 Jurkat, Clone E6-1	other	SIDM01244	1	false	0.010	NaN
@@ -99,7 +99,7 @@ OCI-LY7	B_positive_control	SIDM00459	1	true	0.005	15355.35
 PC-3	carcinoma	SIDM00088	1	false	0.068	2.49
 PC-9	carcinoma	SIDM00236	2	false	0.017	NaN
 Panc1	carcinoma	SIDM00610	1	false	0.000	1.32
-RCC	other		1	false	0.069	NaN
+RCC	carcinoma		1	false	0.069	NaN
 RCC 7860	carcinoma	SIDM00125	1	false	0.011	0.59
 RKO	carcinoma	SIDM01090	1	false	0.016	0.03
 RPMI7951	other	SIDM01087	1	false	0.036	1.16

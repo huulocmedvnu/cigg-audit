@@ -79,9 +79,10 @@ fn main() -> Result<()> {
             continue;
         };
         n_ds += 1;
-        let (gc, gd, ga, gs, gn) = (
+        let (gc, gd, gdis, ga, gs, gn) = (
             col(&gh, "cell_type"),
             col(&gh, "donor"),
+            col(&gh, "disease"),
             col(&gh, "assay"),
             col(&gh, "suspension"),
             col(&gh, "n_cells"),
@@ -92,10 +93,10 @@ fn main() -> Result<()> {
         let (mut assays, mut susp) = (HashSet::new(), HashSet::new());
         for x in &g {
             let n: u64 = x[gn].parse()?;
-            let k = ci(classify(&x[gc]));
+            let k = ci(classify(&x[gc], &x[gdis]));
             cls[k] += n;
             cells += n;
-            if x[gc].to_lowercase().contains("malignant") {
+            if x[gc].to_lowercase().contains("malignant") && k == ci(Class::Epi) {
                 mal += n;
             }
             *donors.entry(x[gd].clone()).or_default() += n;

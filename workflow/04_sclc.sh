@@ -16,5 +16,8 @@ one(){ set -o pipefail; r=$1; n=$2; [ -e done/$r ] && return
     log "RETRY $r $t"; sleep 60; done; log "FAIL $r"; }
 export -f one log; export D SRAENV BIN NICE args
 grep -P '\tsc_' $REPO/config/sclc_runs.tsv | xargs -P 2 -L 1 bash -c 'one "$0" "$1"'
+for r in $(grep -P '\tsc_' $REPO/config/sclc_runs.tsv | cut -f1); do
+  [ -e done/$r ] || { log "INCOMPLETE $r"; echo "run $r is incomplete, see $D/run.log"; exit 1; }
+done
 log "SCLC ALL DONE"
 $BIN/sclcfit $D/out $REPO/config/sclc_runs.tsv $ROOT/results/sclc

@@ -64,6 +64,28 @@ impl Pool {
     }
 }
 
+/// Assignment rules. The defaults are the planned ones, the environment varies them in the sensitivity analyses.
+struct Rules {
+    hto_fold: f64,  // leading hashtag over the second
+    class_min: f64, // marker UMIs of a class
+    pc_share: f64,  // minimum Ig constant share of the UMIs of a plasma cell
+}
+impl Rules {
+    fn get() -> Self {
+        let e = |k: &str, d: f64| {
+            std::env::var(k)
+                .ok()
+                .and_then(|x| x.parse().ok())
+                .unwrap_or(d)
+        };
+        Rules {
+            hto_fold: e("CITE_HTO_FOLD", 2.0),
+            class_min: e("CITE_CLASS_MIN", 3.0),
+            pc_share: e("CITE_PC_SHARE", 0.0),
+        }
+    }
+}
+
 struct Cell {
     sample: String,
     class: String,
@@ -96,6 +118,7 @@ fn read_lane(
     id: &str,
     hto_sample: &HashMap<String, (String, String)>,
 ) -> Result<Lane> {
+    let rules = Rules::get();
     let feats: Vec<(String, String)> = std::fs::read_to_string(find(dir, "features.tsv")?)?
         .lines()
         .map(|l| {
@@ -216,7 +239,7 @@ fn read_lane(
                 .get(&pname[h[1].1])
                 .map(|x| x.1 == *tis)
                 .unwrap_or(false);
-        if !(h.len() < 2 || h[0].0 >= 2.0 * h[1].0 || same) {
+        if !(h.len() < 2 || h[0].0 >= rules.hto_fold * h[1].0 || same) {
             lane.n_doublet += 1;
             continue;
         }
@@ -230,14 +253,14 @@ fn read_lane(
         let (ig, p) = (s(&igc), s(&pm));
         let v: Vec<f64> = vix.iter().map(|&p| r[p]).collect();
         let umi = rna[b as usize] as f64;
-        let class = if p >= 5.0 && ig >= 100.0 {
+        let class = if p >= 5.0 && ig >= 100.0 && ig >= rules.pc_share * umi {
             "plasma".to_string()
         } else {
             let (best, sc) = cls
                 .iter()
                 .map(|(n, ix)| (*n, s(ix)))
                 .fold(("", 0.0), |b, x| if x.1 > b.1 { x } else { b });
-            if sc < 3.0 {
+            if sc < rules.class_min {
                 continue;
             }
             best.to_string()
@@ -373,6 +396,12 @@ fn main() -> Result<()> {
         )?;
     }
     // C1: lanes with a PBMC sample
+    let blood: std::collections::BTreeSet<String> = lanes
+        .iter()
+        .filter(|l| get(l, "pbmc", "tnk").cells > 0)
+        .map(|l| l.patient.clone())
+        .collect();
+    let mut n_all = 0usize;
     let (mut own1, mut n1, mut ratios) = (0, 0, vec![]);
     for l in &lanes {
         let pb = get(l, "pbmc", "tnk");
@@ -386,13 +415,22 @@ fn main() -> Result<()> {
         }
         let ratio = (pb.cpm().max(1e-3) / tu.cpm().max(1e-3)).log2();
         let own = cigg::cosine(&pb.sv(), &pc.sv());
+        // planned comparator: every lane of the other patient with blood samples
         let others: Vec<f64> = lanes
+            .iter()
+            .filter(|o| o.patient != l.patient && blood.contains(&o.patient))
+            .map(|o| cigg::cosine(&pb.sv(), &lane_pc(o).sv()))
+            .filter(|x| x.is_finite())
+            .collect();
+        let rank = 1 + others.iter().filter(|&&x| x >= own).count();
+        // exploratory: every lane of every other patient
+        let all: Vec<f64> = lanes
             .iter()
             .filter(|o| o.patient != l.patient)
             .map(|o| cigg::cosine(&pb.sv(), &lane_pc(o).sv()))
             .filter(|x| x.is_finite())
             .collect();
-        let rank = 1 + others.iter().filter(|&&x| x >= own).count();
+        n_all += (1 + all.iter().filter(|&&x| x >= own).count() == 1) as usize;
         let tu_own = cigg::cosine(&tu.sv(), &pc.sv());
         let tu_oth = lanes
             .iter()
@@ -420,6 +458,10 @@ fn main() -> Result<()> {
         sm,
         "C1 lanes {n1}\town-match {own1} ({:.0}%)\tmedian log2 ratio {mr:.2}\tVERDICT {v1}",
         100.0 * frac
+    )?;
+    writeln!(
+        sm,
+        "C1 exploratory own-match against every lane of every other patient {n_all}/{n1}"
     )?;
     // C2: protein test for doublets, unit = lane x sample x class
     let mut c2: BTreeMap<(String, usize), Vec<f64>> = BTreeMap::new();

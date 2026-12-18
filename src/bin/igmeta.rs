@@ -14,13 +14,14 @@ const PM: &[&str] = &["JCHAIN", "MZB1", "DERL3", "TNFRSF17"];
 
 struct Cell {
     n: u32,
-    c: Vec<u16>,
+    c: Vec<u32>,
 }
 #[derive(Default)]
 struct Samp {
     group: String,
     stage: String,
     histo: String,
+    assay: String,
     mal: Vec<usize>,
     tnk: Vec<usize>,
     pc: Vec<usize>,
@@ -90,13 +91,13 @@ fn main() -> Result<()> {
     let np = genes.len();
     let mut raw = Vec::new();
     std::fs::File::open(format!("{pre}.cells.bin"))?.read_to_end(&mut raw)?;
-    let rs = 4 + 2 * np;
+    let rs = 4 + 4 * np;
     let cells: Vec<Cell> = raw
         .chunks_exact(rs)
         .map(|r| Cell {
             n: u32::from_le_bytes(r[0..4].try_into().unwrap()),
             c: (0..np)
-                .map(|k| u16::from_le_bytes([r[4 + 2 * k], r[5 + 2 * k]]))
+                .map(|k| u32::from_le_bytes(r[4 + 4 * k..8 + 4 * k].try_into().unwrap()))
                 .collect(),
         })
         .collect();
@@ -119,6 +120,7 @@ fn main() -> Result<()> {
     );
     let c_stage = col("uicc_stage").or(col("tumor_stage"));
     let c_dis = col("disease").unwrap();
+    let c_assay = col("assay").unwrap();
     eprintln!("obs columns: {:?}", head);
     let mut samp: BTreeMap<String, Samp> = BTreeMap::new();
     let mut origin_counts: BTreeMap<String, usize> = BTreeMap::new();
@@ -152,13 +154,14 @@ fn main() -> Result<()> {
             *origin_counts.entry(format!("{orig} | {tis}")).or_default() += 1;
             s.stage = c_stage.map(|c| x[c].to_string()).unwrap_or_default();
             s.histo = x[c_dis].to_string();
+            s.assay = x[c_assay].to_string();
         }
         s.tot += cells[i].n as u64;
         let ct = x[c_ct];
         if ct == "malignant cell" {
             s.mal.push(i);
         } else {
-            match classify(ct) {
+            match classify(ct, x[c_dis]) {
                 Class::Tnk => s.tnk.push(i),
                 Class::Plasma => s.pc.push(i),
                 _ => {}
@@ -279,8 +282,10 @@ fn main() -> Result<()> {
                 cdt.push(c2);
             }
             let rho = cigg::spearman_rho(&xa, &yf);
+            let nx = xa.len() as f64;
+            let p = cigg::erfc((rho * ((nx - 2.0) / (1.0 - rho * rho)).sqrt()).abs() / 2f64.sqrt());
             let (mr, ml) = (cigg::median(rr), cigg::median(ll));
-            let v = if rho > 0.5 && mr.abs() <= 1.0 && ml.abs() <= 1.0 {
+            let v = if rho > 0.5 && p < 0.001 && mr.abs() <= 1.0 && ml.abs() <= 1.0 {
                 "AMBIENT-EXPLAINED"
             } else if mr > 2.0 && ml > 2.0 {
                 "INTRINSIC"
@@ -361,6 +366,118 @@ fn main() -> Result<()> {
             b2[4], b2[5]
         )?;
     }
+    // M1 by platform: intervals from resampling whole samples within each group (exploratory)
+    for (name, keep10x) in [("all platforms", false), ("10x only", true)] {
+        let rows: Vec<(usize, f64, f64, f64, f64)> = ev
+            .iter()
+            .filter_map(|k| {
+                let s = &samp[*k];
+                let g = match s.group.as_str() {
+                    "primary" => 0,
+                    "LN_metastasis" => 1,
+                    "other_metastasis" => 2,
+                    "normal" => 3,
+                    _ => return None,
+                };
+                if keep10x && !s.assay.starts_with("10x") {
+                    return None;
+                }
+                let y = s.mal.iter().filter(|&&i| high(i)).count() as f64;
+                let ft = (s.tnk.iter().filter(|&&i| high(i)).count() as f64 + 0.5)
+                    / (s.tnk.len() as f64 + 1.0);
+                Some((
+                    g,
+                    y,
+                    s.mal.len() as f64,
+                    amb(s).max(1e-7).log10(),
+                    (ft / (1.0 - ft)).ln(),
+                ))
+            })
+            .collect();
+        let by: Vec<Vec<usize>> = (0..4)
+            .map(|g| (0..rows.len()).filter(|&i| rows[i].0 == g).collect())
+            .collect();
+        let fit = |ix: &[usize]| -> (f64, f64) {
+            let here: Vec<usize> = (1..4).filter(|&g| !by[g].is_empty()).collect();
+            let design = |adj: bool| -> Vec<Vec<f64>> {
+                ix.iter()
+                    .map(|&i| {
+                        let r = &rows[i];
+                        let mut x = vec![1.0];
+                        x.extend(here.iter().map(|&g| (r.0 == g) as u8 as f64));
+                        if adj {
+                            x.extend([r.3, r.4]);
+                        }
+                        x
+                    })
+                    .collect()
+            };
+            let y: Vec<f64> = ix.iter().map(|&i| rows[i].1).collect();
+            let n: Vec<f64> = ix.iter().map(|&i| rows[i].2).collect();
+            (
+                logit_glm(&design(false), &y, &n)[1],
+                logit_glm(&design(true), &y, &n)[1],
+            )
+        };
+        if by[1].is_empty() {
+            continue;
+        }
+        let all: Vec<usize> = (0..rows.len()).collect();
+        let (u, a_) = fit(&all);
+        let mut rng: u64 = 0x9E3779B97F4A7C15;
+        let mut next = || {
+            rng ^= rng << 13;
+            rng ^= rng >> 7;
+            rng ^= rng << 17;
+            rng
+        };
+        let mut bs: Vec<(f64, f64)> = vec![];
+        for _ in 0..2000 {
+            let ix: Vec<usize> = by
+                .iter()
+                .flat_map(|v| {
+                    (0..v.len())
+                        .map(|_| v[(next() % v.len() as u64) as usize])
+                        .collect::<Vec<_>>()
+                })
+                .collect();
+            // no Ig-high cell in any drawn lymph node sample: the odds ratio is not defined
+            if ix.iter().all(|&i| rows[i].0 != 1 || rows[i].1 == 0.0) {
+                bs.push((f64::NEG_INFINITY, f64::NEG_INFINITY));
+                continue;
+            }
+            bs.push(fit(&ix));
+        }
+        let ci = |v: Vec<f64>| {
+            let mut v = v;
+            v.sort_by(|a, b| a.total_cmp(b));
+            (
+                v[(0.025 * v.len() as f64) as usize],
+                v[(0.975 * v.len() as f64) as usize],
+            )
+        };
+        let (cu, ca) = (
+            ci(bs.iter().map(|b| b.0).collect()),
+            ci(bs.iter().map(|b| b.1).collect()),
+        );
+        let ln: Vec<String> = by[1]
+            .iter()
+            .map(|&i| format!("{}/{}", rows[i].1, rows[i].2))
+            .collect();
+        writeln!(
+            sm,
+            "M1 sensitivity {name}: samples {} (lymph node {}), Ig-high malignant cells per lymph node sample {:?}, logOR unadjusted {u:.3} [{:.2}, {:.2}], adjusted {a_:.3} [{:.2}, {:.2}], shrink {:.0}%",
+            rows.len(), by[1].len(), ln, cu.0, cu.1, ca.0, ca.1, 100.0 * (1.0 - a_.abs() / u.abs())
+        )?;
+    }
+    writeln!(
+        sm,
+        "lymph node samples: {:?}",
+        ev.iter()
+            .filter(|k| samp[**k].group == "LN_metastasis")
+            .map(|k| format!("{k} {}", samp[*k].assay))
+            .collect::<Vec<_>>()
+    )?;
     eprint!(
         "{}",
         std::fs::read_to_string(format!("{odir}/meta_summary.txt"))?

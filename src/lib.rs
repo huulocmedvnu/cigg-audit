@@ -18,24 +18,127 @@ pub enum Class {
     Mye,
     Other,
 }
-pub fn classify(ct: &str) -> Class {
-    let c = ct.to_lowercase();
-    if c.contains("plasma") {
+/// `key` occurs in `c` as a whole word at its start ("t cell" is not found in "mast cell")
+fn has_word(c: &str, key: &str) -> bool {
+    c.match_indices(key)
+        .any(|(i, _)| !c[..i].ends_with(|x: char| x.is_alphanumeric()))
+}
+/// Class of a cell-type label. Tumour cells are epithelial only in carcinomas, so the disease is needed for them.
+/// Labels of muscle, neural, trophoblast, mesothelial, stem and unspecific cells are `Other`.
+pub fn classify(ct: &str, disease: &str) -> Class {
+    let (c, d) = (ct.to_lowercase(), disease.to_lowercase());
+    let any = |keys: &[&str]| keys.iter().any(|k| c.contains(k));
+    let word = |keys: &[&str]| keys.iter().any(|k| has_word(&c, k));
+    if any(&["plasma cell", "plasmablast", "antibody secreting cell"]) {
         return Class::Plasma;
     }
-    if c.contains("b cell")
-        || c.contains("b-cell")
-        || c.contains("memory b")
-        || c.contains("naive b")
+    if any(&["follicular dendritic", "erythroblast", "neuroepithelial"]) {
+        return Class::Other;
+    }
+    // myeloid, stromal and endothelial labels may carry a site name ("alveolar macrophage")
+    if any(&[
+        "monocyte",
+        "macrophage",
+        "dendritic",
+        "myeloid",
+        "mast cell",
+        "mast progenitor",
+        "neutrophil",
+        "granulocyte",
+        "myelocyte",
+        "basophil",
+        "eosinophil",
+        "kupffer",
+        "hofbauer",
+        "langerhans",
+        "mononuclear phagocyte",
+        "microglia",
+    ]) {
+        return Class::Mye;
+    }
+    if c.contains("fibroblast") {
+        return Class::Fib;
+    }
+    if c.contains("endothelial") || c.contains("vasa recta") {
+        return Class::Endo;
+    }
+    if c.contains("intraepithelial lymphocyte")
+        || word(&[
+            "t cell",
+            "t-cell",
+            "natural killer",
+            "nk cell",
+            "thymocyte",
+            "t-regulatory",
+            "t regulatory",
+            "t follicular",
+            "t-helper",
+            "tc1 cell",
+            "early t lineage",
+            "gamma-delta",
+            "hepatic pit cell",
+        ])
     {
+        return Class::Tnk;
+    }
+    if word(&[
+        "b cell",
+        "b-cell",
+        "memory b",
+        "naive b",
+        "pre-b-",
+        "be cell",
+        "centroblast",
+        "centrocyte",
+        "lymphocyte of b lineage",
+    ]) {
         return Class::B;
     }
-    for k in [
+    if any(&["malignant", "neoplastic"]) {
+        let carcinoma = (d.contains("carcinoma") || d.contains("cancer"))
+            && ![
+                "lymphoma",
+                "leukemia",
+                "leukaemia",
+                "myeloma",
+                "melanoma",
+                "sarcoma",
+                "glioma",
+                "blastoma",
+            ]
+            .iter()
+            .any(|k| d.contains(k));
+        return if carcinoma { Class::Epi } else { Class::Other };
+    }
+    // the keyword list of the analysis plan, without the epithelial labels it missed (sensitivity analysis)
+    static PLAN: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    if *PLAN.get_or_init(|| std::env::var("CIGG_EPI").is_ok_and(|v| v == "plan")) {
+        let k = [
+            "epithelial",
+            "keratinocyte",
+            "hepatocyte",
+            "enterocyte",
+            "alveolar",
+            "basal",
+            "club",
+            "goblet",
+            "ductal",
+            "luminal",
+            "tubule",
+        ];
+        return if any(&k) {
+            Class::Epi
+        } else if c.contains("stromal") {
+            Class::Fib
+        } else {
+            Class::Other
+        };
+    }
+    if any(&[
         "epithelial",
         "keratinocyte",
         "hepatocyte",
         "enterocyte",
-        "malignant",
         "alveolar",
         "basal cell",
         "club",
@@ -46,41 +149,67 @@ pub fn classify(ct: &str) -> Class {
         "colonocyte",
         "cholangiocyte",
         "pneumocyte",
-    ] {
-        if c.contains(k) {
-            return Class::Epi;
-        }
+        "tuft cell",
+        "ciliated cell",
+        "multiciliated",
+        "deuterosomal cell",
+        "secretory cell",
+        "collecting duct",
+        "intercalated cell",
+        "renal principal cell",
+        "acinar cell",
+        "foveolar cell",
+        "mucous neck cell",
+        "mucous cell",
+        "mucus secreting cell",
+        "serous secreting cell",
+        "serous cell",
+        "urothelial cell",
+        "urothelium",
+        "podocyte",
+        "enteroendocrine cell",
+        "neuroendocrine cell",
+        "enterochromaffin-like cell",
+        "paneth cell",
+        "ionocyte",
+        "hillock cell",
+        "brush cell of trachea",
+        "brush cell of tracheobronchial",
+        "m cell of gut",
+        "microfold cell",
+        "peptic cell",
+        "parietal cell",
+        "peg cell",
+        "thyroid follicular cell",
+        "intestinal crypt stem cell",
+        "transit amplifying cell of",
+        "gip cell",
+        "pp cell",
+        "type b pancreatic cell",
+        "pancreatic a cell",
+        "pancreatic d cell",
+        "pancreatic pp cell",
+        "pancreatic epsilon cell",
+        "pancreatic endocrine cell",
+        "endocrine pancreas",
+        "salivary gland",
+        "glandular cell",
+        "sebocyte",
+        "sebaceous",
+        "merkel cell",
+        "taste receptor cell",
+        "papillary tips cell",
+        "epidermal cell",
+        "of epidermis",
+        "squamous cell",
+        "gut absorptive cell",
+        "lactocyte",
+        "hepatoblast",
+    ]) {
+        return Class::Epi;
     }
-    for k in [
-        "t cell",
-        "t-cell",
-        "natural killer",
-        "nk cell",
-        "thymocyte",
-        "t-regulatory",
-        "gamma-delta",
-    ] {
-        if c.contains(k) {
-            return Class::Tnk;
-        }
-    }
-    if c.contains("fibroblast") || c.contains("stromal") || c.contains("myofibroblast") {
+    if c.contains("stromal") {
         return Class::Fib;
-    }
-    if c.contains("endothelial") {
-        return Class::Endo;
-    }
-    for k in [
-        "monocyte",
-        "macrophage",
-        "dendritic",
-        "myeloid",
-        "mast cell",
-        "neutrophil",
-    ] {
-        if c.contains(k) {
-            return Class::Mye;
-        }
     }
     Class::Other
 }
@@ -122,13 +251,14 @@ pub fn coarse_tissue(t: &str) -> String {
         ("bladder", "bladder"),
         ("thyroid", "thyroid"),
         ("salivary", "salivary"),
+        ("colorect", "intestine"),
         ("tongue", "oral"),
         ("oral", "oral"),
         ("gingiva", "oral"),
         ("bone marrow", "marrow"),
         ("spleen", "spleen"),
     ] {
-        if t.contains(k) {
+        if has_word(&t, k) {
             return v.into();
         }
     }
@@ -147,6 +277,9 @@ pub fn is_cancer(d: &str) -> bool {
         "malignant",
         "glioma",
         "blastoma",
+        "lymphoma",
+        "leukemia",
+        "myeloma",
     ]
     .iter()
     .any(|k| d.contains(k))
@@ -455,6 +588,25 @@ pub fn marker_ratio(ig: f64, pm: f64) -> f64 {
 mod tests {
     use super::*;
     const EPS: f64 = 1e-9;
+
+    #[test]
+    fn cell_classes() {
+        // every label of the Census release, as assigned by scripts/cell_classes.py and reviewed by hand
+        for l in include_str!("../config/label_classes.tsv").lines().skip(1) {
+            let x: Vec<&str> = l.split('\t').collect();
+            let k = match classify(x[0], x[1]) {
+                Class::Plasma => "pc",
+                Class::B => "b",
+                Class::Tnk => "tnk",
+                Class::Epi => "epi",
+                Class::Mye => "mye",
+                Class::Fib => "fib",
+                Class::Endo => "endo",
+                Class::Other => "other",
+            };
+            assert_eq!(k, x[2], "{l}");
+        }
+    }
 
     #[test]
     fn median_variants() {

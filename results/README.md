@@ -20,6 +20,6 @@ decision lines of pre-specified tests beginning with `VERDICT` (listed in `confi
 | `xeno/` | 9, `pdxfit` | species of Ig in human tumour cells per xenograft sample | Amendment 10 |
 | `atac/` | 9, `atacfit` | scATAC enrichment per tumour, group and element, coverage tracks | Amendment 10 |
 | `exploratory/` | 11, `pdxgenes`, `lineig`, `citesoup`, `lucaumi`, `igamb` | exploratory checks without decision rules, including $L$ with each plasma marker left out (`loo_*`) | Amendment 11 |
-| `cell_counts/` | 11, `cellcount` | samples and cells per atlas dataset and class (Table S3) and per cohort | data description |
+| `cell_counts/` | 11, `cellcount` | samples and cells per atlas dataset and class (Table S1) and per cohort | data description |
 
 License of the tables: CC BY 4.0.

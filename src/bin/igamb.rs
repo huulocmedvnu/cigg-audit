@@ -38,7 +38,7 @@ fn main() -> Result<()> {
                 x[0].parse()?,
                 (
                     x[4].to_string(),
-                    classify(x[1]),
+                    classify(x[1], x[3]),
                     coarse_tissue(x[2]),
                     x[3].to_string(),
                     x[1].to_lowercase().contains("malignant"),
@@ -75,7 +75,12 @@ fn main() -> Result<()> {
             e.0.cls.entry(cl).or_default().add(&agg);
         }
         // datasets distributed without Ig counts cannot inform any Ig measure
-        if by.values().all(|e| e.0.cls.values().all(|x| x.sum(IGC) == 0)) {
+        // (CIGG_KEEP_NO_IG keeps them, sensitivity analysis)
+        if std::env::var("CIGG_KEEP_NO_IG").is_err()
+            && by
+                .values()
+                .all(|e| e.0.cls.values().all(|x| x.sum(IGC) == 0))
+        {
             nds -= 1;
             eprintln!("no Ig counts, dataset left out: {id}");
             continue;

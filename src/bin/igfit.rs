@@ -58,7 +58,7 @@ fn main() -> Result<()> {
             gmeta.insert(
                 x[0].parse()?,
                 (
-                    classify(x[1]),
+                    classify(x[1], x[3]),
                     x[2].into(),
                     x[3].into(),
                     x[4].into(),
