@@ -38,6 +38,7 @@ fn main() -> Result<()> {
     let mut recs = cigg::csv_records(&s).into_iter();
     let head = recs.next().context("model list")?;
     let col = |n: &str| head.iter().position(|x| x == n).unwrap();
+    let c_type = col("model_type");
     let (c_id, c_name, c_ct, c_ccle) = (
         col("model_id"),
         col("model_name"),
@@ -48,6 +49,10 @@ fn main() -> Result<()> {
     let mut ccle: HashMap<String, String> = HashMap::new();
     for x in recs {
         if x.len() <= c_ccle {
+            continue;
+        }
+        // the passports also hold organoids
+        if x[c_type] != "Cell Line" {
             continue;
         }
         if x[c_ct].contains("Carcinoma") {

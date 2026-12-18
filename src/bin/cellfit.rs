@@ -201,6 +201,7 @@ fn main() -> Result<()> {
     let mut lines = recs.into_iter();
     let head = lines.next().unwrap();
     let col = |n: &str| head.iter().position(|x| x == n).unwrap();
+    let c_type = col("model_type");
     let (c_id, c_ct, c_tis, c_ccle) = (
         col("model_id"),
         col("cancer_type"),
@@ -211,6 +212,10 @@ fn main() -> Result<()> {
     let mut ccle: HashMap<String, String> = HashMap::new();
     for x in lines {
         if x.len() <= c_ccle {
+            continue;
+        }
+        // the passports also hold organoids
+        if x[c_type] != "Cell Line" {
             continue;
         }
         let ct = x[c_ct].clone();

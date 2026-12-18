@@ -1,4 +1,4 @@
-carcinoma lines with RNA-seq 812; the 10 with the highest Ig constant TPM:
+carcinoma lines with RNA-seq 742; the 10 with the highest Ig constant TPM:
 == DMS-79 (SIDM00524, Small Cell Lung Carcinoma) Ig constant 492.9 TPM
 families (TPM): IGLL 0.5, constant 494.6, joining 83.2, variable 12.5
 genes >= 1 TPM: IGHG4 301.1, IGHG1 78.6, IGHM 77.0, IGHJ2P 31.7, IGHJ2 28.6, IGHG2 17.8, IGHG3 17.2, IGHJ3 11.8, IGHJ1P 6.0, IGHJ3P 5.0, IGLVIVOR22-1 3.8, IGHD 1.5

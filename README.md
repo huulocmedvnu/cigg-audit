@@ -90,9 +90,9 @@ item manifest and integrity check. In short:
 | LuCA extended atlas (Salcher et al. 2022), one of the 74 | single-cell tests of the Ig-high malignant state |
 | PRJNA903556 (Wu et al. 2023), 10 scRNA-seq libraries | reanalysis of the small cell lung cancer claim |
 | GSE154826 (Leader et al. 2021), 20 hashtag-pooled CITE-seq runs | pooled blood and tumour cells, antibody tags, empty droplets |
-| Cell Model Passports RNA-seq, ProCan-DepMapSanger and CCLE proteomics | cancer cell lines |
+| Cell Model Passports RNA-seq (Sanger and Broad lines, organoids excluded), ProCan-DepMapSanger and CCLE proteomics | cancer cell lines |
 | ENCODE DNase-seq of cell lines (`config/encode_dnase_peaks.tsv`) | Ig locus accessibility in cell lines |
-| Seven xenograft series on combined human and mouse references (`config/pdx_samples.tsv`) | species of Ig in human tumour cells |
+| Seven xenograft series on combined human and mouse references (`config/pdx_samples.tsv`, libraries deposited in two series marked in `duplicate_of` and counted once) | species of Ig in human tumour cells |
 | GSE201349 (Becker et al. 2022) scATAC fragments and cell labels | Ig locus accessibility in colorectal cancer |
 | Ensembl release 110 (GRCh38) | gene panel, query regions and Ig J-C elements |
 

@@ -1,4 +1,4 @@
-R1 RNA Ig constant TPM: myeloma n 25 median 12808; B lymphoma n 63 median 6151; carcinoma n 812 median 1.00, fraction >= 10 TPM 0.073, >= 100 TPM 0.004
+R1 RNA Ig constant TPM: myeloma n 25 median 12808; B lymphoma n 63 median 6151; carcinoma n 742 median 1.20, fraction >= 10 TPM 0.078, >= 100 TPM 0.004
 P1 ProCan Myeloma	lines 15	Ig constant protein detected 12 (80.0%)	median log2 intensity (detected) 7.80	median genes quantified 2
 P1 ProCan BLymphoma	lines 48	Ig constant protein detected 44 (91.7%)	median log2 intensity (detected) 6.56	median genes quantified 2
 P1 ProCan Carcinoma	lines 540	Ig constant protein detected 258 (47.8%)	median log2 intensity (detected) 3.38	median genes quantified 0

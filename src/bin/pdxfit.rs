@@ -1,5 +1,7 @@
 //! pdxfit: Amendment 10 X, species origin of Ig transcripts in human tumour cells of mouse xenografts.
 //! usage: pdxfit <pdx_samples.tsv> <dir with one sub-directory per sample prefix> <out_dir>
+//!        pdxfit <pdx_samples.tsv> --table <per-sample table of an earlier run> <out_dir>
+//! Libraries deposited in two series (column duplicate_of) are counted once.
 //! Each sample directory holds barcodes.tsv.gz, features.tsv.gz and matrix.mtx.gz (10x, combined reference).
 use anyhow::Result;
 use std::io::{BufRead, Write};
@@ -244,14 +246,49 @@ fn run(dir: &str, series: &str, sample: &str, host: &str, seen: bool) -> Result<
     Ok(r)
 }
 
+/// Per-sample table written by an earlier run (values as printed there).
+fn from_table(p: &str) -> Result<Vec<Res>> {
+    let text = std::fs::read_to_string(p)?;
+    let mut out = vec![];
+    for l in text.lines().skip(1) {
+        let f: Vec<&str> = l.split('\t').collect();
+        out.push(Res {
+            series: f[0].into(),
+            sample: f[1].into(),
+            host: f[2].into(),
+            seen: f[3] == "true",
+            eligible: f[4] == "true",
+            note: f[5].into(),
+            n_h: f[6].parse()?,
+            n_m: f[7].parse()?,
+            n_mixed: f[8].parse()?,
+            n_hpc: f[9].parse()?,
+            n_mpc: f[10].parse()?,
+            m_cpm: f[11].parse()?,
+            h_cpm: f[12].parse()?,
+            share: f[13].parse()?,
+            f_mig: f[14].parse()?,
+            f_hig: f[15].parse()?,
+            l_mouse: f[16].parse()?,
+        });
+    }
+    Ok(out)
+}
+
 fn main() -> Result<()> {
     let a: Vec<String> = std::env::args().collect();
-    let (cfg, root, odir) = (&a[1], &a[2], &a[3]);
+    let table = a[2] == "--table";
+    let (cfg, root, odir) = if table {
+        (&a[1], &a[3], &a[4])
+    } else {
+        (&a[1], &a[2], &a[3])
+    };
     std::fs::create_dir_all(odir)?;
     let text = std::fs::read_to_string(cfg)?;
     let mut lines = text.lines();
     let head: Vec<&str> = lines.next().unwrap().split('\t').collect();
     let col = |n: &str| head.iter().position(|x| *x == n).unwrap();
+    let c_dup = col("duplicate_of");
     let (c_se, c_sa, c_pr, c_ho, c_rd) = (
         col("series"),
         col("sample"),
@@ -260,8 +297,22 @@ fn main() -> Result<()> {
         col("read_before_plan"),
     );
     let mut res: Vec<Res> = vec![];
+    if table {
+        let dup: std::collections::HashSet<&str> = lines
+            .clone()
+            .map(|l| l.split('\t').collect::<Vec<_>>())
+            .filter(|f| f[c_dup] != "-")
+            .map(|f| f[c_sa])
+            .collect();
+        res = from_table(root)?;
+        res.retain(|x| !dup.contains(x.sample.as_str()));
+        lines = "".lines();
+    }
     for l in lines {
         let f: Vec<&str> = l.split('\t').collect();
+        if f[c_dup] != "-" {
+            continue;
+        }
         let dir = format!("{root}/{}", f[c_pr].trim_end_matches(['_', '.']));
         if !std::path::Path::new(&format!("{dir}/matrix.mtx.gz")).exists() {
             continue;
