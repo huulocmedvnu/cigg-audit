@@ -18,7 +18,7 @@ authors:
   - family-names: Nguyen
     given-names: Cong Khanh
     affiliation: "University of Medicine and Pharmacy at Ho Chi Minh City, Ho Chi Minh City, Viet Nam"
-version: 1.2.2
+version: 1.2.3
 license: MIT
 repository-code: "https://github.com/huulocmedvnu/cigg-audit"
 keywords:

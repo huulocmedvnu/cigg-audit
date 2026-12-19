@@ -114,7 +114,7 @@ W_ = fig.layout.width - fig.layout.margin.l - fig.layout.margin.r
 H_ = fig.layout.height - fig.layout.margin.t - fig.layout.margin.b
 fig.add_annotation(text="<b>d</b>", xref="paper", yref="paper", x=T.domain(fig, 1, 2)[0][0] - T.mm(11) / W_, y=yd[1] + T.mm(3) / H_,
                    xanchor="left", yanchor="bottom", showarrow=False, font=dict(size=T.SIZE_LETTER, color="black"))
-T.save(fig, OUT, "fig2_atlas")
+T.save(fig, OUT, "fig3_atlas")
 
 # ---------------- Figure 3: positive control and suspension type ----------------
 txt = text("atlas_checks.txt")
@@ -163,7 +163,7 @@ fig.update_xaxes(domain=[0, 0.41], row=2, col=1)
 fig.update_xaxes(domain=[0.53, 1.0], row=2, col=2)
 T.note(fig, 2, 2, "□ cells   ■ nuclei", x=0.01, y=0.0, yanchor="bottom", color=T.INK)
 T.letters(fig, [("a", 1, 1), ("b", 1, 2), ("c", 2, 1), ("d", 2, 2)])
-T.save(fig, OUT, "fig3_sensitivity")
+T.save(fig, OUT, "fig4_sensitivity")
 
 # ---------------- Figure 4: LuCA ----------------
 ls = [r for r in rows("luca_samples.tsv") if r["thr"] == "1000"]
@@ -204,7 +204,7 @@ fig.update_yaxes(title_text="Ig-high fraction per sample", rangemode="tozero", r
 T.note(fig, 2, 1, f"<span style='color:{COL['epi']}'>●</span> malignant   <span style='color:{COL['tnk']}'>■</span> T/NK   — mean",
        x=0.99, y=1.0, xanchor="right", yanchor="bottom")
 T.letters(fig, [("a", 1, 1), ("b", 1, 2), ("c", 2, 1), ("d", 2, 2)])
-T.save(fig, OUT, "fig4_luca")
+T.save(fig, OUT, "fig5_luca")
 
 # ---------------- Figure 5: CITE-seq pooled runs ----------------
 cl = rows("cite_lanes.tsv")
@@ -272,7 +272,7 @@ fig.update_yaxes(title_text="Ig-high fraction per sample", rangemode="tozero", r
 T.note(fig, 2, 3, f"<span style='color:{COL['epi']}'>●</span> malignant   <span style='color:{COL['tnk']}'>■</span> T/NK",
        x=0.98, y=1.0, xanchor="right", yanchor="bottom")
 T.letters(fig, [("a", 1, 1), ("b", 1, 2), ("c", 1, 3), ("d", 2, 1), ("e", 2, 2), ("f", 2, 3)])
-T.save(fig, OUT, "fig5_cite")
+T.save(fig, OUT, "fig6_cite")
 
 # ---------------- Figure 6: SCLC libraries and cell lines ----------------
 fig = T.new(1, 3, T.FULL_MM, 72, margin=(14, 3, 7, 16), horizontal_spacing=0.1, column_widths=[0.26, 0.40, 0.34])
@@ -319,7 +319,7 @@ fig.add_annotation(x=rho_ig, y=1, xref="x3", yref="y3 domain", xanchor="left", y
 fig.update_xaxes(title_text="Spearman <i>ρ</i>, protein vs RNA", range=[-0.4, 1.0], row=1, col=3)
 fig.update_yaxes(title_text="Genes", row=1, col=3)
 T.letters(fig, [("a", 1, 1), ("b", 1, 2), ("c", 1, 3)])
-T.save(fig, OUT, "fig6_lines")
+T.save(fig, OUT, "fig7_lines")
 
 # ---------------- Figure 7: xenografts and Ig locus chromatin ----------------
 xr = [r for r in rows("xeno_samples.tsv") if r["eligible"] == "true"]
@@ -380,7 +380,7 @@ for col, el, lab in [(1, "IGH-JCmu", "<i>IGH</i> J-Cμ"), (2, "IGL-JC", "<i>IGL<
 fig.update_yaxes(title_text="Fragments / random windows", row=2, col=1)
 T.note(fig, 2, 3, "   ".join(f"<span style='color:{c}'>{g}</span> {nm}" for _, nm, c, _, g in GR), x=1.0, y=1.17, xanchor="right", yanchor="bottom")
 T.letters(fig, [("a", 1, 1), ("b", 1, 2), ("c", 1, 3), ("d", 2, 1), ("e", 2, 2), ("f", 2, 3)])
-T.save(fig, OUT, "fig7_xeno_atac")
+T.save(fig, OUT, "fig8_xeno_atac")
 
 # ---------------- Figure S1: ProCan reference ----------------
 g = [r for r in rows("rna_protein_genes.tsv") if r["set"] == "ProCan"]
@@ -399,7 +399,7 @@ fig.add_annotation(x=rho_ig, y=1, xref="x", yref="y domain", xanchor="right", ya
                    text=f"<span style='color:{T.text_col(COL['tnk'])}'>Ig constant</span><br><i>ρ</i> = {T.m(rho_ig)}", font=dict(size=T.SIZE_TICK))
 fig.update_yaxes(title_text="Genes", row=1, col=1)
 T.letters(fig, [("a", 1, 1), ("b", 1, 2)], dy_mm=4.5)
-T.save(fig, OUT, "figS1_procan")
+T.save(fig, OUT, "figS3_procan")
 
 # ---------------- Figure 8: every test against the two predictions ----------------
 ws = text("widened_summary.txt")
@@ -482,7 +482,7 @@ for i, (grp, lab, vals, amb, intr, rng, lg, vt) in enumerate(SC, start=1):
 fig.update_layout(barmode="overlay", showlegend=True,
                   legend=dict(orientation="h", x=0.5, xanchor="center", y=1 + T.mm(6) / (fig.layout.height - fig.layout.margin.t - fig.layout.margin.b),
                               yanchor="bottom", traceorder="normal", itemsizing="constant"))
-T.save(fig, OUT, "fig8_scorecard")
+T.save(fig, OUT, "fig9_scorecard")
 
 # ---------------- Figure S2: Ig observed against Ig expected from plasma-marker transcripts ----------------
 fig = T.new(1, 5, T.FULL_MM, 62, margin=(14, 3, 11, 15), horizontal_spacing=0.035, shared_yaxes=True)
@@ -549,6 +549,6 @@ for c, (el, ename) in enumerate(EL, start=1):
 fig.add_annotation(text="Fragments per million fragments of the group,<br>four colorectal cancers", xref="paper", yref="paper", x=0, y=0.5,
                    xshift=-T.mm(21), textangle=-90, showarrow=False, font=dict(size=T.SIZE_TITLE))
 T.letters(fig, [("a", 1, 1), ("b", 1, 2), ("c", 1, 3)], dx_mm=8, dy_mm=5)
-T.save(fig, OUT, "figS3_tracks")
+T.save(fig, OUT, "figS4_tracks")
 
 print("figures written")

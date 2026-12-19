@@ -28,3 +28,6 @@ CITE_HTO_FOLD=10 CITE_CLASS_MIN=6 CITE_PC_SHARE=0.05 nice -n $NICE $BIN/citefit 
 rm -f $O/cite_{hto10,cls6,pc5,all}/*.tsv
 nice -n $NICE $BIN/cellcount $ROOT/x $REPO/config/datasets.tsv $ROOT/results $ROOT/luca/luca.obs.tsv.gz \
   $ROOT/results/cell_counts                                                                                       # cell numbers
+[ -s $P/cellosaurus_problematic.txt ] || curl -sfG https://api.cellosaurus.org/search/cell-line -o $P/cellosaurus_problematic.txt \
+  --data-urlencode 'q=cc:"Problematic cell line"' -d 'fields=id,sy,ac,cc,dr&format=txt&rows=2000'
+python3 $REPO/scripts/problematic_lines.py $P/cellosaurus_problematic.txt $P/model_list_latest.csv.gz $ROOT/results          # problematic lines

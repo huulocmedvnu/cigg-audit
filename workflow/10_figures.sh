@@ -33,4 +33,5 @@ cp $R/plate/luca_units.tsv $F/plate_luca_units.tsv
 cp $R/plate/plate_summary.txt $F/plate_summary.txt
 FIGDATA=$F FIGOUT=$O python3 $REPO/figures/make_figures.py
 python3 $REPO/figures/method_schematics.py $F $O
+python3 $REPO/figures/method_schematics_cohorts.py $O
 python3 $REPO/figures/fig1_design.py $O

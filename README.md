@@ -1,7 +1,7 @@
 # cigg-audit
 
-Code and derived tables for the article *Ambient plasma-cell RNA explains cancer-cell immunoglobulin transcripts in
-droplet single-cell data*.
+Code and derived tables for the article *Ambient plasma cell transcripts as the source of immunoglobulin in cancer cells from
+droplet sequencing*.
 
 Immunoglobulin (Ig) transcripts in malignant and other non-B cells of droplet single-cell RNA-seq are tested against
 ambient RNA released by the plasma cells of the same sample: their plasma-marker ratio, repertoire and dependence
@@ -31,7 +31,7 @@ make verify-fast                            # needs python3 and rsvg-convert
 
 ```bash
 export ROOT=/data/cigg TOOLS=/data/cigg_tools   # working data and private tool prefix
-make all                                         # steps 0 to 11, then a file-by-file comparison with results/
+make all                                         # steps 0 to 12, then a file-by-file comparison with results/
 ```
 
 `make all` runs `workflow/run_all.sh`, which executes the numbered steps in `workflow/`, records the wall time and
@@ -125,7 +125,7 @@ the t test, the Mann-Whitney test and the fixed-effects slope. Lints switched of
 | `workflow/` | numbered steps, `run_all.sh`, `verify.sh`, `check_criteria.sh`, `check_inputs.sh`, `config.sh` |
 | `config/` | data manifests (`sources.tsv`, `datasets.tsv`, `pdx_samples.tsv`, `encode_dnase_peaks.tsv`, `sclc_*`), `inputs.md5`, `criteria.tsv` |
 | `results/` | every derived table of the study, at the paths written under `$ROOT/results` (see `results/README.md`) |
-| `figures/` | data-figure script (`make_figures.py`), Figure 1 and Supplementary Figures 4 and 5 schematic scripts, the design module (`theme.py`) and pinned requirements |
+| `figures/` | data-figure script (`make_figures.py`), schematic scripts (Figures 1 and 2, Supplementary Figures 1, 5 and 6), the design module (`theme.py`) and pinned requirements |
 | `docs/` | `analysis_plan.md` (pre-specified rules and amendments), `provenance.md` (figure and table sources) |
 | `scripts/` | `select_datasets.py`, the Census query that produced `config/datasets.tsv`; `cell_classes.py`, the label-to-class rules shared by the Python scripts; `shared_barcodes.py`, the overlap of cell barcodes between xenograft libraries; `plate_extract.py` and `plate_tests.py`, the plate-based versus droplet comparison (Amendment 12, results in `results/plate/`) |
 

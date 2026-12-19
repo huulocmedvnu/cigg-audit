@@ -1,5 +1,5 @@
 //! atacfit: Amendment 10 A, accessibility of the Ig J-C elements per cell group in tumour scATAC fragments.
-//! Also writes coverage tracks (atac_tracks.tsv) and the genes of each track region (atac_track_genes.tsv) for Figure 8.
+//! Also writes coverage tracks (atac_tracks.tsv) and the genes of each track region (atac_track_genes.tsv) for Supplementary Figure 4.
 //! usage: atacfit <Ensembl GTF.gz> <labels.tsv[,labels2.tsv...]> <out_dir> <sample=fragments.tsv.gz>...
 //! Labels: columns Cell (sample#barcode), Sample, CellType (quotes allowed).
 use anyhow::{Context, Result};

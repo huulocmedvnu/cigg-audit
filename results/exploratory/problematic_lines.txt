@@ -1,0 +1,13 @@
+Carcinoma all: lines 742	median TPM 1.20	at least 10 TPM 7.8%	at least 100 TPM 0.4%
+Carcinoma without problematic: lines 703	median TPM 1.24	at least 10 TPM 8.1%	at least 100 TPM 0.4%
+Myeloma all: lines 25	median TPM 12808.09	at least 10 TPM 100.0%	at least 100 TPM 92.0%
+Myeloma without problematic: lines 23	median TPM 12863.96	at least 10 TPM 100.0%	at least 100 TPM 91.3%
+BLymphoma all: lines 63	median TPM 6150.80	at least 10 TPM 98.4%	at least 100 TPM 96.8%
+BLymphoma without problematic: lines 61	median TPM 5661.29	at least 10 TPM 98.4%	at least 100 TPM 96.7%
+CCLE_TMT carcinoma all: lines 262	RNA-protein rho -0.029
+CCLE_TMT carcinoma without problematic: lines 255	RNA-protein rho -0.024
+ProCan carcinoma all: lines 257	RNA-protein rho 0.052
+ProCan carcinoma without problematic: lines 252	RNA-protein rho 0.044
+ENCODE B_positive_control: lines 21, both elements accessible 6; without problematic 21, 6
+ENCODE carcinoma: lines 25, both elements accessible 0; without problematic 23, 0
+ENCODE other: lines 79, both elements accessible 3; without problematic 75, 3

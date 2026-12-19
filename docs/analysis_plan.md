@@ -202,7 +202,9 @@ Verdict:
   P < 0.001).
 - Otherwise INCONCLUSIVE. The CCLE TMT set is analysed with the same rules as replication.
 
-## Amendment 8: reference for the RNA-protein correlation of Amendment 7 (fixed before analysis)
+## Amendment 8: reference for the RNA-protein correlation of Amendment 7 (reference and rule fixed before analysis)
+The Ig RNA-protein correlation itself was known from Amendment 7 when this rule was written. The distribution of the
+reference genes was not.
 Question: is the Ig constant RNA-protein correlation in carcinoma lines (P2) lower than expected for proteins
 whose RNA and protein were measured in separate experiments on the same lines?
 Reference: for every gene quantified by protein in >= 100 carcinoma lines that also have RNA-seq, Spearman rho of
@@ -292,7 +294,7 @@ Secondary and exploratory: the same readouts for IGK-JC and IGL-JC; polyp and no
 series; Satpathy et al. 2019 basal cell carcinoma scATAC (GSE129785), with clusters assigned to tumour, B lineage
 and T by accessibility at KRT5/KRT14, MS4A1/CD79A and CD3E promoters (exploratory, hg19 coordinates).
 
-## Amendment 11: exploratory checks raised in review (written before the analyses; no verdicts)
+## Amendment 11: additional exploratory checks (written before the analyses; no verdicts)
 All analyses in this section are exploratory and descriptive. None changes a pre-specified verdict.
 E1 Cell-line RNA (figure input): Ig constant TPM of every line with RNA-seq by lineage group, as reported in R1
 (Amendment 7), written as a table so that the figure shows the same lines as the text.
@@ -361,3 +363,9 @@ Outcomes that changed: lymph node comparison (46% to 75%, met), C1 (8 of 11 to 1
 Exploratory additions: site model in 10x samples only with sample-level resampling, stricter assignment rules in the
 CITE-seq lanes (results/exploratory/cite_*), atlases with the two datasets without Ig counts.
 The H thresholds of Amendment 10 stay at 29 and 147 CPM.
+
+## Cell line records (version 1.2.3; exploratory, not planned in advance)
+The cell lines were compared with the problematic cell line records of Cellosaurus (release 57.0), which include the
+ICLAC register. Of the 742 carcinoma lines, 39 have a record. All lines were kept, and Ig RNA, the RNA-protein
+correlation and the DNase-seq result were recomputed without them (`results/exploratory/problematic_lines.txt`). No
+outcome changed.

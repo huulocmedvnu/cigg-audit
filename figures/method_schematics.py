@@ -1,6 +1,6 @@
-"""Figures S4 and S5: schematics of the computations in Methods, hand-written SVG exported to PNG (600 dpi) and PDF.
-S4: measures in the droplet atlases (marker ratio, load slope, repertoire rank, positive control).
-S5: measures in single cells and across library types (UMI-matched Ig-high rate, doublet measure, pooled runs,
+"""Figures 2 and S1: schematics of the computations in Methods, hand-written SVG exported to PNG (600 dpi) and PDF.
+Figure 2: measures in the droplet atlases (marker ratio, load slope, repertoire rank, positive control).
+Figure S1: measures in single cells and across library types (UMI-matched Ig-high rate, doublet measure, pooled runs,
 plate versus droplet ratio). Marks are schematic, except the positive-control L values, which are read from
 atlas_checks.txt. Canvas units: 10 per mm, 180 mm wide; every font size is at least 29 units (8.2 pt) at print size.
 Usage: python3 method_schematics.py FIGDATA OUT_DIR"""
@@ -134,7 +134,7 @@ def finish(Y, name):
     print("wrote", p)
 
 
-# ======================================================================= Figure S4
+# ======================================================================= Figure 2
 start()
 RH = [380, 380, 380, 380]
 Y = frames(RH)
@@ -191,6 +191,18 @@ for k, (col, off) in enumerate(((BLUE, -10), (GREEN, 30), (ORANGE, 70))):
         yv = ph - 25 - 0.55 * xv - off + rnd.uniform(-16, 16)
         circle(px + xv, py + yv, 8, col, 0.85)
     line(px + 20, py + ph - 25 - 0.55 * 20 - off, px + 260, py + ph - 25 - 0.55 * 260 - off, col, 3)
+# slope
+ax, aw, ay = C2 + 940, 250, y + 200
+sl = lambda v: ax + (v + 0.25) / 2 * aw
+text(ax + aw / 2, y + 44, "slope", FS, "bold", "middle")
+rect(sl(0.5), ay - 34, sl(1.5) - sl(0.5), 34, EPI, 0.18)
+line(ax, ay, ax + aw, ay, INK, 2.5)
+for t in (0, 0.5, 1, 1.5):
+    line(sl(t), ay, sl(t), ay + 8, INK, 2)
+    text(sl(t), ay + 34, f"{t:g}", FS, anchor="middle")
+circle(sl(1), ay - 17, 9, EPI); text(sl(1), ay - 46, "ambient", FS, anchor="middle", fill=EPI)
+circle(sl(0), ay - 17, 9, TNK); text(sl(0), ay - 46, "intrinsic", FS, anchor="middle", fill=TNK)
+arrow(C2 + 875, y + 190, C2 + 915)
 
 # ---- c repertoire rank
 y = row_frame(Y, RH, 2, ORANGE, "c")
@@ -235,9 +247,9 @@ for k, m in enumerate(MS):
 text(C2 + 30, y + 340, "added Ig", FS, fill=EPI)
 arrow(C2 + 560, y + 220, C2 + 620)
 sx = axis_L(C2 + 680, y + 230, 560, -2, 4, [(PL[m], EPI if PL[m] < 2 else TNK, "none" if m == 0 else f"{m:g} ×") for m in MS])
-finish(Y, "figS4_measures")
+finish(Y, "fig2_measures")
 
-# ======================================================================= Figure S5
+# ======================================================================= Figure S1
 start()
 RH = [400, 360, 350, 350]
 Y = frames(RH)
@@ -342,4 +354,4 @@ rect(X0 + 270, y + 78, 24, 24, EPI, 0.9); text(X0 + 304, y + 100, "epithelial Ig
 rect(X0 + 270, y + 118, 24, 24, PLASMA, 0.9); text(X0 + 304, y + 140, "plasma-cell Ig CPM", FS)
 # text(X0 + 270, y + 206, "ambient: lower in plate", FS, fill=EPI)
 # text(X0 + 270, y + 240, "intrinsic: equal", FS, fill=TNK)
-finish(Y, "figS5_singlecell")
+finish(Y, "figS1_singlecell")
